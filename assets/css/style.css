@@ -2742,13 +2742,17 @@ html.has-stars .mvside{top:calc(var(--qs-h) + var(--qs-top) + var(--nav-h) + var
 .bcrow__date{font-size:11px;font-weight:800;letter-spacing:-.01em;color:var(--text-2)}
 .bcrow__wd{font-size:9.5px;color:var(--text-3);font-weight:600}
 .bcrow__daysum{font-family:var(--mono);font-size:9.5px;color:var(--text-3)}
-.bcrow--ruler{margin-bottom:4px}
-.bcrow__ruler{position:absolute;top:0;font-family:var(--mono);font-size:8.5px;color:var(--text-3);opacity:.7;
+.bcrow--ruler{margin-bottom:6px}
+.bcrow--ruler .bcrow__day{position:relative;height:11px}
+.bcrow__ruler{position:absolute;top:0;font-family:var(--mono);font-size:8.5px;color:var(--text-3);opacity:.75;
   transform:translateX(-50%)}
 .bcrow__ruler:first-child{transform:none;left:0}
 .bcrow__ruler:nth-child(5){transform:translateX(-100%);left:100%}
 .bcrow__track{position:relative;height:26px;border-radius:8px;
-  background:color-mix(in srgb,var(--text) 5%,transparent);
+  background-color:color-mix(in srgb,var(--text) 5%,transparent);
+  background-image:repeating-linear-gradient(90deg,
+    transparent 0,transparent calc(25% - 1px),
+    color-mix(in srgb,var(--text) 9%,transparent) calc(25% - 1px),color-mix(in srgb,var(--text) 9%,transparent) 25%);
   box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--line) 70%,transparent)}
 [data-theme="light"] .bcrow__track{background:rgba(20,24,60,.045)}
 .bcrow__day.is-today .bcrow__track{background:color-mix(in srgb,var(--p2) 9%,transparent)}
