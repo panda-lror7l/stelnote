@@ -2602,7 +2602,9 @@ html.has-notice .starbar{top:calc(var(--qs-h) + var(--qs-top) + var(--nav-h) + 3
 .gcard__kind{position:absolute;left:18px;bottom:11px;font-size:10px;font-weight:700;letter-spacing:.04em;
   color:var(--text-3);border:1px solid var(--line);border-radius:999px;padding:2px 8px}
 .gcard__star{position:absolute;top:10px;right:10px;display:grid;place-items:center;width:24px;height:24px;
-  border-radius:50%;color:var(--line-strong);font-size:13px;line-height:1;transition:color .18s,background .18s}
+  border:0;background:transparent;border-radius:50%;color:var(--text-3);font-family:inherit;
+  font-size:13px;line-height:1;cursor:pointer;-webkit-appearance:none;appearance:none;
+  transition:color .18s,background .18s}
 .gcard__star:hover{color:var(--p4);background:rgba(255,255,255,.07)}
 .gcard__star.is-on{color:var(--p4);text-shadow:0 0 10px color-mix(in srgb,var(--p4) 60%,transparent)}
 .glosempty{padding:40px;text-align:center;color:var(--text-3);font-size:14px}

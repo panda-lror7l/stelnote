@@ -6,7 +6,7 @@
 <script>try{var f=JSON.parse(localStorage.getItem("stellive-portal-fav")||"null");var d=document.documentElement.getAttribute("data-theme")==="light"?"light":"dark";if(f&&f[d]){var s=document.documentElement.style;s.setProperty("--p1",f[d].p1);s.setProperty("--p2",f[d].p2);s.setProperty("--p3",f[d].p3);s.setProperty("--accent",f[d].p2);}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>업데이트 기록 · StelNote — 스텔 노트가 자라온 기록</title>
-<meta name="description" content="스텔 노트(StelNote)의 업데이트 기록. 2026년 11월 30일 처음 만든 날부터 12월 5일의 개선·수정 내역까지 버전과 시간 순서로 정리했어요.">
+<meta name="description" content="스텔 노트(StelNote)의 업데이트 기록. 2026년 11월 30일 처음 만든 날부터 12월 10일의 새 기능까지 버전과 시간 순서로 정리했어요.">
 <meta name="author" content="panda-lror7l">
 <meta name="theme-color" content="#05060f">
 <script>try{var tc=localStorage.getItem("stellive-portal-theme")||((window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches)?"light":"dark");var fc=JSON.parse(localStorage.getItem("stellive-portal-fav")||"null");var bgc=tc==="light"?[246,247,252]:[5,6,15],tw=tc==="light"?0.26:0.34,mt=document.querySelector('meta[name="theme-color"]');if(mt){var rc=bgc;if(fc&&/^#[0-9a-f]{6}$/i.test(fc.color||"")){var n=parseInt(fc.color.slice(1),16);rc=[0,1,2].map(function(i){return Math.round(bgc[i]+(((n>>(16-i*8))&255)-bgc[i])*tw)})}mt.setAttribute("content","#"+rc.map(function(v){return("0"+v.toString(16)).slice(-2)}).join(""))}}catch(e){}</script>
@@ -114,7 +114,7 @@
           <p class="uphero__sub reveal">
             <strong class="mono">2026.11.17</strong>에 만들기로 마음먹고,
             <strong class="mono">2026.11.30</strong>에 첫 화면을 열었어요.
-            그날부터 <strong class="mono">2026.12.05</strong>의 다듬기까지,
+            그날부터 <strong class="mono">2026.12.10</strong>의 다듬기까지,
             무엇이 어떻게 바뀌었는지 버전과 시간 순서로 남겨 둡니다.
           </p>
           <div class="uphero__actions reveal">
@@ -192,17 +192,41 @@
       </div>
 
       <ol class="releases">
+        <!-- v1.7.9 -->
+        <li class="rel reveal">
+          <div class="rel__rail">
+            <span class="rel__dot" aria-hidden="true"></span>
+            <span class="rel__version rel__version--latest">v1.7.9</span>
+            <span class="rel__when mono">2026.12.10</span>
+          </div>
+          <article class="rel__card">
+            <header class="rel__head">
+              <h3 class="rel__title">한 주의 방송을 한눈에, 합방은 같이, 모르는 말은 사전에서</h3>
+              <span class="rel__tag">최신</span>
+            </header>
+            <p class="rel__sum">지난 7일 동안 누가 언제 방송을 켜고 몇 시간 했는지 막대로 모았어요. 합방 때 볼 멤버 2~4명을 고르면 동시 시청 링크와 전환 목록을 만들어 주고, 처음 보는 팬덤 말은 34개짜리 미니 사전에서 찾을 수 있어요. 자주 보는 멤버·곡·연혁·도구는 별표로 담아 두면 사이트 맨 위 퀵바에서 바로 열려요.</p>
+            <ul class="rel__items">
+              <li class="upd"><span class="upd__kind" data-kind="new">신규</span><p><strong>최근 7일 방송 기록</strong> — 라이브 페이지에 멤버별 <strong>뱅온·방종 타임라인</strong>이 생겼어요. 칸의 왼쪽이 0시, 오른쪽이 24시고, 막대 길이가 방송 시간이에요. 방송이 자정을 넘기면 다음 날 칸으로 이어지고, 막대를 누르면 그 방송의 다시보기가 열려요. 기록은 치지직에 남은 <strong>다시보기</strong>만으로 계산하고, 30분마다 자동으로 모아요</p></li>
+              <li class="upd"><span class="upd__kind" data-kind="new">신규</span><p><strong>합방 같이 보기</strong> — 합방할 때 멤버 2~4명을 고르면 <strong>PC에서 창을 나눠 여는</strong> 링크와 아이폰·아이패드에서 채널을 빠르게 바꿔 볼 <strong>전환 목록</strong>을 만들어요. 고른 멤버는 주소에 담겨서 그대로 공유할 수 있어요</p></li>
+              <li class="upd"><span class="upd__kind" data-kind="new">신규</span><p><strong>용어 · 밈 미니 사전</strong> — <strong>파스텔</strong>·<strong>뿡댕이</strong>·뱅온·합방처럼 스텔라이브에서 쓰는 말 34개를 한 페이지에 모았어요. 14명 팬덤 이름과 1~4기 유닛 이름, 팬들이 쓰는 밈까지 <strong>한국어 · English · 日本語</strong>로 읽을 수 있고, <strong>Ctrl+K</strong> 통합 검색에서도 바로 찾아져요</p></li>
+              <li class="upd"><span class="upd__kind" data-kind="new">신규</span><p><strong>내 즐겨찾기(★) 퀵바</strong> — 자주 보는 <strong>멤버·곡·연혁·도구·용어</strong>의 별표를 누르면 사이트 맨 위에 <strong>내 즐겨찾기 바</strong>가 생겨요. 담은 것은 이 브라우저에만 저장되고, 어느 페이지에서든 한 번에 열 수 있어요</p></li>
+            </ul>
+            <p class="rel__commits">
+              <a href="https://github.com/panda-lror7l/stelnote/commits/main" target="_blank" rel="noopener">커밋 기록</a>
+            </p>
+          </article>
+        </li>
+
         <!-- v1.7.8 -->
         <li class="rel reveal">
           <div class="rel__rail">
             <span class="rel__dot" aria-hidden="true"></span>
-            <span class="rel__version rel__version--latest">v1.7.8</span>
+            <span class="rel__version">v1.7.8</span>
             <span class="rel__when mono">2026.12.05</span>
           </div>
           <article class="rel__card">
             <header class="rel__head">
               <h3 class="rel__title">최애의 남은 날을 맨 위에, 라이브는 부드럽게</h3>
-              <span class="rel__tag">최신</span>
             </header>
             <p class="rel__sum">홈 맨 위에 최애의 다음 생일·데뷔 기념일까지 남은 날을 한 줄로 띄웠어요. 라이브 페이지는 카드가 도착하기 전에 같은 모양의 자리표시자가 먼저 떠서 기다리는 동안 화면이 비어 보이지 않고, 이제 사이트 어디서든 문의나 오류를 바로 보낼 수 있어요.</p>
             <ul class="rel__items">
