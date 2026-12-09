@@ -43,7 +43,8 @@
     arrow: '<path d="M7 17 17 7"/><path d="M9 7h8v8"/>',
     cake: '<path d="M4 20h16"/><path d="M5 20v-6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6"/><path d="M12 8.5V6"/><circle cx="12" cy="4.6" r="1.2"/>',
     gamepad: '<rect x="2.5" y="7.5" width="19" height="9" rx="4.5"/><path d="M7 10.5v3M5.5 12h3M16 11.5h.01M18 13.5h.01"/>',
-    link: '<path d="M10.5 13.5a4 4 0 0 0 5.7 0l2.3-2.3a4 4 0 0 0-5.7-5.7L11.6 6.7"/><path d="M13.5 10.5a4 4 0 0 0-5.7 0l-2.3 2.3a4 4 0 0 0 5.7 5.7l1.2-1.2"/>'
+    link: '<path d="M10.5 13.5a4 4 0 0 0 5.7 0l2.3-2.3a4 4 0 0 0-5.7-5.7L11.6 6.7"/><path d="M13.5 10.5a4 4 0 0 0-5.7 0l-2.3 2.3a4 4 0 0 0 5.7 5.7l1.2-1.2"/>',
+    book: '<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5A1.5 1.5 0 0 0 20 18.5z"/>'
   };
   const svg = (name, cls) =>
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="' + (cls || "") + '" aria-hidden="true">' + (ICON[name] || ICON.link) + "</svg>";
@@ -433,17 +434,37 @@
 
   /* ---------------- links ---------------- */
   function renderLinks() {
-    const card = (l) =>
-      '<a class="linkcard" style="--c:' + l.color + '" href="' + l.url + '" target="_blank" rel="noopener">' +
-        '<span class="linkcard__icon">' + svg(l.icon) + "</span>" +
-        '<span class="linkcard__body">' +
-          '<span class="linkcard__name">' + escapeHtml(l.name) + "</span>" +
-          '<span class="linkcard__desc">' + escapeHtml(l.desc) + "</span>" +
-        "</span>" +
-        '<span class="linkcard__arrow">' + svg("arrow") + "</span>" +
-      "</a>";
+    const card = (l) => {
+      const local = !/^https?:/i.test(l.url || "");
+      const star = l.star
+        ? '<span class="linkcard__star" role="presentation" data-star="' + escapeHtml(l.star) + '"' +
+            ' data-star-name="' + escapeHtml(l.name) + '"' +
+            ' data-star-sub="' + escapeHtml(l.desc || "") + '"' +
+            ' data-star-href="' + escapeHtml(l.url) + '"' +
+            ' data-star-color="' + escapeHtml(l.color || "") + '"' +
+            ' data-star-type="tool" aria-hidden="true">★</span>'
+        : "";
+      return (
+        '<a class="linkcard" style="--c:' + l.color + '" href="' + l.url + '"' +
+          (local ? "" : ' target="_blank" rel="noopener"') + ">" +
+          '<span class="linkcard__icon">' + svg(l.icon) + "</span>" +
+          '<span class="linkcard__body">' +
+            '<span class="linkcard__name">' + escapeHtml(l.name) + "</span>" +
+            '<span class="linkcard__desc">' + escapeHtml(l.desc) + "</span>" +
+          "</span>" +
+          star +
+          '<span class="linkcard__arrow">' + svg("arrow") + "</span>" +
+        "</a>"
+      );
+    };
+    // 이 사이트 안에서 만든 도구는 링크 허브 맨 끝에 함께 둔다.
+    const here = [
+      { name: "용어 · 밈 사전", desc: "파스텔 · 뿡댕이 · 합방까지", url: "terms.html", icon: "book", color: "#a9e5ff", star: "l-terms" },
+      { name: "합방 같이 보기", desc: "2~4명 동시 시청 링크", url: "multiview.html", icon: "grid", color: "#ad97f3", star: "l-multiview" }
+    ];
     $("#officialLinks").innerHTML = DATA.links.official.map(card).join("");
-    $("#toolLinks").innerHTML = DATA.links.tools.map(card).join("");
+    $("#toolLinks").innerHTML = DATA.links.tools.map(card).join("") + here.map(card).join("");
+    if (window.STELNOTE && window.STELNOTE.stars) window.STELNOTE.stars.paint();
   }
   renderLinks();
 
@@ -486,7 +507,13 @@
             '<span class="mcard__gen">' + T(m.gen) + " · " + escapeHtml(T(m.unit)) + "</span>" +
             '<span class="mcard__dday">' + (dd === 0 ? "TODAY" : "D-" + dd) + "</span>" +
           "</span>" +
-          '<span class="mcard__avatarwrap"><span class="mcard__avatar" aria-hidden="true">' + avatarInner(m) + "</span></span>" +
+          '<span class="mcard__avatarwrap"><span class="mcard__avatar" aria-hidden="true">' + avatarInner(m) + "</span>" +
+            '<span class="mcard__starwrap" role="presentation" data-star="m-' + m.id + '"' +
+              ' data-star-name="' + escapeHtml(display) + '"' +
+              ' data-star-sub="' + escapeHtml(T(m.gen) + " · " + T(m.unit)) + '"' +
+              ' data-star-href="index.html?member=' + encodeURIComponent(m.id) + '#members"' +
+              ' data-star-color="' + m.color + '" data-star-type="member" aria-hidden="true">★</span>' +
+          "</span>" +
           '<span class="mcard__name">' + escapeHtml(display) + "</span>" +
           '<span class="mcard__en">' + escapeHtml(second) + "</span>" +
           '<span class="mcard__meta">' + svg("cake") + " " + fmtBirthdayField(m) + "</span>" +
@@ -546,6 +573,7 @@
     }
     $("#modalTag").textContent = m.tagline;
     paintModalFav(m);
+    paintModalStar(m);
 
     const next = nextBirthday(m.birthday);
     const dd = daysUntil(next);
@@ -612,6 +640,19 @@
     panel.focus();
     renderModalLive(id);
     loadFan(id);
+  }
+
+  // 프로필 창에서도 별표로 담아 둘 수 있게
+  function paintModalStar(m) {
+    const btn = $("#modalStar");
+    if (!btn) return;
+    btn.setAttribute("data-star", "m-" + m.id);
+    btn.setAttribute("data-star-name", m.name);
+    btn.setAttribute("data-star-sub", T(m.gen) + " · " + T(m.unit));
+    btn.setAttribute("data-star-href", "index.html?member=" + encodeURIComponent(m.id) + "#members");
+    btn.setAttribute("data-star-color", m.color);
+    btn.setAttribute("data-star-type", "member");
+    if (window.STELNOTE && window.STELNOTE.stars) window.STELNOTE.stars.paint();
   }
 
   function closeModal() {
@@ -1273,6 +1314,11 @@
         '<li class="tl" data-year="' + y + '" data-cat="' + t.cat + '" style="--cat:' + CAT_HEX[t.cat] + '">' +
           '<span class="tl__dot" aria-hidden="true"></span>' +
           '<article class="tl__card">' +
+            '<span class="tl__star" role="presentation" data-star="t-' + t.date + '"' +
+              ' data-star-name="' + escapeHtml(t.title) + '"' +
+              ' data-star-sub="' + escapeHtml(y + "." + m + "." + d + " · " + cat.label) + '"' +
+              ' data-star-href="index.html?tl=' + encodeURIComponent(t.date) + '#timeline"' +
+              ' data-star-color="' + CAT_HEX[t.cat] + '" data-star-type="timeline" aria-hidden="true">★</span>' +
             '<div class="tl__meta">' +
               '<span class="tl__date">' + y + "." + m + "." + d + "</span>" +
               '<span class="tl__tag">' + cat.label + "</span>" +
@@ -1347,6 +1393,17 @@
       '<span class="theme-tag">' + (THEME_LABEL[t] || t) + "</span>"
     ).join("");
     $("#songLink").href = "https://www.youtube.com/watch?v=" + s.id;
+    const star = $("#songStar");
+    if (star) {
+      const url = "https://www.youtube.com/watch?v=" + s.id;
+      star.setAttribute("data-star", "s-" + s.id);
+      star.setAttribute("data-star-name", s.title);
+      star.setAttribute("data-star-sub", s.artist || "");
+      star.setAttribute("data-star-href", url);
+      star.setAttribute("data-star-color", "#f4a5c2");
+      star.setAttribute("data-star-type", "song");
+      if (window.STELNOTE && window.STELNOTE.stars) window.STELNOTE.stars.paint();
+    }
     renderPoster(s);
   }
 

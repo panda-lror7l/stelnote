@@ -547,7 +547,72 @@
       "Couldn't send it. Please try again in a moment.",
       "送信できませんでした。しばらくしてからもう一度お試しください。"
     ],
-    "생방송 상태를 불러오는 중…": ["Loading live status…", "配信状況を読み込み中…"]
+    "생방송 상태를 불러오는 중…": ["Loading live status…", "配信状況を読み込み中…"],
+
+    /* 내 즐겨찾기(★) 퀵바 */
+    "내 즐겨찾기": ["My favorites", "お気に入り"],
+    "편집": ["Edit", "編集"],
+    "완료": ["Done", "完了"],
+    "즐겨찾기에 담기": ["Save to favorites", "お気に入りに追加"],
+    "즐겨찾기에서 빼기": ["Remove from favorites", "お気に入りから削除"],
+    "이 곡을 즐겨찾기에 담기": ["Save this song to favorites", "この曲をお気に入りに追加"],
+    "★ 즐겨찾기에 담았어요. 위쪽 퀵바에서 바로 열 수 있어요.": [
+      "★ Saved to favorites. Open it any time from the bar at the top.",
+      "★ お気に入りに追加しました。上部のバーからいつでも開けます。"
+    ],
+    "★ 즐겨찾기에서 뺐어요": ["★ Removed from favorites", "★ お気に入りから削除しました"],
+    "즐겨찾기는 40개까지 담을 수 있어요": [
+      "You can keep up to 40 favorites.",
+      "お気に入りは40件まで保存できます。"
+    ],
+    "즐겨찾기": ["Favorites", "お気に入り"],
+
+    /* 용어 사전 */
+    "용어 사전": ["Glossary", "用語辞典"],
+    "용어 · 밈 사전": ["Glossary of terms & memes", "用語・ミーム辞典"],
+    "사전": ["Glossary", "辞典"],
+    "스텔라이브에서": ["The words", "STELLIVEで"],
+    "쓰는 말들": ["STELLIVE fans use", "使われる言葉"],
+    "파스텔, 뿡댕이, 뱅온, 합방… 처음 들어 보는 말이 나와도 괜찮아요.": [
+      "Pastel, Ppungdaengi, going live, collab streams — it's fine if these are new to you.",
+      "パステル、プンデンイ、配信開始、コラボ配信… 初めて聞く言葉があっても大丈夫。"
+    ],
+    "의 말을 한 페이지에 모았어요.": [" words, all on one page.", " の言葉を1ページにまとめました。"],
+    "멤버 도감": ["Member archive", "メンバー図鑑"],
+    "합방 같이 보기": ["Watch a collab together", "コラボを一緒に見る"],
+    "말을 찾아보세요 (예: 뿡댕이, 합방)": ["Find a word (e.g. Ppungdaengi, collab)", "言葉を探す（例：プンデンイ、コラボ）"],
+    "용어 검색": ["Search the glossary", "用語を検索"],
+    "말 종류": ["Word type", "言葉の種類"],
+    "전체": ["All", "すべて"],
+    "기본": ["Basics", "基本"],
+    "기수 · 유닛": ["Generation", "期・ユニット"],
+    "팬덤 이름": ["Fandom name", "ファンダム名"],
+    "방송": ["Streaming", "配信"],
+    "밈": ["Meme", "ミーム"],
+    "찾는 말이 없어요. 다른 말로 한 번 더 찾아보세요.": [
+      "No match. Try another word.",
+      "見つかりません。別の言葉で探してみてください。"
+    ],
+    "※ 팬덤 이름·기수 이름은 공식 프로필과 공지, 한국어 위키백과·나무위키를 교차 확인해 적었어요.": [
+      "Fandom and generation names were checked against official profiles and notices, the Korean Wikipedia and Namu Wiki.",
+      "ファンダム名・期の名前は公式プロフィールと告知、韓国語版Wikipedia・ナムウィキを照合して書きました。"
+    ],
+    "확인되지 않은 이야기는 넣지 않았고, 밈은 팬들 사이에서 실제로 쓰이는 표현만 골랐어요.": [
+      "Nothing unverified was added, and only memes fans actually use were included.",
+      "未確認の話は載せず、ミームはファンの間で実際に使われる表現だけを選びました。"
+    ],
+    "원문은 항상": ["For the original, always check", "原文はいつも"],
+    "공지에서 확인해 주세요.": ["notices.", "のお知らせで確認してください。"],
+    "· 확인일 2026.12.10": ["· checked 2026.12.10", "· 確認日 2026.12.10"],
+
+    /* 최근 7일 방송 기록 */
+    "용어": ["Glossary term", "用語"],
+    "멤버·용어·곡·연혁·업데이트를 한 번에 찾아요. Ctrl+K (⌘K)": [
+      "Search members, glossary, songs, history and updates at once. Ctrl+K (⌘K)",
+      "メンバー・用語・曲・沿革・更新を一度に検索。Ctrl+K (⌘K)"
+    ],
+    "최근 7일 방송 기록": ["Broadcast log · last 7 days", "直近7日の配信記録"],
+    "합방 동시 시청": ["Collab multi-view", "コラボ同時視聴"]
   };
 
   const ext = (href, text) => '<a href="' + href + '" target="_blank" rel="noopener">' + text + '</a>';

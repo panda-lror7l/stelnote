@@ -16,8 +16,8 @@
   const esc = (v) =>
     String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-  const KIND_LABEL = { member: "멤버", song: "곡", timeline: "연혁", update: "업데이트", page: "페이지" };
-  const KIND_ORDER = ["member", "song", "timeline", "update", "page"];
+  const KIND_LABEL = { member: "멤버", term: "용어", song: "곡", timeline: "연혁", update: "업데이트", page: "페이지" };
+  const KIND_ORDER = ["member", "term", "song", "timeline", "update", "page"];
 
   let modal = null;
   let input = null;
@@ -47,8 +47,7 @@
       });
     });
 
-    (Array.isArray(DATA.songs) ? DATA.songs : []).forEach((s) => {
-      if (!s || !s.id) return;
+    (Array.isArray(DATA.songs) ? DATA.songs : []).forEach((s) => {      if (!s || !s.id) return;
       items.push({
         kind: "song",
         title: s.title,
@@ -69,7 +68,21 @@
       });
     });
 
-    const here = location.pathname.indexOf("live.html") >= 0 ? "live.html" : null;
+    // 용어 · 밈 사전 (terms.html) — 말을 그대로 찾을 수 있게
+    const gloss = (window.STELNOTE_TERMS && Array.isArray(window.STELNOTE_TERMS.items)) ? window.STELNOTE_TERMS.items : [];
+    gloss.forEach((g) => {
+      if (!g || !g.id) return;
+      const d = g.d || {};
+      items.push({
+        kind: "term",
+        title: g.ko,
+        sub: [g.en, "용어"].filter(Boolean).join(" · "),
+        hay: [g.ko, g.en, g.ja, d.ko, d.en, d.ja].filter(Boolean).join(" ").toLowerCase(),
+        href: "terms.html#t-" + g.id
+      });
+    });
+
+    const HERE = location.pathname.indexOf("live.html") >= 0 ? "live.html" : null;
     [
       ["D-DAY", "index.html#dday"],
       ["올인원 링크 허브", "index.html#links"],
@@ -77,12 +90,15 @@
       ["스텔라이브 연혁", "index.html#timeline"],
       ["오늘의 추천곡", "index.html#song"],
       ["지금 생방송", "live.html#onair"],
+      ["최근 7일 방송 기록", "live.html#week7"],
       ["확정 방송 일정", "live.html#schedule"],
       ["방송 알림", "live.html#notify"],
+      ["용어 · 밈 사전", "terms.html"],
+      ["합방 같이 보기", "multiview.html"],
       ["내 스텔라이브 기록", "records.html"],
       ["업데이트 기록", "updates.html"]
     ].forEach(([title, href]) => {
-      if (here && href === here) return;
+      if (HERE && href === HERE) return;
       items.push({ kind: "page", title: title, sub: href.replace("#", " · "), hay: (title + " " + href).toLowerCase(), href: href });
     });
 
@@ -166,7 +182,7 @@
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>' +
           "</button>" +
         "</div>" +
-        '<p class="search__hint" id="searchHint">' + esc(T("멤버·곡·연혁·업데이트를 한 번에 찾아요. Ctrl+K (⌘K)")) + "</p>" +
+        '<p class="search__hint" id="searchHint">' + esc(T("멤버·용어·곡·연혁·업데이트를 한 번에 찾아요. Ctrl+K (⌘K)")) + "</p>" +
         '<div class="search__list" id="searchList" role="listbox" aria-label="' + esc(T("통합 검색")) + '"></div>' +
         '<p class="search__empty" id="searchEmpty" hidden>' + esc(T("찾는 게 없어요. 다른 말로 한 번 더 찾아보세요.")) + "</p>" +
         '<div class="search__foot"><span>↑ ↓</span><span>' + esc(T("이동")) + '</span><span>↵ Enter</span><span>esc ' + esc(T("닫기")) + "</span></div>" +
@@ -236,6 +252,7 @@
 
   function iconOf(kind) {
     if (kind === "member") return "★";
+    if (kind === "term") return "📖";
     if (kind === "song") return "♪";
     if (kind === "timeline") return "⌛";
     if (kind === "update") return "✎";
@@ -278,6 +295,21 @@
         return;
       }
       location.href = "index.html?tl=" + encodeURIComponent(row.date) + "#timeline";
+      return;
+    }
+    if (row.kind === "term") {
+      // 이미 사전 페이지라면 그 자리에서 그 말로 이동한다.
+      if (window.STELNOTE.glossary && $("#glosGrid")) {
+        const id = String(row.href || "").split("#")[1] || "";
+        const el = document.getElementById(id);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "center" });
+          el.classList.add("is-flash");
+          setTimeout(() => el.classList.remove("is-flash"), 2000);
+          return;
+        }
+      }
+      location.href = row.href;
       return;
     }
     if (row.href) {
