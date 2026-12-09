@@ -38,6 +38,7 @@
   let kind = "all";
   let query = "";
 
+
   const kindLabel = (k) => (KIND[k] || { ko: k })[langOf()] || (KIND[k] || { ko: k }).ko;
 
   function nameOf(item) {
@@ -86,7 +87,7 @@
         '<div class="gcard__top">' +
           '<h3 class="gcard__term">' + esc(nameOf(item)) + "</h3>" +
           (sub ? '<span class="gcard__en">' + esc(sub) + "</span>" : "") +
-          '<span class="gcard__star" role="presentation" ' + starAttrs(item) + ' aria-hidden="true">★</span>' +
+          '<button class="gcard__star" type="button" ' + starAttrs(item) + ' aria-label="' + esc(item.ko) + '">★</button>' +
         "</div>" +
         '<p class="gcard__desc">' + esc(descOf(item)) + "</p>" +
         '<span class="gcard__kind">' + esc(kindLabel(item.kind)) + "</span>" +
