@@ -197,6 +197,60 @@
     </div>
   </section>
 
+  <!-- ============ 7-DAY BROADCAST LOG ============ -->
+  <section class="section section--alt" id="week7">
+    <div class="wrap">
+      <header class="head reveal">
+        <p class="head__eyebrow">BROADCAST LOG</p>
+        <h2 class="head__title">최근 7일 방송 기록</h2>
+        <p class="head__desc">지난 한 주 동안 누가 몇 시에 방송을 켜고 몇 시간 했는지 한눈에 모았어요. 칸의 왼쪽은 0시, 오른쪽은 24시고, 막대 길이가 방송 시간이에요. 방송 기록은 치지직에 남은 <strong>다시보기</strong>로 계산해요.</p>
+      </header>
+
+      <div class="bc" id="bcWrap">
+        <div class="bc__stat reveal">
+          <div class="bcstat"><span class="bcstat__k">이번 주 방송 시간</span><strong class="bcstat__v" id="bcTotal">–</strong></div>
+          <div class="bcstat"><span class="bcstat__k">방송 편수</span><strong class="bcstat__v" id="bcCount">–</strong></div>
+          <div class="bcstat"><span class="bcstat__k">가장 많이 켠 멤버</span><strong class="bcstat__v" id="bcTop">–</strong></div>
+          <span class="bc__stamp mono" id="bcStamp"></span>
+        </div>
+
+        <div class="bc__scroll reveal">
+          <div class="bc__inner" id="bcGrid" role="table" aria-label="최근 7일 멤버별 방송 타임라인"></div>
+        </div>
+
+        <div class="bc__empty" id="bcEmpty" hidden>
+          <p class="bc__empty-title">방송 기록을 모으는 중이에요</p>
+          <p class="bc__empty-desc">치지직 다시보기가 올라오면 이 자리에 멤버별 타임라인이 채워져요.<br>보통 방송이 끝난 뒤 몇 분 안에 들어와요.</p>
+        </div>
+
+        <p class="bc__note" id="bcNote">
+          ※ 방송이 끝나면 올라오는 다시보기의 <strong>길이</strong>와 <strong>올라온 시각</strong>으로 뱅온·방종 시각을 계산해요. 다시보기를 남기지 않은 방송은 빠지고, 방송이 자정을 넘기면 다음 날 칸으로 이어져요.
+          기록은 하루 몇 번 자동으로 모아요. 막대를 누르면 그 방송의 치지직 다시보기가 열려요.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COLLAB BUILDER ============ -->
+  <section class="section" id="collab">
+    <div class="wrap">
+      <div class="collabcard reveal">
+        <div class="collabcard__body">
+          <p class="collabcard__eyebrow">COLLAB VIEWER</p>
+          <h2 class="collabcard__title">합방은 같이 보기</h2>
+          <p class="collabcard__desc">
+            합방할 때 멤버 2~4명을 고르면 PC에서 한 화면으로 볼 링크와
+            아이폰·아이패드에서 채널을 빠르게 바꿔 볼 목록을 만들어 드려요.
+          </p>
+        </div>
+        <a class="btn btn--primary collabcard__go" href="multiview.html">
+          동시 시청 링크 만들기
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ LIVE ALERTS ============ -->
   <section class="section section--alt" id="notify" style="padding-top:clamp(40px,5vw,64px)">
     <div class="wrap">
@@ -330,6 +384,7 @@
 <script src="assets/js/terms.js?v=20261210a"></script>
 <script src="assets/js/stars.js?v=20261210a"></script>
 <script src="assets/js/live.js?v=20261210a"></script>
+<script src="assets/js/broadcasts.js?v=20261210a"></script>
 <script src="assets/js/search.js?v=20261210a"></script>
 </body>
 </html>
