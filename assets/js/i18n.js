@@ -573,14 +573,21 @@
     "사전": ["Glossary", "辞典"],
     "스텔라이브에서": ["The words", "STELLIVEで"],
     "쓰는 말들": ["STELLIVE fans use", "使われる言葉"],
-    "파스텔, 뿡댕이, 뱅온, 합방… 처음 들어 보는 말이 나와도 괜찮아요.": [
-      "Pastel, Ppungdaengi, going live, collab streams — it's fine if these are new to you.",
-      "パステル、プンデンイ、配信開始、コラボ配信… 初めて聞く言葉があっても大丈夫。"
-    ],
     "의 말을 한 페이지에 모았어요.": [" words, all on one page.", "語を1ページにまとめました。"],
     "GLOSSARY · 용어 사전": ["GLOSSARY", "用語辞典"],
+    "파스텔, 뿡댕이, 뱅온, 합방… 처음 들어 보는 말이 나와도 괜찮아요. 공식 공지와 공개 자료로 확인한": [
+      "Pastel, Ppungdaengi, going live, collab streams — it's fine if these are new. Every word here was checked against official notices and public sources —",
+      "パステル、プンデンイ、配信開始、コラボ配信… 初めて聞く言葉があっても大丈夫。公式のお知らせと公開資料で確認した"
+    ],
+    "※ 팬덤 이름·기수 이름은 공식 프로필과 공지, 한국어 위키백과·나무위키를 교차 확인해 적었어요. 확인되지 않은 이야기는 넣지 않았고, 밈은 팬들 사이에서 실제로 쓰이는 표현만 골랐어요. 원문은 항상": [
+      "Fandom and generation names were checked against official profiles and notices, the Korean Wikipedia and Namu Wiki. Nothing unverified is included, and only memes fans actually use are listed. For the original, always check",
+      "ファンダム名・期の名前は公式プロフィールと告知、韓国語版Wikipedia・ナムウィキを照合して書きました。未確認の話は載せず、ミームはファンの間で実際に使われる表現だけを選びました。原文はいつも"
+    ],
+    "※ 이 페이지는 치지직의 공식 도구가 아니에요. 방송 시청은 각 멤버의 치지직 채널에서 이루어지고, Mul.Live는 다른 사람이 만든 외부 사이트라 치지직을 보려면 전용 확장 프로그램이 필요해요.": [
+      "* This page is not an official CHZZK tool. Streams are watched on each member's CHZZK channel, and Mul.Live is an outside site made by someone else that needs its own browser extension to play CHZZK streams.",
+      "※ このページはチジクの公式ツールではありません。視聴は各メンバーのチジクチャンネルで行われ、Mul.Liveは他の人が作った外部サイトで、チジクを見るには専用の拡張機能が必要です。"
+    ],
     "COLLAB VIEWER · 합방 같이 보기": ["COLLAB VIEWER", "コラボ同時視聴"],
-    "공식 공지와 공개 자료로 확인한": ["Checked against official notices and public sources —", "公式のお知らせと公開資料で確認した"],
     "34개": ["34", "34"],
     "이 사전은 팬이 읽기 쉽게 정리한 것이며, 공식 용어 정의가 아닙니다.": [
       "This glossary is a fan-written reading aid, not an official list of terms.",
@@ -612,14 +619,6 @@
     "찾는 말이 없어요. 다른 말로 한 번 더 찾아보세요.": [
       "No match. Try another word.",
       "見つかりません。別の言葉で探してみてください。"
-    ],
-    "※ 팬덤 이름·기수 이름은 공식 프로필과 공지, 한국어 위키백과·나무위키를 교차 확인해 적었어요.": [
-      "Fandom and generation names were checked against official profiles and notices, the Korean Wikipedia and Namu Wiki.",
-      "ファンダム名・期の名前は公式プロフィールと告知、韓国語版Wikipedia・ナムウィキを照合して書きました。"
-    ],
-    "확인되지 않은 이야기는 넣지 않았고, 밈은 팬들 사이에서 실제로 쓰이는 표현만 골랐어요.": [
-      "Nothing unverified was added, and only memes fans actually use were included.",
-      "未確認の話は載せず、ミームはファンの間で実際に使われる表現だけを選びました。"
     ],
     "원문은 항상": ["For the original, always check", "原文はいつも"],
     "공지에서 확인해 주세요.": ["notices.", "のお知らせで確認してください。"],
@@ -672,14 +671,6 @@
     " — 사파리 창을 두 개 띄워 화면을 나눠 볼 수 있어요.": [
       " — you can open two Safari windows and split the screen.",
       " — Safariのウィンドウを2つ開いて画面を分けて見られます。"
-    ],
-    "※ 이 페이지는 치지직의 공식 도구가 아니에요. 방송 시청은 각 멤버의 치지직 채널에서 이루어지고, ": [
-      "* This page is not an official CHZZK tool. Streams are watched on each member's CHZZK channel, and ",
-      "※ このページはチジクの公式ツールではありません。視聴は各メンバーのチジクチャンネルで行われ、"
-    ],
-    "Mul.Live는 다른 사람이 만든 외부 사이트라 치지직을 보려면 전용 확장 프로그램이 필요해요.": [
-      "Mul.Live is an outside site made by someone else, and needs its own browser extension to play CHZZK streams.",
-      "Mul.Liveは他の人が作した外部サイトで、チジクを見るには専用の拡張機能が必要です。"
     ],
     "한 번에 4명까지 고를 수 있어요. 하나를 빼고 다시 골라 주세요.": [
       "Up to 4 members at a time. Remove one and pick again.",
