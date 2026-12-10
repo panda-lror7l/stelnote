@@ -192,7 +192,7 @@
       '<div class="bcrow bcrow--ruler" aria-hidden="true">' +
         '<div class="bcrow__who"></div>' +
         '<div class="bcrow__days">' +
-          days.map(() => '<div class="bcrow__day"><span class="bcrow__ruler">0</span><span class="bcrow__ruler">6</span><span class="bcrow__ruler">12</span><span class="bcrow__ruler">18</span><span class="bcrow__ruler">24</span></div>').join("") +
+          days.map(() => '<div class="bcrow__day"><span class="bcrow__ruler">0</span><span class="bcrow__ruler">12</span><span class="bcrow__ruler">24</span></div>').join("") +
         "</div>" +
       "</div>";
 

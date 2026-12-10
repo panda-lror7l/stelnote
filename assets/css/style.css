@@ -2799,3 +2799,18 @@ html.has-stars .mvside{top:calc(var(--qs-h) + var(--qs-top) + var(--nav-h) + var
 .collabcard__desc{margin-top:8px;font-size:13px;line-height:1.75;color:var(--text-2);word-break:keep-all}
 .collabcard__go{flex:none}
 @media (max-width:520px){.collabcard__go{width:100%;justify-content:center}}
+
+/* 앵커로 이동할 때 고정 머리(퀵 바 · 메뉴 · 별표 바)에 가리지 않게 */
+section[id],[id^="t-"]{scroll-margin-top:calc(var(--qs-h) + var(--qs-top) + var(--nav-h) + 18px)}
+html.has-notice section[id],html.has-notice [id^="t-"]{
+  scroll-margin-top:calc(var(--qs-h) + var(--qs-top) + var(--nav-h) + 38px + 18px)}
+html.has-stars section[id],html.has-stars [id^="t-"]{
+  scroll-margin-top:calc(var(--qs-h) + var(--qs-top) + var(--nav-h) + var(--star-h) + 18px)}
+html.has-stars.has-notice section[id],html.has-stars.has-notice [id^="t-"]{
+  scroll-margin-top:calc(var(--qs-h) + var(--qs-top) + var(--nav-h) + var(--star-h) + 38px + 18px)}
+
+/* 방송 기록 눈금: 0 · 12 · 24 */
+.bcrow__ruler{font-size:9px;color:var(--text-3)}
+.bcrow__ruler:nth-child(1){left:0;transform:none}
+.bcrow__ruler:nth-child(2){left:50%;transform:translateX(-50%)}
+.bcrow__ruler:nth-child(3){left:100%;transform:translateX(-100%)}
