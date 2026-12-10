@@ -567,28 +567,6 @@
     ],
     "즐겨찾기": ["Favorites", "お気に入り"],
 
-    /* 합방 같이 보기 */
-    "※ 이 페이지는 치지직의 공식 도구가 아니에요. 방송 시청은 각 멤버의 치지직 채널에서 이루어지고, Mul.Live는 다른 사람이 만든 외부 사이트라 치지직을 보려면 전용 확장 프로그램이 필요해요.": [
-      "* This page is not an official CHZZK tool. Streams are watched on each member's CHZZK channel, and Mul.Live is an outside site made by someone else that needs its own browser extension to play CHZZK streams.",
-      "※ このページはチジクの公式ツールではありません。視聴は各メンバーのチジクチャンネルで行われ、Mul.Liveは他の人が作った外部サイトで、チジクを見るには専用の拡張機能が必要です。"
-    ],
-    "COLLAB VIEWER · 합방 같이 보기": ["COLLAB VIEWER", "コラボ同時視聴"],
-    "멤버 정보·사진·일정·곡의 모든 권리는 스텔라이브(STELLIVE)와 원저작자에게 있습니다.": [
-      "All rights to member information, photos, schedules and songs belong to STELLIVE and the original creators.",
-      "メンバー情報・写真・日程・曲のすべての権利はSTELLIVEと原著作者にあります。"
-    ],
-    "방송·영상의 모든 권리는 스텔라이브(STELLIVE)와 원저작자에게 있습니다.": [
-      "All rights to streams and videos belong to STELLIVE and the original creators.",
-      "配信・映像のすべての権利はSTELLIVEと原著作者にあります。"
-    ],
-    "이 페이지는 시청 링크를 정리해 줄 뿐, 방송을 다시 송출하거나 저장하지 않아요.": [
-      "This page only collects viewing links; it does not restream or store broadcasts.",
-      "このページは視聴リンクをまとめるだけで、配信を再送信したり保存したりしません。"
-    ],
-    "멤버 도감": ["Member archive", "メンバー図鑑"],
-    "합방 같이 보기": ["Watch a collab together", "コラボを一緒に見る"],
-    "전체": ["All", "すべて"],
-
     /* 최근 7일 방송 기록 */
     "멤버·곡·연혁·업데이트를 한 번에 찾아요. Ctrl+K (⌘K)": [
       "Search members, songs, history and updates at once. Ctrl+K (⌘K)",
@@ -596,64 +574,6 @@
     ],
     "최근 7일 방송 기록": ["Broadcast log · last 7 days", "直近7日の配信記録"],
 
-    /* 합방 같이 보기 */
-    "열기": ["Open", "開く"],
-    "비우기": ["Clear", "クリア"],
-    "멤버 고르기": ["Pick members", "メンバーを選ぶ"],
-    "고른 멤버": ["Picked", "選んだメンバー"],
-    "아직 고른 멤버가 없어요.": ["No members picked yet.", "まだメンバーを選んでいません。"],
-    "왼쪽에서 두 명 이상 골라 주세요.": ["Pick two or more on the left.", "左から2人以上選んでください。"],
-    "PC에서 창 나눠 열기": ["Open split windows on PC", "PCでウィンドウを並べて開く"],
-    "Mul.Live로 보기": ["Watch on Mul.Live", "Mul.Liveで見る"],
-    "공유 링크 복사": ["Copy share link", "共有リンクをコピー"],
-    "2~4명까지 고를 수 있어요. 방송 중인 멤버에는 초록 불이 켜져요.": [
-      "Pick 2 to 4 members. A green dot means the member is live now.",
-      "2〜4人まで選べます。配信中のメンバーには緑のランプが付きます。"
-    ],
-    "합방은 같이 봐야": ["A collab is best watched together", "コラボはみんなで見るのが"],
-    "제맛이죠": ["that's the whole point.", "一番の楽しみ"],
-    "합방할 때 멤버 2~4명을 고르면, PC에서 한 화면으로 볼 링크와 아이폰·아이패드에서 채널을 빠르게 바꿔 볼 목록을 만들어 드려요. 치지직은 다른 사이트 안에 영상을 넣는 걸 막아 두어서, 이 페이지는": [
-      "Pick 2 to 4 members and this page builds links for watching them side by side on a PC, plus a quick switch list for iPhone and iPad. CHZZK blocks its player inside other sites, so this page builds",
-      "コラボのときにメンバーを2〜4人選ぶと、PCで並べて見るリンクと、iPhone・iPadでチャンネルを素早く切り替えるリストを作ります。チジクは他のサイト内への埋め込みを禁止しているため、このページは"
-    ],
-    "치지직은 다른 사이트 안에 영상을 넣는 걸 막아 두어서, 이 페이지는 ": [
-      "CHZZK blocks its player inside other sites, so this page builds ",
-      "チジクは他のサイト内への埋め込みを禁止しているため、このページは"
-    ],
-    "링크와 전환 목록": ["links and switch lists", "リンクと切替リスト"],
-    "을 만들어요.": [" instead.", "を作ります。"],
-    "PC": ["PC", "PC"],
-    " — 위 버튼을 누르면 고른 채널이 창 여러 개로 열려요. 브라우저가 창을 막으면 한 번만 허용해 주세요.": [
-      " — the button above opens each channel in its own window. If the browser blocks them, allow pop-ups once.",
-      " — 上のボタンで選んだチャンネルが複数のウィンドウで開きます。ブラウザが遮断したら一度許可してください。"
-    ],
-    " — 아래 목록에서 보고 싶은 채널을 차례로 열고, 뒤로 오면 이 목록이 그대로 있어요.": [
-      " — open each channel from the list below, and this list is still here when you come back.",
-      " — 下のリストから見たいチャンネルを順に開き、戻ってもこのリストはそのまま残ります。"
-    ],
-    "아이폰": ["iPhone", "iPhone"],
-    "아이패드": ["iPad", "iPad"],
-    " — 사파리 창을 두 개 띄워 화면을 나눠 볼 수 있어요.": [
-      " — you can open two Safari windows and split the screen.",
-      " — Safariのウィンドウを2つ開いて画面を分けて見られます。"
-    ],
-    "한 번에 4명까지 고를 수 있어요. 하나를 빼고 다시 골라 주세요.": [
-      "Up to 4 members at a time. Remove one and pick again.",
-      "一度に選べるのは4人までです。1人外して選び直してください。"
-    ],
-    "브라우저가 새 창을 막았어요. 주소창 오른쪽의 팝업 차단을 허용한 뒤 다시 눌러 주세요.": [
-      "The browser blocked the new windows. Allow pop-ups in the address bar and press again.",
-      "ブラウザが新しいウィンドウを遮断しました。アドレスバー右のポップアップ許可をオンにして、もう一度押してください。"
-    ],
-    "공유 링크를 복사했어요. 친구에게 붙여 넣어 주세요.": [
-      "Share link copied — paste it to a friend.",
-      "共有リンクをコピーしました。友だちに貼り付けてください。"
-    ],
-    "복사가 안 돼요. 주소창의 주소를 직접 복사해 주세요.": [
-      "Copy didn't work. Please copy the address from the address bar.",
-      "コピーできませんでした。アドレスバーのURLを直接コピーしてください。"
-    ],
-    "합방": ["Collab", "コラボ"],
 
     /* 최근 7일 방송 기록 */
     "이번 주 방송 시간": ["Hours this week", "今週の配信時間"],
@@ -669,7 +589,6 @@
       "It usually arrives a few minutes after a stream ends.",
       "通常、配信が終わって数分で入ります。"
     ],
-    "동시 시청 링크 만들기": ["Build a multi-view link", "同時視聴リンクを作る"],
     "지난 한 주 동안 누가 몇 시에 방송을 켜고 몇 시간 했는지 한눈에 모았어요. 칸의 왼쪽은 0시, 오른쪽은 24시고, 막대 길이가 방송 시간이에요. 방송 기록은 치지직에 남은 다시보기로 계산해요.": [
       "The past week at a glance: who went live when, and for how long. Each cell runs from 0 to 24 o'clock, and the bar length is the run time. The log is built from the replays CHZZK keeps.",
       "この一週間、誰がいつ配信を始めてどれくらい配信したかを一目で。マスの左が0時、右が24時で、バーの長さが配信時間です。記録はチジクに残ったアーカイブから計算します。"
@@ -678,16 +597,6 @@
       "* Start and end times come from the replay's length and upload time. Streams without a replay are missing, and a stream running past midnight continues in the next day's cell. The log is collected automatically a few times a day; tap a bar to open that replay on CHZZK.",
       "※ 配信終了後に上がるアーカイブの長さと公開時刻から開始・終了時刻を計算します。アーカイブが残っていない配信は含まれず、日付をまたいだ配信は翌日のマスに続きます。記録は1日に数回自動で集め、バーを押すとその配信のアーカイブが開きます。"
     ],
-    "합방은 같이 보기": ["Watch a collab together", "コラボを一緒に見る"],
-    "합방할 때 멤버 2~4명을 고르면 PC에서 한 화면으로 볼 링크와": [
-      "Pick 2 to 4 members before a collab and this page makes links",
-      "コラボの前にメンバーを2〜4人選ぶと、"
-    ],
-    "아이폰·아이패드에서 채널을 빠르게 바꿔 볼 목록을 만들어 드려요.": [
-      "for watching them together on a PC, plus a quick switch list for iPhone and iPad.",
-      "PCで一緒に見るリンクと、iPhone・iPadで素早く切り替えるリストを作ります。"
-    ],
-    "합방 동시 시청": ["Collab multi-view", "コラボ同時視聴"]
   };
 
   const ext = (href, text) => '<a href="' + href + '" target="_blank" rel="noopener">' + text + '</a>';
@@ -903,11 +812,7 @@
       en: "My StelLive record · StelNote",
       ja: "マイSTELLIVE記録 · StelNote"
     },
-    multiview: {
-      ko: "합방 같이 보기 · StelNote — 스텔라이브 동시 시청 링크",
-      en: "Watch a collab together · StelNote",
-      ja: "コラボを一緒に見る · StelNote"
-    },    updates: {
+    updates: {
       ko: "업데이트 기록 · StelNote — 스텔 노트가 자라온 기록",
       en: "Changelog · StelNote — how the note grew",
       ja: "更新履歴 · StelNote — ステルノートの歩み"

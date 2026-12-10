@@ -79,7 +79,6 @@
       ["최근 7일 방송 기록", "live.html#week7"],
       ["확정 방송 일정", "live.html#schedule"],
       ["방송 알림", "live.html#notify"],
-      ["합방 같이 보기", "multiview.html"],
       ["내 스텔라이브 기록", "records.html"],
       ["업데이트 기록", "updates.html"]
     ].forEach(([title, href]) => {

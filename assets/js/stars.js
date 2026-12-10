@@ -26,10 +26,12 @@
 
   /* ---------------- 저장소 ---------------- */
 
-  // 예전에 담아 둔 즐겨찾기 중 없어진 화면을 가리키는 것(용어 사전)은 조용히 걷어 낸다.
+  // 예전에 담아 둔 즐겨찾기 중 없어진 화면을 가리키는 것(용어 사전 · 합방 같이 보기)은 조용히 걷어 낸다.
   function isGone(item) {
     const href = String(item && item.h || "");
-    return item && (item.t === "term" || /^terms\.html(?:[?#]|$)/i.test(href));
+    if (!item) return false;
+    if (item.t === "term" || /^terms\.html(?:[?#]|$)/i.test(href)) return true;
+    return item.k === "l-multiview" || /^multiview\.html(?:[?#]|$)/i.test(href);
   }
 
   function read() {
