@@ -2773,6 +2773,12 @@ html.has-stars .mvside{top:calc(var(--qs-h) + var(--qs-top) + var(--nav-h) + var
   .bc__inner{min-width:760px}
   .bcrow{grid-template-columns:104px minmax(0,1fr)}
   .bcrow__sum{font-size:9.5px}
+  /* 옆으로 밀어도 이름이 붙어 있게 */
+  .bcrow__who{position:sticky;left:0;z-index:2;
+    background:color-mix(in srgb,var(--bg) 82%,transparent);
+    backdrop-filter:blur(10px) saturate(140%);-webkit-backdrop-filter:blur(10px) saturate(140%);
+    padding:2px 8px 2px 0;margin-right:2px}
+  .bcrow--head .bcrow__who,.bcrow--ruler .bcrow__who{background:transparent;backdrop-filter:none}
 }
 @media (max-width:640px){
   .bcstat{flex:1 1 40%;min-width:0;padding:10px 12px}
