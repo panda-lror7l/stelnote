@@ -2744,8 +2744,6 @@ html.has-stars .mvside{top:calc(var(--qs-h) + var(--qs-top) + var(--nav-h) + var
 .bcrow__date{font-size:11px;font-weight:800;letter-spacing:-.01em;color:var(--text-2)}
 .bcrow__wd{font-size:9.5px;color:var(--text-3);font-weight:600}
 .bcrow__daysum{font-family:var(--mono);font-size:9.5px;color:var(--text-3)}
-.bcrow--ruler{margin-bottom:6px}
-.bcrow--ruler .bcrow__day{position:relative;height:11px}
 .bcrow__ruler{position:absolute;top:0;font-family:var(--mono);font-size:8.5px;color:var(--text-3);opacity:.75;
   transform:translateX(-50%)}
 .bcrow__ruler:first-child{transform:none;left:0}
@@ -2778,7 +2776,7 @@ html.has-stars .mvside{top:calc(var(--qs-h) + var(--qs-top) + var(--nav-h) + var
     background:color-mix(in srgb,var(--bg) 82%,transparent);
     backdrop-filter:blur(10px) saturate(140%);-webkit-backdrop-filter:blur(10px) saturate(140%);
     padding:2px 8px 2px 0;margin-right:2px}
-  .bcrow--head .bcrow__who,.bcrow--ruler .bcrow__who{background:transparent;backdrop-filter:none}
+  .bcrow--head .bcrow__who{background:transparent;backdrop-filter:none}
 }
 @media (max-width:640px){
   .bcstat{flex:1 1 40%;min-width:0;padding:10px 12px}
@@ -2808,9 +2806,3 @@ html.has-stars section[id],html.has-stars [id^="t-"]{
   scroll-margin-top:calc(var(--qs-h) + var(--qs-top) + var(--nav-h) + var(--star-h) + 18px)}
 html.has-stars.has-notice section[id],html.has-stars.has-notice [id^="t-"]{
   scroll-margin-top:calc(var(--qs-h) + var(--qs-top) + var(--nav-h) + var(--star-h) + 38px + 18px)}
-
-/* 방송 기록 눈금: 0 · 12 · 24 */
-.bcrow__ruler{font-size:9px;color:var(--text-3)}
-.bcrow__ruler:nth-child(1){left:0;transform:none}
-.bcrow__ruler:nth-child(2){left:50%;transform:translateX(-50%)}
-.bcrow__ruler:nth-child(3){left:100%;transform:translateX(-100%)}
