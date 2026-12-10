@@ -11,6 +11,7 @@
 from __future__ import annotations
 
 import json
+import re
 import sys
 import time
 import urllib.error
@@ -31,23 +32,36 @@ UA = (
     "(KHTML, like Gecko) Chrome/122.0 Safari/537.36"
 )
 
-# 공개 채널 주소만 쓴다(사이트의 멤버 데이터와 같은 값).
-CHANNELS = [
-    ("yuni", "아야츠노 유니", "45e71a76e949e16a34764deb962f9d9f"),
-    ("huya", "사키하네 후야", "36ddb9bb4f17593b60f1b63cec86611d"),
-    ("hina", "시라유키 히나", "b044e3a3b9259246bc92e863e7d3f3b8"),
-    ("mashiro", "네네코 마시로", "4515b179f86b67b4981e16190817c580"),
-    ("lize", "아카네 리제", "4325b1d5bbc321fad3042306646e2e50"),
-    ("tabi", "아라하시 타비", "a6c4ddb09cdb160478996007bff35296"),
-    ("shibuki", "텐코 시부키", "64d76089fba26b180d9c9e48a32600d9"),
-    ("rin", "아오쿠모 린", "516937b5f85cbf2249ce31b0ad046b0f"),
-    ("nana", "하나코 나나", "4d812b586ff63f8a2946e64fa860bbf5"),
-    ("riko", "유즈하 리코", "8fd39bb8de623317de90654718638b10"),
-    ("toa", "시즈키 토아", "2299fad4bebb504b0978e1ec08b2f7d3"),
-    ("rang", "코가네 랑", "c657aa3592260a2b59669a72ec151936"),
-    ("hiyori", "하나요 히요리", "49d2c3cf8f0b2843d934ec15e82bb54c"),
-    ("mary", "토키노 메리", "792acf9ca28b42918710327e14b06b68"),
-]
+# 멤버와 공개 채널 주소는 사이트의 멤버 데이터(assets/js/data.js)에서 그대로 읽는다.
+DATA_JS = ROOT / "assets" / "js" / "data.js"
+CHZZK_RE = re.compile(r'"chzzk":\s*"https://chzzk\.naver\.com/([0-9a-f]+)"')
+ID_RE = re.compile(r'"id":\s*"([a-z]+)"')
+NAME_RE = re.compile(r'"name":\s*"([^"]+)"')
+
+
+def load_channels() -> list[tuple[str, str, str]]:
+    """data.js 의 members 배열에서 (id, 이름, 채널 ID) 를 뽑는다."""
+    try:
+        text = DATA_JS.read_text(encoding="utf-8")
+    except OSError as exc:
+        print(f"멤버 데이터를 읽지 못했습니다: {exc}", file=sys.stderr)
+        return []
+    block = text[text.index('"members"'):text.index('"songs"')] if '"songs"' in text else text
+    found: list[tuple[str, str, str]] = []
+    current_id = ""
+    current_name = ""
+    for line in block.splitlines():
+        m = ID_RE.search(line)
+        if m:
+            current_id, current_name = m.group(1), ""
+        n = NAME_RE.search(line)
+        if n and current_id:
+            current_name = n.group(1)
+        c = CHZZK_RE.search(line)
+        if c and current_id:
+            found.append((current_id, current_name or current_id, c.group(1)))
+            current_id, current_name = "", ""
+    return found
 
 
 def fetch(url: str) -> dict:
@@ -88,7 +102,11 @@ def read_old() -> list[dict]:
 
 def collect(cutoff: datetime) -> list[dict]:
     found: list[dict] = []
-    for member_id, name, channel_id in CHANNELS:
+    channels = load_channels()
+    if len(channels) < 10:
+        print(f"멤버 데이터에서 채널을 {len(channels)}개만 찾았습니다. 그대로 둡니다.", file=sys.stderr)
+        return []
+    for member_id, name, channel_id in channels:
         url = API.format(cid=channel_id, size=SIZE)
         try:
             payload = fetch(url)

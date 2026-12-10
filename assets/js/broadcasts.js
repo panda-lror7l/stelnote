@@ -113,7 +113,9 @@
 
   /* ---------------- 그리기 ---------------- */
 
-  const members = (Array.isArray(DATA.members) ? DATA.members : []).filter((m) => m && m.id);
+  const members = (Array.isArray(DATA.members) ? DATA.members.slice() : [])
+    .concat(DATA.founder ? [DATA.founder] : [])
+    .filter((m) => m && m.id);
   const memberOf = (id) => members.find((m) => m.id === id) || null;
   const nameOf = (id) => {
     const m = memberOf(id);
