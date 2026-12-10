@@ -577,7 +577,27 @@
       "Pastel, Ppungdaengi, going live, collab streams — it's fine if these are new to you.",
       "パステル、プンデンイ、配信開始、コラボ配信… 初めて聞く言葉があっても大丈夫。"
     ],
-    "의 말을 한 페이지에 모았어요.": [" words, all on one page.", " の言葉を1ページにまとめました。"],
+    "의 말을 한 페이지에 모았어요.": [" words, all on one page.", "語を1ページにまとめました。"],
+    "GLOSSARY · 용어 사전": ["GLOSSARY", "用語辞典"],
+    "COLLAB VIEWER · 합방 같이 보기": ["COLLAB VIEWER", "コラボ同時視聴"],
+    "공식 공지와 공개 자료로 확인한": ["Checked against official notices and public sources —", "公式のお知らせと公開資料で確認した"],
+    "34개": ["34", "34"],
+    "이 사전은 팬이 읽기 쉽게 정리한 것이며, 공식 용어 정의가 아닙니다.": [
+      "This glossary is a fan-written reading aid, not an official list of terms.",
+      "この辞典はファンが読みやすいようにまとめたもので、公式の用語定義ではありません。"
+    ],
+    "멤버 정보·사진·일정·곡의 모든 권리는 스텔라이브(STELLIVE)와 원저작자에게 있습니다.": [
+      "All rights to member information, photos, schedules and songs belong to STELLIVE and the original creators.",
+      "メンバー情報・写真・日程・曲のすべての権利はSTELLIVEと原著作者にあります。"
+    ],
+    "방송·영상의 모든 권리는 스텔라이브(STELLIVE)와 원저작자에게 있습니다.": [
+      "All rights to streams and videos belong to STELLIVE and the original creators.",
+      "配信・映像のすべての権利はSTELLIVEと原著作者にあります。"
+    ],
+    "이 페이지는 시청 링크를 정리해 줄 뿐, 방송을 다시 송출하거나 저장하지 않아요.": [
+      "This page only collects viewing links; it does not restream or store broadcasts.",
+      "このページは視聴リンクをまとめるだけで、配信を再送信したり保存したりしません。"
+    ],
     "멤버 도감": ["Member archive", "メンバー図鑑"],
     "합방 같이 보기": ["Watch a collab together", "コラボを一緒に見る"],
     "말을 찾아보세요 (예: 뿡댕이, 합방)": ["Find a word (e.g. Ppungdaengi, collab)", "言葉を探す（例：プンデンイ、コラボ）"],
@@ -628,9 +648,9 @@
     ],
     "합방은 같이 봐야": ["A collab is best watched together", "コラボはみんなで見るのが"],
     "제맛이죠": ["that's the whole point.", "一番の楽しみ"],
-    "합방할 때 멤버 2~4명을 고르면, PC에서 한 화면으로 볼 링크와 아이폰·아이패드에서 채널을 빠르게 바꿔 볼 목록을 만들어 드려요.": [
-      "Pick 2 to 4 members and this page builds links for watching them side by side on a PC, plus a quick switch list for iPhone and iPad.",
-      "コラボのときにメンバーを2〜4人選ぶと、PCで並べて見るリンクと、iPhone・iPadでチャンネルを素早く切り替えるリストを作ります。"
+    "합방할 때 멤버 2~4명을 고르면, PC에서 한 화면으로 볼 링크와 아이폰·아이패드에서 채널을 빠르게 바꿔 볼 목록을 만들어 드려요. 치지직은 다른 사이트 안에 영상을 넣는 걸 막아 두어서, 이 페이지는": [
+      "Pick 2 to 4 members and this page builds links for watching them side by side on a PC, plus a quick switch list for iPhone and iPad. CHZZK blocks its player inside other sites, so this page builds",
+      "コラボのときにメンバーを2〜4人選ぶと、PCで並べて見るリンクと、iPhone・iPadでチャンネルを素早く切り替えるリストを作ります。チジクは他のサイト内への埋め込みを禁止しているため、このページは"
     ],
     "치지직은 다른 사이트 안에 영상을 넣는 걸 막아 두어서, 이 페이지는 ": [
       "CHZZK blocks its player inside other sites, so this page builds ",
@@ -694,9 +714,22 @@
       "通常、配信が終わって数分で入ります。"
     ],
     "동시 시청 링크 만들기": ["Build a multi-view link", "同時視聴リンクを作る"],
-    "지난 한 주 동안 누가 몇 시에 방송을 켜고 몇 시간 했는지 한눈에 모았어요.": [
-      "The past week at a glance: who went live when, and for how long.",
-      "この一週間、誰がいつ配信を始めてどれくらい配信したかを一目でまとめました。"
+    "지난 한 주 동안 누가 몇 시에 방송을 켜고 몇 시간 했는지 한눈에 모았어요. 칸의 왼쪽은 0시, 오른쪽은 24시고, 막대 길이가 방송 시간이에요. 방송 기록은 치지직에 남은 다시보기로 계산해요.": [
+      "The past week at a glance: who went live when, and for how long. Each cell runs from 0 to 24 o'clock, and the bar length is the run time. The log is built from the replays CHZZK keeps.",
+      "この一週間、誰がいつ配信を始めてどれくらい配信したかを一目で。マスの左が0時、右が24時で、バーの長さが配信時間です。記録はチジクに残ったアーカイブから計算します。"
+    ],
+    "※ 방송이 끝나면 올라오는 다시보기의 길이와 올라온 시각으로 뱅온·방종 시각을 계산해요. 다시보기를 남기지 않은 방송은 빠지고, 방송이 자정을 넘기면 다음 날 칸으로 이어져요. 기록은 하루 몇 번 자동으로 모아요. 막대를 누르면 그 방송의 치지직 다시보기가 열려요.": [
+      "* Start and end times come from the replay's length and upload time. Streams without a replay are missing, and a stream running past midnight continues in the next day's cell. The log is collected automatically a few times a day; tap a bar to open that replay on CHZZK.",
+      "※ 配信終了後に上がるアーカイブの長さと公開時刻から開始・終了時刻を計算します。アーカイブが残っていない配信は含まれず、日付をまたいだ配信は翌日のマスに続きます。記録は1日に数回自動で集め、バーを押すとその配信のアーカイブが開きます。"
+    ],
+    "합방은 같이 보기": ["Watch a collab together", "コラボを一緒に見る"],
+    "합방할 때 멤버 2~4명을 고르면 PC에서 한 화면으로 볼 링크와": [
+      "Pick 2 to 4 members before a collab and this page makes links",
+      "コラボの前にメンバーを2〜4人選ぶと、"
+    ],
+    "아이폰·아이패드에서 채널을 빠르게 바꿔 볼 목록을 만들어 드려요.": [
+      "for watching them together on a PC, plus a quick switch list for iPhone and iPad.",
+      "PCで一緒に見るリンクと、iPhone・iPadで素早く切り替えるリストを作ります。"
     ],
     "합방 동시 시청": ["Collab multi-view", "コラボ同時視聴"]
   };
