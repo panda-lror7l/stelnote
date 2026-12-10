@@ -459,7 +459,6 @@
     };
     // 이 사이트 안에서 만든 도구는 링크 허브 맨 끝에 함께 둔다.
     const here = [
-      { name: "용어 · 밈 사전", desc: "파스텔 · 뿡댕이 · 합방까지", url: "terms.html", icon: "book", color: "#a9e5ff", star: "l-terms" },
       { name: "합방 같이 보기", desc: "2~4명 동시 시청 링크", url: "multiview.html", icon: "grid", color: "#ad97f3", star: "l-multiview" }
     ];
     $("#officialLinks").innerHTML = DATA.links.official.map(card).join("");

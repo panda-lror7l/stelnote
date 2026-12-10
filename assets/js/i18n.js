@@ -567,32 +567,12 @@
     ],
     "즐겨찾기": ["Favorites", "お気に入り"],
 
-    /* 용어 사전 */
-    "용어 사전": ["Glossary", "用語辞典"],
-    "용어 · 밈 사전": ["Glossary of terms & memes", "用語・ミーム辞典"],
-    "사전": ["Glossary", "辞典"],
-    "스텔라이브에서": ["The words", "STELLIVEで"],
-    "쓰는 말들": ["STELLIVE fans use", "使われる言葉"],
-    "의 말을 한 페이지에 모았어요.": [" words, all on one page.", "語を1ページにまとめました。"],
-    "GLOSSARY · 용어 사전": ["GLOSSARY", "用語辞典"],
-    "파스텔, 뿡댕이, 뱅온, 합방… 처음 들어 보는 말이 나와도 괜찮아요. 공식 공지와 공개 자료로 확인한": [
-      "Pastel, Ppungdaengi, going live, collab streams — it's fine if these are new. Every word here was checked against official notices and public sources —",
-      "パステル、プンデンイ、配信開始、コラボ配信… 初めて聞く言葉があっても大丈夫。公式のお知らせと公開資料で確認した"
-    ],
-    "※ 팬덤 이름·기수 이름은 공식 프로필과 공지, 한국어 위키백과·나무위키를 교차 확인해 적었어요. 확인되지 않은 이야기는 넣지 않았고, 밈은 팬들 사이에서 실제로 쓰이는 표현만 골랐어요. 원문은 항상": [
-      "Fandom and generation names were checked against official profiles and notices, the Korean Wikipedia and Namu Wiki. Nothing unverified is included, and only memes fans actually use are listed. For the original, always check",
-      "ファンダム名・期の名前は公式プロフィールと告知、韓国語版Wikipedia・ナムウィキを照合して書きました。未確認の話は載せず、ミームはファンの間で実際に使われる表現だけを選びました。原文はいつも"
-    ],
+    /* 합방 같이 보기 */
     "※ 이 페이지는 치지직의 공식 도구가 아니에요. 방송 시청은 각 멤버의 치지직 채널에서 이루어지고, Mul.Live는 다른 사람이 만든 외부 사이트라 치지직을 보려면 전용 확장 프로그램이 필요해요.": [
       "* This page is not an official CHZZK tool. Streams are watched on each member's CHZZK channel, and Mul.Live is an outside site made by someone else that needs its own browser extension to play CHZZK streams.",
       "※ このページはチジクの公式ツールではありません。視聴は各メンバーのチジクチャンネルで行われ、Mul.Liveは他の人が作った外部サイトで、チジクを見るには専用の拡張機能が必要です。"
     ],
     "COLLAB VIEWER · 합방 같이 보기": ["COLLAB VIEWER", "コラボ同時視聴"],
-    "34개": ["34", "34"],
-    "이 사전은 팬이 읽기 쉽게 정리한 것이며, 공식 용어 정의가 아닙니다.": [
-      "This glossary is a fan-written reading aid, not an official list of terms.",
-      "この辞典はファンが読みやすいようにまとめたもので、公式の用語定義ではありません。"
-    ],
     "멤버 정보·사진·일정·곡의 모든 권리는 스텔라이브(STELLIVE)와 원저작자에게 있습니다.": [
       "All rights to member information, photos, schedules and songs belong to STELLIVE and the original creators.",
       "メンバー情報・写真・日程・曲のすべての権利はSTELLIVEと原著作者にあります。"
@@ -607,27 +587,12 @@
     ],
     "멤버 도감": ["Member archive", "メンバー図鑑"],
     "합방 같이 보기": ["Watch a collab together", "コラボを一緒に見る"],
-    "말을 찾아보세요 (예: 뿡댕이, 합방)": ["Find a word (e.g. Ppungdaengi, collab)", "言葉を探す（例：プンデンイ、コラボ）"],
-    "용어 검색": ["Search the glossary", "用語を検索"],
-    "말 종류": ["Word type", "言葉の種類"],
     "전체": ["All", "すべて"],
-    "기본": ["Basics", "基本"],
-    "기수 · 유닛": ["Generation", "期・ユニット"],
-    "팬덤 이름": ["Fandom name", "ファンダム名"],
-    "방송": ["Streaming", "配信"],
-    "밈": ["Meme", "ミーム"],
-    "찾는 말이 없어요. 다른 말로 한 번 더 찾아보세요.": [
-      "No match. Try another word.",
-      "見つかりません。別の言葉で探してみてください。"
-    ],
-    "원문은 항상": ["For the original, always check", "原文はいつも"],
-    "공지에서 확인해 주세요.": ["notices.", "のお知らせで確認してください。"],
-    "· 확인일 2026.12.10": ["· checked 2026.12.10", "· 確認日 2026.12.10"],
 
     /* 최근 7일 방송 기록 */
-    "용어": ["Glossary term", "用語"],    "멤버·용어·곡·연혁·업데이트를 한 번에 찾아요. Ctrl+K (⌘K)": [
-      "Search members, glossary, songs, history and updates at once. Ctrl+K (⌘K)",
-      "メンバー・用語・曲・沿革・更新を一度に検索。Ctrl+K (⌘K)"
+    "멤버·곡·연혁·업데이트를 한 번에 찾아요. Ctrl+K (⌘K)": [
+      "Search members, songs, history and updates at once. Ctrl+K (⌘K)",
+      "メンバー・曲・沿革・更新を一度に検索。Ctrl+K (⌘K)"
     ],
     "최근 7일 방송 기록": ["Broadcast log · last 7 days", "直近7日の配信記録"],
 
@@ -937,11 +902,6 @@
       ko: "내 스텔라이브 기록 · StelNote",
       en: "My StelLive record · StelNote",
       ja: "マイSTELLIVE記録 · StelNote"
-    },
-    terms: {
-      ko: "용어 · 밈 미니 사전 · StelNote — 스텔라이브 말 알아보기",
-      en: "Glossary of terms & memes · StelNote",
-      ja: "用語・ミーム辞典 · StelNote"
     },
     multiview: {
       ko: "합방 같이 보기 · StelNote — 스텔라이브 동시 시청 링크",

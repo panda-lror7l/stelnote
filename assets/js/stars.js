@@ -1,7 +1,7 @@
 /* =========================================================
    STELNOTE (스텔 노트) — stars.js
    내 즐겨찾기(★) 퀵바
-   멤버 · 곡 · 연혁 · 도구 · 용어를 별표로 담아 두고 상단 퀵바에서 바로 연다.
+   멤버 · 곡 · 연혁 · 도구를 별표로 담아 두고 상단 퀵바에서 바로 연다.
    저장 위치는 이 브라우저(localStorage)뿐이고, 키는 stellive-portal-* 규칙을 따른다.
    ========================================================= */
 (function () {
@@ -26,11 +26,21 @@
 
   /* ---------------- 저장소 ---------------- */
 
+  // 예전에 담아 둔 즐겨찾기 중 없어진 화면을 가리키는 것(용어 사전)은 조용히 걷어 낸다.
+  function isGone(item) {
+    const href = String(item && item.h || "");
+    return item && (item.t === "term" || /^terms\.html(?:[?#]|$)/i.test(href));
+  }
+
   function read() {
     let list = null;
     try { list = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { list = null; }
     if (!Array.isArray(list)) return [];
-    return list.filter((x) => x && typeof x.k === "string" && x.k).slice(0, MAX);
+    const kept = list.filter((x) => x && typeof x.k === "string" && x.k && !isGone(x)).slice(0, MAX);
+    if (kept.length !== list.length) {
+      try { localStorage.setItem(KEY, JSON.stringify(kept)); } catch (e) {}
+    }
+    return kept;
   }
 
   function write(list) {
@@ -87,6 +97,7 @@
   function add(raw) {
     const key = String(raw && raw.k || "");
     if (!key) return;
+    if (isGone(raw)) return;
     if (has(key)) return;
     if (items.length >= MAX) {
       toast(T("즐겨찾기는 " + MAX + "개까지 담을 수 있어요"));
