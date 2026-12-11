@@ -373,7 +373,7 @@
     const p = kstParts();
     const dayKey = p.y + "-" + pad(p.m) + "-" + pad(p.d);
     // KST 자정을 지나 날짜가 바뀌면 목록과 축하 배너·기념일 한 줄을 다시 계산한다.
-    if (dayKey !== lastDayKey) { renderCountdown(); renderDdayBar(); }
+    if (dayKey !== lastDayKey) { renderCountdown(); renderDdayBar(); renderSongDays(); }
     const diff = Math.max(0, countdownTargetMs(activeTarget) - now.getTime());
     const d = Math.floor(diff / DAY);
     const h = Math.floor((diff % DAY) / 3600000);
@@ -1043,6 +1043,83 @@
     const ms = api.of(m.id);
     if (ms != null) el.textContent = api.label(ms, false);
   }, 20000);
+
+  /* ---------------- 홈 맨 위 오리지널 곡 기념일 배너 ----------------
+     발매일이 오늘(KST)과 같은 날인 오리지널 곡을 맨 위에 한 줄로 띄운다.
+     발매한 해는 세지 않고 1주년부터 보여 주며, 같은 날 곡이 여럿이면 한 줄씩 늘어난다.
+     누르면 미니 플레이어에서 그 곡이 바로 시작하고, 플레이어를 못 쓰면 유튜브로 넘어간다. */
+  const songDays = $("#songDays");
+  const ORD_EN = { 1: "1st", 2: "2nd", 3: "3rd" };
+
+  // 곡의 아티스트 표기를 지금 언어의 멤버 이름으로 바꾼다(모르는 이름은 그대로).
+  function artistLabel(name) {
+    const pool = (DATA.members || [])
+      .concat(DATA.founder ? [DATA.founder] : [])
+      .concat(DATA.graduates || []);
+    return String(name || "").split("·").map((part) => {
+      const key = part.trim();
+      const m = pool.find((x) => x.name === key || x.short === key);
+      return m ? nameOf(m) : key;
+    }).filter(Boolean).join(" · ");
+  }
+
+  function songAnniversary(s, years) {
+    const artist = artistLabel(s.artist);
+    const song = "〈" + s.title + "〉";
+    if (langOf() === "en") {
+      return { artist: artist, song: song, num: (ORD_EN[years] || years + "th") + " anniversary", play: "Play" };
+    }
+    if (langOf() === "ja") return { artist: artist, song: song, num: years + "周年", play: "再生" };
+    return { artist: artist, song: song, num: years + "주년", play: "듣기" };
+  }
+
+  function renderSongDays() {
+    if (!songDays) return;
+    const p = kstParts();
+    const md = pad(p.m) + "-" + pad(p.d);
+    const list = (DATA.songs || []).filter((s) => {
+      if (!s || !s.id || !s.releaseDate) return false;
+      if ((s.themes || []).indexOf("original") === -1) return false;
+      if (String(s.releaseDate).slice(5) !== md) return false;
+      return p.y - Number(String(s.releaseDate).slice(0, 4)) >= 1;
+    });
+
+    if (!list.length) {
+      songDays.hidden = true;
+      songDays.innerHTML = "";
+      return;
+    }
+
+    songDays.innerHTML = list.map((s) => {
+      const years = p.y - Number(String(s.releaseDate).slice(0, 4));
+      const t = songAnniversary(s, years);
+      const url = "https://www.youtube.com/watch?v=" + s.id;
+      const say = t.artist + " " + t.song + " " + t.num + " · " + t.play;
+      return '<a class="songday" href="' + url + '" data-song="' + escapeHtml(s.id) + '" target="_blank" rel="noopener"' +
+        ' aria-label="' + escapeHtml(say) + '" title="' + escapeHtml(say) + '">' +
+        '<span class="songday__ico" aria-hidden="true">🎵</span>' +
+        '<span class="songday__who">' + escapeHtml(t.artist) + "</span>" +
+        '<span class="songday__song">' + escapeHtml(t.song) + "</span>" +
+        '<span class="songday__num">' + escapeHtml(t.num) + "</span>" +
+        '<span class="songday__date">' + s.releaseDate.replace(/-/g, ".") + "</span>" +
+        '<span class="songday__play" aria-hidden="true">▶ ' + escapeHtml(t.play) + "</span>" +
+        "</a>";
+    }).join("");
+    songDays.hidden = false;
+  }
+
+  if (songDays) {
+    songDays.addEventListener("click", (ev) => {
+      const a = ev.target.closest(".songday");
+      if (!a) return;
+      const api = playerApi();
+      if (!api) return; // 플레이어가 없으면 유튜브 링크 그대로
+      ev.preventDefault();
+      api.play(a.getAttribute("data-song"));
+    });
+  }
+  document.addEventListener("stelnote:lang", renderSongDays);
+  renderSongDays();
 
   /* ---------------- 홈 맨 위 최애 기념일 한 줄 ----------------
      고른 최애의 다음 생일·데뷔 기념일까지 남은 날을 맨 위에 얇게 한 줄로 보여 준다.

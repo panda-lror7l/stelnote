@@ -751,6 +751,7 @@ window.PORTAL_DATA = {
    "title": "여로",
    "artist": "아라하시 타비",
    "orig": "Arahashi Tabi 1st Single",
+   "releaseDate": "2024-12-11",
    "themes": [
     "original",
     "night"
@@ -761,6 +762,7 @@ window.PORTAL_DATA = {
    "title": "Milky Way",
    "artist": "STELLIVE",
    "orig": "STELLIVE 1st Single",
+   "releaseDate": "2024-02-21",
    "themes": [
     "original",
     "group"
@@ -771,6 +773,7 @@ window.PORTAL_DATA = {
    "title": "Starry Way",
    "artist": "STELLIVE",
    "orig": "STELLIVE",
+   "releaseDate": "2024-02-21",
    "themes": [
     "original",
     "group",
@@ -782,6 +785,7 @@ window.PORTAL_DATA = {
    "title": "Stars Align",
    "artist": "STELLIVE",
    "orig": "Universe 1st Single",
+   "releaseDate": "2024-04-30",
    "themes": [
     "original",
     "group"
@@ -792,6 +796,7 @@ window.PORTAL_DATA = {
    "title": "STAR TRAIL",
    "artist": "STELLIVE",
    "orig": "STELLIVE 1st Album",
+   "releaseDate": "2026-05-08",
    "themes": [
     "original",
     "group",
@@ -803,6 +808,7 @@ window.PORTAL_DATA = {
    "title": "히로인이 되고싶어",
    "artist": "STELLIVE",
    "orig": "STELLIVE 1st Album",
+   "releaseDate": "2026-04-10",
    "themes": [
     "original",
     "group",
@@ -814,6 +820,7 @@ window.PORTAL_DATA = {
    "title": "마음악보",
    "artist": "STELLIVE",
    "orig": "Universe 2nd Single",
+   "releaseDate": "2026-06-11",
    "themes": [
     "original",
     "group",
@@ -825,6 +832,7 @@ window.PORTAL_DATA = {
    "title": "유성우",
    "artist": "STELLIVE",
    "orig": "Cliché 1st Single",
+   "releaseDate": "2026-05-19",
    "themes": [
     "original",
     "group"
@@ -835,6 +843,7 @@ window.PORTAL_DATA = {
    "title": "Our Tales",
    "artist": "STELLIVE",
    "orig": "Cliché",
+   "releaseDate": "2024-08-24",
    "themes": [
     "original",
     "group",
@@ -846,6 +855,7 @@ window.PORTAL_DATA = {
    "title": "Maid My Way",
    "artist": "아오쿠모 린",
    "orig": "Cliché 1st EP 'Colorful Strokes'",
+   "releaseDate": "2026-07-27",
    "themes": [
     "original",
     "hype"
@@ -856,6 +866,7 @@ window.PORTAL_DATA = {
    "title": "Hush Trap",
    "artist": "하나코 나나",
    "orig": "Cliché 1st EP 'Colorful Strokes'",
+   "releaseDate": "2026-07-26",
    "themes": [
     "original"
    ]
@@ -865,6 +876,7 @@ window.PORTAL_DATA = {
    "title": "베리베리스트로베리",
    "artist": "텐코 시부키",
    "orig": "Cliché 1st EP 'Colorful Strokes'",
+   "releaseDate": "2026-07-25",
    "themes": [
     "original",
     "hype"
@@ -875,6 +887,7 @@ window.PORTAL_DATA = {
    "title": "악당주의보",
    "artist": "유즈하 리코",
    "orig": "Cliché 1st EP 'Colorful Strokes'",
+   "releaseDate": "2026-07-24",
    "themes": [
     "original",
     "hype"
@@ -885,6 +898,7 @@ window.PORTAL_DATA = {
    "title": "봄꿈",
    "artist": "네네코 마시로",
    "orig": "Neneko Mashiro 1st Single",
+   "releaseDate": "2024-10-16",
    "themes": [
     "original",
     "night"
@@ -895,6 +909,7 @@ window.PORTAL_DATA = {
    "title": "Festa!",
    "artist": "아카네 리제",
    "orig": "Akane Lize 1st Single",
+   "releaseDate": "2024-09-29",
    "themes": [
     "original",
     "hype"
@@ -905,6 +920,7 @@ window.PORTAL_DATA = {
    "title": "하나 (夏拏)",
    "artist": "시라유키 히나",
    "orig": "Shirayuki Hina 1st Single",
+   "releaseDate": "2024-09-11",
    "themes": [
     "original",
     "night"
@@ -915,6 +931,7 @@ window.PORTAL_DATA = {
    "title": "내꺼 하는 법",
    "artist": "아야츠노 유니",
    "orig": "Ayatsuno Yuni 1st Single",
+   "releaseDate": "2023-07-20",
    "themes": [
     "original",
     "hype"
@@ -925,6 +942,18 @@ window.PORTAL_DATA = {
    "title": "SUPADOPA",
    "artist": "아야츠노 유니",
    "orig": "Ayatsuno Yuni 2nd Single",
+   "releaseDate": "2024-06-19",
+   "themes": [
+    "original",
+    "hype"
+   ]
+  },
+  {
+   "id": "IQbeBUIVmdw",
+   "title": "삐질게",
+   "artist": "아야츠노 유니",
+   "orig": "Ayatsuno Yuni 1st EP '슈퍼삐질게하는법'",
+   "releaseDate": "2025-11-12",
    "themes": [
     "original",
     "hype"
@@ -935,6 +964,7 @@ window.PORTAL_DATA = {
    "title": "Dear my fairy",
    "artist": "시라유키 히나 · 네네코 마시로",
    "orig": "Shirayuki Hina × Neneko Mashiro",
+   "releaseDate": "2024-04-21",
    "themes": [
     "original",
     "group",

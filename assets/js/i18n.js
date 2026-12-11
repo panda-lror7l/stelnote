@@ -156,14 +156,14 @@
 
     /* 추천곡 */
     "오늘의 추천곡": ["Today's track", "今日のおすすめ曲"],
-    "공식 유튜브에 실제로 올라온 76곡 중에서 골라요. 재생은 유튜브 공식 플레이어로 연결됩니다.": [
-      "Picked from 76 songs actually published on the official YouTube channel. Playback uses the official YouTube player.",
-      "公式YouTubeに実際に上がっている76曲から選びます。再生はYouTube公式プレーヤーで行われます。"
+    "공식 유튜브에 실제로 올라온 77곡 중에서 골라요. 재생은 유튜브 공식 플레이어로 연결됩니다.": [
+      "Picked from 77 songs actually published on the official YouTube channel. Playback uses the official YouTube player.",
+      "公式YouTubeに実際に上がっている77曲から選びます。再生はYouTube公式プレーヤーで行われます。"
     ],
     "눌러서 재생": ["Tap to play", "タップで再生"],
     "다른 곡 뽑기": ["Pick another", "別の曲を引く"],
     "유튜브에서 열기": ["Open on YouTube", "YouTubeで開く"],
-    "총 76곡": ["76 songs in total", "全76曲"],
+    "총 77곡": ["77 songs in total", "全77曲"],
     "테마·멤버별로 골라 듣고 싶다면": ["To listen by theme or member,", "テーマ・メンバー別に聴きたいなら"],
     "뮤직 플레이어": ["the music player", "ミュージックプレーヤー"],
     "에서 이어서 들어 보세요.": ["is right here.", "でどうぞ。"],

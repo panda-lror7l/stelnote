@@ -6,7 +6,7 @@
 <script>try{var f=JSON.parse(localStorage.getItem("stellive-portal-fav")||"null");var d=document.documentElement.getAttribute("data-theme")==="light"?"light":"dark";if(f&&f[d]){var s=document.documentElement.style;s.setProperty("--p1",f[d].p1);s.setProperty("--p2",f[d].p2);s.setProperty("--p3",f[d].p3);s.setProperty("--accent",f[d].p2);}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>업데이트 기록 · StelNote — 스텔 노트가 자라온 기록</title>
-<meta name="description" content="스텔 노트(StelNote)의 업데이트 기록. 2026년 11월 30일 처음 만든 날부터 12월 10일의 새 기능까지 버전과 시간 순서로 정리했어요.">
+<meta name="description" content="스텔 노트(StelNote)의 업데이트 기록. 2026년 11월 30일 처음 만든 날부터 12월 12일의 새 기능까지 버전과 시간 순서로 정리했어요.">
 <meta name="author" content="panda-lror7l">
 <meta name="theme-color" content="#05060f">
 <script>try{var tc=localStorage.getItem("stellive-portal-theme")||((window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches)?"light":"dark");var fc=JSON.parse(localStorage.getItem("stellive-portal-fav")||"null");var bgc=tc==="light"?[246,247,252]:[5,6,15],tw=tc==="light"?0.26:0.34,mt=document.querySelector('meta[name="theme-color"]');if(mt){var rc=bgc;if(fc&&/^#[0-9a-f]{6}$/i.test(fc.color||"")){var n=parseInt(fc.color.slice(1),16);rc=[0,1,2].map(function(i){return Math.round(bgc[i]+(((n>>(16-i*8))&255)-bgc[i])*tw)})}mt.setAttribute("content","#"+rc.map(function(v){return("0"+v.toString(16)).slice(-2)}).join(""))}}catch(e){}</script>
@@ -18,7 +18,7 @@
 <meta property="og:title" content="업데이트 기록 · StelNote">
 <meta property="og:description" content="2026.11.30 처음 만든 날부터의 스텔 노트 업데이트 기록. 버전·시간 순으로 정리했어요.">
 <meta property="og:url" content="https://panda-lror7l.github.io/stelnote/updates.html">
-<meta property="og:image" content="https://panda-lror7l.github.io/stelnote/assets/img/og.png?v=20261210h">
+<meta property="og:image" content="https://panda-lror7l.github.io/stelnote/assets/img/og.png?v=20261212a">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="별이 빛나는 밤하늘 위에 놓인 StelNote 타이틀">
@@ -28,7 +28,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="업데이트 기록 · StelNote">
 <meta name="twitter:description" content="2026.11.30 처음 만든 날부터의 스텔 노트 업데이트 기록.">
-<meta name="twitter:image" content="https://panda-lror7l.github.io/stelnote/assets/img/og.png?v=20261210h">
+<meta name="twitter:image" content="https://panda-lror7l.github.io/stelnote/assets/img/og.png?v=20261212a">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23a9e5ff'/%3E%3Cstop offset='0.5' stop-color='%23ad97f3'/%3E%3Cstop offset='1' stop-color='%23f4a5c2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23070a18'/%3E%3Cpath d='M32 10l5.2 14.8L52 30l-14.8 5.2L32 50l-5.2-14.8L12 30l14.8-5.2z' fill='url(%23g)'/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest">
@@ -40,7 +40,7 @@
 
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="assets/css/style.css?v=20261210h">
+<link rel="stylesheet" href="assets/css/style.css?v=20261212a">
 </head>
 <body>
 <nav class="qs" aria-label="스텔라이브 도구 전환">
@@ -114,7 +114,7 @@
           <p class="uphero__sub reveal">
             <strong class="mono">2026.11.17</strong>에 만들기로 마음먹고,
             <strong class="mono">2026.11.30</strong>에 첫 화면을 열었어요.
-            그날부터 <strong class="mono">2026.12.10</strong>의 다듬기까지,
+            그날부터 <strong class="mono">2026.12.12</strong>의 다듬기까지,
             무엇이 어떻게 바뀌었는지 버전과 시간 순서로 남겨 둡니다.
           </p>
           <div class="uphero__actions reveal">
@@ -151,7 +151,7 @@
         <p class="head__eyebrow">RELEASE NOTES</p>
         <h2 class="head__title">버전별 업데이트</h2>
         <p class="head__desc">
-          릴리스 <strong>26</strong>회 · 최신 <strong class="mono">v1.7.9</strong> (2026.12.10).
+          릴리스 <strong>27</strong>회 · 최신 <strong class="mono">v1.7.10</strong> (2026.12.12).
           날짜는 사이트 기준 날짜이고, 각 항목의 커밋 링크에서 실제 커밋과 시각을 확인할 수 있어요.
         </p>
       </header>
@@ -192,17 +192,41 @@
       </div>
 
       <ol class="releases">
+        <!-- v1.7.10 -->
+        <li class="rel reveal">
+          <div class="rel__rail">
+            <span class="rel__dot" aria-hidden="true"></span>
+            <span class="rel__version rel__version--latest">v1.7.10</span>
+            <span class="rel__when mono">2026.12.12</span>
+          </div>
+          <article class="rel__card">
+            <header class="rel__head">
+              <h3 class="rel__title">오리곡이 주년을 맞은 날엔 맨 위에서 바로</h3>
+              <span class="rel__tag">최신</span>
+            </header>
+            <p class="rel__sum">오리지널 곡이 발매 기념일이 되면 홈 맨 위에 한 줄 배너가 떠요. 누르면 미니 플레이어에서 그 곡이 바로 시작되고, 같은 날 생일이나 데뷔 기념일과 겹쳐도 둘 다 보여요.</p>
+            <ul class="rel__items">
+              <li class="upd"><span class="upd__kind" data-kind="new">신규</span><p><strong>오리곡 주년 배너</strong> — 공식 오리지널 곡마다 실제 발매일을 하나씩 찾아 넣고, 그날이 되면 홈 맨 위에 <strong>🎵 아라하시 타비 〈여로〉 2주년</strong>처럼 한 줄로 떠요. 발매한 해에는 0주년이라 이듬해부터 뜨고, 같은 날 곡이 둘이면 두 줄이 나란히 서요</p></li>
+              <li class="upd"><span class="upd__kind" data-kind="new">신규</span><p><strong>눌러서 바로 재생</strong> — 배너를 누르면 그 곡이 <strong>미니 플레이어</strong>에서 바로 시작해요. 재생이 막히거나 플레이어를 못 쓰는 상황이면 배너가 가진 유튜브 링크로 그대로 넘어가요</p></li>
+              <li class="upd"><span class="upd__kind" data-kind="new">신규</span><p><strong>빠져 있던 〈삐질게〉 추가</strong> — 추천곡에 없던 아야츠노 유니의 <strong>〈삐질게〉</strong>(2025.11.12)를 더했어요. 이제 <strong>77곡</strong>에서 골라요</p></li>
+              <li class="upd"><span class="upd__kind" data-kind="improve">개선</span><p><strong>세 언어 · 날짜 자동</strong> — 배너 문구는 <strong>한국어 · English · 日本語</strong>로 함께 바뀌고, 날짜는 한국 시간 자정에 알아서 넘어가요</p></li>
+            </ul>
+            <p class="rel__commits">
+              <a href="https://github.com/panda-lror7l/stelnote/commits/main" target="_blank" rel="noopener">커밋 기록</a>
+            </p>
+          </article>
+        </li>
+
         <!-- v1.7.9 -->
         <li class="rel reveal">
           <div class="rel__rail">
             <span class="rel__dot" aria-hidden="true"></span>
-            <span class="rel__version rel__version--latest">v1.7.9</span>
+            <span class="rel__version">v1.7.9</span>
             <span class="rel__when mono">2026.12.10</span>
           </div>
           <article class="rel__card">
             <header class="rel__head">
               <h3 class="rel__title">한 주의 방송을 한눈에, 자주 보는 건 별표로</h3>
-              <span class="rel__tag">최신</span>
             </header>
             <p class="rel__sum">지난 7일 동안 누가 언제 방송을 켜고 몇 시간 했는지 막대로 모았어요. 자주 보는 멤버·곡·연혁·도구는 별표로 담아 두면 사이트 맨 위 퀵바에서 바로 열려요.</p>
             <ul class="rel__items">
@@ -863,7 +887,7 @@
       <dl class="facts reveal">
         <div class="fact"><dt>계획일</dt><dd class="mono">2026.11.17</dd></div>
         <div class="fact"><dt>만든 날짜</dt><dd class="mono">2026.11.30</dd></div>
-        <div class="fact"><dt>최근 업데이트</dt><dd>v1.7.9 · <span class="mono">2026.12.10</span></dd></div>
+        <div class="fact"><dt>최근 업데이트</dt><dd>v1.7.10 · <span class="mono">2026.12.12</span></dd></div>
         <div class="fact"><dt>만든 사람</dt><dd>panda-lror7l</dd></div>
         <div class="fact"><dt>공개 방식</dt><dd>GitHub Pages · 커스텀 라이선스</dd></div>
       </dl>
@@ -921,13 +945,13 @@
   </div>
 </footer>
 
-<script src="assets/js/data.js?v=20261210h"></script>
-<script src="assets/js/i18n.js?v=20261210h"></script>
-<script src="assets/js/chrome.js?v=20261210h"></script>
-<script src="assets/js/player.js?v=20261210h"></script>
-<script src="assets/js/admin.js?v=20261210h"></script>
-<script src="assets/js/stars.js?v=20261210h"></script>
-<script src="assets/js/search.js?v=20261210h"></script>
-<script src="assets/js/updates.js?v=20261210h"></script>
+<script src="assets/js/data.js?v=20261212a"></script>
+<script src="assets/js/i18n.js?v=20261212a"></script>
+<script src="assets/js/chrome.js?v=20261212a"></script>
+<script src="assets/js/player.js?v=20261212a"></script>
+<script src="assets/js/admin.js?v=20261212a"></script>
+<script src="assets/js/stars.js?v=20261212a"></script>
+<script src="assets/js/search.js?v=20261212a"></script>
+<script src="assets/js/updates.js?v=20261212a"></script>
 </body>
 </html>
