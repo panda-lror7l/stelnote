@@ -685,7 +685,7 @@ window.PORTAL_DATA = {
    ]
   },
   {
-   "date": "2026-05-29",
+   "date": "2026-05-19",
    "cat": "music",
    "title": "Cliché 《유성우》 발매",
    "desc": "클리셰의 신곡 '유성우'가 공개됩니다.",
@@ -1592,7 +1592,7 @@ window.PORTAL_DATA = {
    },
    {
     "name": "뮤직 플레이어",
-    "desc": "공식 유튜브 76곡을 테마별로",
+    "desc": "공식 유튜브 77곡을 테마별로",
     "url": "https://panda-lror7l.github.io/stelnote-music/",
     "repo": "https://github.com/panda-lror7l/stelnote-music",
     "icon": "music",
