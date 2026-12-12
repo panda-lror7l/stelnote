@@ -1,15 +1,16 @@
 <!DOCTYPE html>
-<html lang="ko" data-theme="dark" data-page="updates">
+<html lang="ko" data-theme="dark" data-season="winter" data-page="updates">
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem("stellive-portal-theme")||((window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches)?"light":"");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<script>try{if(localStorage.getItem("stellive-portal-winter")==="off")document.documentElement.removeAttribute("data-season");}catch(e){}</script>
 <script>try{var f=JSON.parse(localStorage.getItem("stellive-portal-fav")||"null");var d=document.documentElement.getAttribute("data-theme")==="light"?"light":"dark";if(f&&f[d]){var s=document.documentElement.style;s.setProperty("--p1",f[d].p1);s.setProperty("--p2",f[d].p2);s.setProperty("--p3",f[d].p3);s.setProperty("--accent",f[d].p2);}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>업데이트 기록 · StelNote — 스텔 노트가 자라온 기록</title>
 <meta name="description" content="스텔 노트(StelNote)의 업데이트 기록. 2026년 11월 30일 처음 만든 날부터 12월 12일의 새 기능까지 버전과 시간 순서로 정리했어요.">
 <meta name="author" content="panda-lror7l">
 <meta name="theme-color" content="#05060f">
-<script>try{var tc=localStorage.getItem("stellive-portal-theme")||((window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches)?"light":"dark");var fc=JSON.parse(localStorage.getItem("stellive-portal-fav")||"null");var bgc=tc==="light"?[246,247,252]:[5,6,15],tw=tc==="light"?0.26:0.34,mt=document.querySelector('meta[name="theme-color"]');if(mt){var rc=bgc;if(fc&&/^#[0-9a-f]{6}$/i.test(fc.color||"")){var n=parseInt(fc.color.slice(1),16);rc=[0,1,2].map(function(i){return Math.round(bgc[i]+(((n>>(16-i*8))&255)-bgc[i])*tw)})}mt.setAttribute("content","#"+rc.map(function(v){return("0"+v.toString(16)).slice(-2)}).join(""))}}catch(e){}</script>
+<script>try{var tc=localStorage.getItem("stellive-portal-theme")||((window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches)?"light":"dark");var fc=JSON.parse(localStorage.getItem("stellive-portal-fav")||"null");var w=document.documentElement.getAttribute("data-season")==="winter",bgc=tc==="light"?(w?[238,245,253]:[246,247,252]):(w?[4,7,14]:[5,6,15]),tw=tc==="light"?0.26:0.34,mt=document.querySelector('meta[name="theme-color"]');if(mt){var rc=bgc;if(fc&&/^#[0-9a-f]{6}$/i.test(fc.color||"")){var n=parseInt(fc.color.slice(1),16);rc=[0,1,2].map(function(i){return Math.round(bgc[i]+(((n>>(16-i*8))&255)-bgc[i])*tw)})}mt.setAttribute("content","#"+rc.map(function(v){return("0"+v.toString(16)).slice(-2)}).join(""))}}catch(e){}</script>
 <link rel="canonical" href="https://panda-lror7l.github.io/stelnote/updates.html">
 
 <!-- Open Graph -->
@@ -40,7 +41,7 @@
 
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="assets/css/style.css?v=20261212a">
+<link rel="stylesheet" href="assets/css/style.css?v=20261212b">
 </head>
 <body>
 <nav class="qs" aria-label="스텔라이브 도구 전환">
@@ -151,7 +152,7 @@
         <p class="head__eyebrow">RELEASE NOTES</p>
         <h2 class="head__title">버전별 업데이트</h2>
         <p class="head__desc">
-          릴리스 <strong>27</strong>회 · 최신 <strong class="mono">v1.7.10</strong> (2026.12.12).
+          릴리스 <strong>28</strong>회 · 최신 <strong class="mono">v1.7.11</strong> (2026.12.12).
           날짜는 사이트 기준 날짜이고, 각 항목의 커밋 링크에서 실제 커밋과 시각을 확인할 수 있어요.
         </p>
       </header>
@@ -192,17 +193,41 @@
       </div>
 
       <ol class="releases">
+        <!-- v1.7.11 -->
+        <li class="rel reveal">
+          <div class="rel__rail">
+            <span class="rel__dot" aria-hidden="true"></span>
+            <span class="rel__version rel__version--latest">v1.7.11</span>
+            <span class="rel__when mono">2026.12.12</span>
+          </div>
+          <article class="rel__card">
+            <header class="rel__head">
+              <h3 class="rel__title">사이트에도 겨울이 왔어요</h3>
+              <span class="rel__tag">최신</span>
+            </header>
+            <p class="rel__sum">밤하늘이 아이스 블루로 물들고 화면 위로 눈이 조용히 내려요. 상단 눈송이 버튼을 누르면 겨울을 잠시 꺼 둘 수 있어요.</p>
+            <ul class="rel__items">
+              <li class="upd"><span class="upd__kind" data-kind="new">신규</span><p><strong>겨울 테마</strong> — 라이트 모드는 스노우 화이트에 아이스 블루, 다크 모드는 깊은 겨울 밤하늘에 아이스 실버로 맞췄어요. 첫 화면부터 라이브 · 기록 · 업데이트 기록까지 같은 분위기로 이어져요</p></li>
+              <li class="upd"><span class="upd__kind" data-kind="new">신규</span><p><strong>눈 내리는 배경</strong> — 화면 전체에 눈송이가 세 겹으로 은은하게 내려요. 글자나 버튼은 가리지 않고, 움직임 줄이기를 켜 두면 눈은 내리지 않아요</p></li>
+              <li class="upd"><span class="upd__kind" data-kind="improve">개선</span><p><strong>켜고 끄기</strong> — 상단 눈송이 버튼이나 꾸미기 창의 <strong>겨울 테마</strong> 스위치로 바꿔요. 고른 값은 이 브라우저에 남아서 다음에 들어와도 그대로예요</p></li>
+              <li class="upd"><span class="upd__kind" data-kind="improve">개선</span><p><strong>세 언어</strong> — 버튼 설명과 꾸미기 창 문구도 <strong>한국어 · English · 日本語</strong>로 함께 바뀌어요</p></li>
+            </ul>
+            <p class="rel__commits">
+              <a href="https://github.com/panda-lror7l/stelnote/commits/main" target="_blank" rel="noopener">커밋 기록</a>
+            </p>
+          </article>
+        </li>
+
         <!-- v1.7.10 -->
         <li class="rel reveal">
           <div class="rel__rail">
             <span class="rel__dot" aria-hidden="true"></span>
-            <span class="rel__version rel__version--latest">v1.7.10</span>
+            <span class="rel__version">v1.7.10</span>
             <span class="rel__when mono">2026.12.12</span>
           </div>
           <article class="rel__card">
             <header class="rel__head">
               <h3 class="rel__title">오리곡이 주년을 맞은 날엔 맨 위에서 바로</h3>
-              <span class="rel__tag">최신</span>
             </header>
             <p class="rel__sum">오리지널 곡이 발매 기념일이 되면 홈 맨 위에 한 줄 배너가 떠요. 누르면 미니 플레이어에서 그 곡이 바로 시작되고, 같은 날 생일이나 데뷔 기념일과 겹쳐도 둘 다 보여요.</p>
             <ul class="rel__items">
@@ -887,7 +912,7 @@
       <dl class="facts reveal">
         <div class="fact"><dt>계획일</dt><dd class="mono">2026.11.17</dd></div>
         <div class="fact"><dt>만든 날짜</dt><dd class="mono">2026.11.30</dd></div>
-        <div class="fact"><dt>최근 업데이트</dt><dd>v1.7.10 · <span class="mono">2026.12.12</span></dd></div>
+        <div class="fact"><dt>최근 업데이트</dt><dd>v1.7.11 · <span class="mono">2026.12.12</span></dd></div>
         <div class="fact"><dt>만든 사람</dt><dd>panda-lror7l</dd></div>
         <div class="fact"><dt>공개 방식</dt><dd>GitHub Pages · 커스텀 라이선스</dd></div>
       </dl>
@@ -945,13 +970,13 @@
   </div>
 </footer>
 
-<script src="assets/js/data.js?v=20261212a"></script>
-<script src="assets/js/i18n.js?v=20261212a"></script>
-<script src="assets/js/chrome.js?v=20261212a"></script>
-<script src="assets/js/player.js?v=20261212a"></script>
-<script src="assets/js/admin.js?v=20261212a"></script>
-<script src="assets/js/stars.js?v=20261212a"></script>
-<script src="assets/js/search.js?v=20261212a"></script>
-<script src="assets/js/updates.js?v=20261212a"></script>
+<script src="assets/js/data.js?v=20261212b"></script>
+<script src="assets/js/i18n.js?v=20261212b"></script>
+<script src="assets/js/chrome.js?v=20261212b"></script>
+<script src="assets/js/player.js?v=20261212b"></script>
+<script src="assets/js/admin.js?v=20261212b"></script>
+<script src="assets/js/stars.js?v=20261212b"></script>
+<script src="assets/js/search.js?v=20261212b"></script>
+<script src="assets/js/updates.js?v=20261212b"></script>
 </body>
 </html>

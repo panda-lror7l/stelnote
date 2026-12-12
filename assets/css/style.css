@@ -2672,3 +2672,102 @@ html.has-stars section[id],html.has-stars [id^="t-"]{
   scroll-margin-top:calc(var(--qs-h) + var(--qs-top) + var(--nav-h) + var(--star-h) + 18px)}
 html.has-stars.has-notice section[id],html.has-stars.has-notice [id^="t-"]{
   scroll-margin-top:calc(var(--qs-h) + var(--qs-top) + var(--nav-h) + var(--star-h) + 38px + 18px)}
+
+/* =========================================================
+   겨울 테마 — 아이스 블루 · 눈 내리는 밤
+   겨울은 기본으로 켜져 있고, 상단 눈송이 버튼이나 꾸미기 창에서 끈다.
+   ========================================================= */
+html[data-season="winter"]{
+  --bg:#04070e;
+  --bg-2:#070c18;
+  --surface:rgba(202,226,255,.05);
+  --surface-2:rgba(202,226,255,.082);
+  --surface-3:rgba(202,226,255,.125);
+  --line:rgba(184,214,255,.115);
+  --line-strong:rgba(184,214,255,.2);
+  --text:#e9f1ff;
+  --text-2:#a3b6d6;
+  --text-3:#7185a6;
+  --p1:#b4e5ff;
+  --p2:#a9c4f2;
+  --p3:#ddc4ee;
+  --accent:#c6dcff;
+}
+html[data-theme="light"][data-season="winter"]{
+  --bg:#eef5fd;
+  --bg-2:#e2edf9;
+  --surface:rgba(255,255,255,.86);
+  --surface-2:rgba(255,255,255,.95);
+  --surface-3:#ffffff;
+  --line:rgba(28,52,92,.12);
+  --line-strong:rgba(28,52,92,.2);
+  --text:#101b2f;
+  --text-2:#3c4f70;
+  --text-3:#57698b;
+  --p1:#17699a;
+  --p2:#3a5bb8;
+  --p3:#8f57ab;
+  --accent:#2b5bb0;
+}
+
+/* ---------- 밤하늘 · 서리 ---------- */
+html[data-season="winter"] .sky{
+  background:radial-gradient(120% 80% at 50% -10%,#12243f 0%,#070d1a 44%,var(--bg) 78%),var(--bg)}
+html[data-theme="light"][data-season="winter"] .sky{
+  background:radial-gradient(120% 70% at 50% -12%,#dfecfa 0%,#eff6fd 44%,var(--bg) 74%),var(--bg)}
+html[data-season="winter"] .sky::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(104% 44% at 50% -8%,rgba(188,224,255,.15),transparent 62%)}
+html[data-theme="light"][data-season="winter"] .sky::after{
+  background:radial-gradient(104% 44% at 50% -8%,rgba(255,255,255,.95),transparent 68%)}
+html[data-season="winter"] .sky__nebula{opacity:.4;filter:blur(80px)}
+html[data-season="winter"] .sky__nebula--1{background:radial-gradient(circle,#3d7cba 0%,transparent 68%)}
+html[data-season="winter"] .sky__nebula--2{background:radial-gradient(circle,#2a7195 0%,transparent 68%);opacity:.26}
+html[data-season="winter"] .sky__nebula--3{background:radial-gradient(circle,#5a6cb8 0%,transparent 70%);opacity:.2}
+html[data-theme="light"][data-season="winter"] .sky__nebula{opacity:.2;filter:blur(92px)}
+html[data-season="winter"] .sky__grid{background-image:
+  linear-gradient(to right,rgba(168,208,255,.028) 1px,transparent 1px),
+  linear-gradient(to bottom,rgba(168,208,255,.028) 1px,transparent 1px)}
+html[data-theme="light"][data-season="winter"] .sky__grid{background-image:
+  linear-gradient(to right,rgba(36,78,140,.05) 1px,transparent 1px),
+  linear-gradient(to bottom,rgba(36,78,140,.05) 1px,transparent 1px)}
+html[data-season="winter"] .nav.is-scrolled{background:rgba(4,7,14,.74)}
+html[data-theme="light"][data-season="winter"] .nav.is-scrolled{background:rgba(243,248,255,.84)}
+html[data-season="winter"] .nav.is-open{background:rgba(4,7,14,.95)}
+html[data-theme="light"][data-season="winter"] .nav.is-open{background:rgba(243,248,255,.97)}
+
+/* ---------- 눈송이 ---------- */
+.snow{position:absolute;inset:-4%;z-index:2;overflow:hidden;pointer-events:none;
+  transform:rotate(-2deg);--flake:255,255,255}
+html[data-theme="light"] .snow{--flake:104,132,172}
+.snow i{position:absolute;left:-10%;right:-10%;top:-30%;height:160%;
+  display:block;background-repeat:repeat;background-position:0 0;will-change:transform}
+.snow i:nth-child(1){opacity:.5;animation:snowFallFar 64s linear infinite;
+  background-image:
+    radial-gradient(circle 1.5px at 16% 22%,rgba(var(--flake),.85),rgba(var(--flake),0) 72%),
+    radial-gradient(circle 1.3px at 58% 64%,rgba(var(--flake),.7),rgba(var(--flake),0) 72%),
+    radial-gradient(circle 1.6px at 86% 12%,rgba(var(--flake),.8),rgba(var(--flake),0) 72%);
+  background-size:300px 300px}
+.snow i:nth-child(2){opacity:.62;animation:snowFallMid 38s linear infinite;background-size:236px 236px;
+  background-image:
+    radial-gradient(circle 2px at 28% 38%,rgba(var(--flake),.9),rgba(var(--flake),0) 70%),
+    radial-gradient(circle 1.8px at 72% 80%,rgba(var(--flake),.75),rgba(var(--flake),0) 70%)}
+html[data-theme="light"] .snow i:nth-child(2){opacity:.5}
+.snow i:nth-child(3){opacity:.55;animation:snowFallNear 20s linear infinite;
+  background-image:
+    radial-gradient(circle 2.6px at 40% 16%,rgba(var(--flake),.95),rgba(var(--flake),0) 68%),
+    radial-gradient(circle 2.2px at 88% 56%,rgba(var(--flake),.8),rgba(var(--flake),0) 68%);
+  background-size:184px 184px}
+html[data-theme="light"] .snow i:nth-child(3){opacity:.4}
+@keyframes snowFallFar{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,300px,0)}}
+@keyframes snowFallMid{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,236px,0)}}
+@keyframes snowFallNear{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,184px,0)}}
+html:not([data-season="winter"]) .snow,html.has-fx-snow .snow{display:none}
+
+/* ---------- 눈송이 버튼 ---------- */
+.winter-btn svg{width:17px;height:17px}
+.winter-btn.is-on{color:var(--p1);border-color:color-mix(in srgb,var(--p1) 44%,var(--line));
+  background:color-mix(in srgb,var(--p1) 13%,var(--surface))}
+.winter-btn.is-on:hover{color:var(--p1);border-color:color-mix(in srgb,var(--p1) 62%,var(--line-strong));
+  background:color-mix(in srgb,var(--p1) 20%,var(--surface-2))}
+@media (max-width:620px){.winter-btn{display:none}}
+@media (prefers-reduced-motion:reduce){.snow{display:none}}

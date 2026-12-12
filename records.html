@@ -1,15 +1,16 @@
 <!DOCTYPE html>
-<html lang="ko" data-theme="dark" data-records-page data-page="records">
+<html lang="ko" data-theme="dark" data-season="winter" data-records-page data-page="records">
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem("stellive-portal-theme")||((window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches)?"light":"");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<script>try{if(localStorage.getItem("stellive-portal-winter")==="off")document.documentElement.removeAttribute("data-season");}catch(e){}</script>
 <script>try{var f=JSON.parse(localStorage.getItem("stellive-portal-fav")||"null");var d=document.documentElement.getAttribute("data-theme")==="light"?"light":"dark";if(f&&f[d]){var s=document.documentElement.style;s.setProperty("--p1",f[d].p1);s.setProperty("--p2",f[d].p2);s.setProperty("--p3",f[d].p3);s.setProperty("--accent",f[d].p2);}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>내 스텔라이브 기록 · StelNote</title>
 <meta name="description" content="치지직으로 로그인하면 스텔라이브 15명(활동 멤버 14명 + 설립자 강지)을 팔로우한 날과 D+일수, 구독 개월 수·티어를 한 페이지에서 모아 볼 수 있어요.">
 <meta name="author" content="panda-lror7l">
 <meta name="theme-color" content="#05060f">
-<script>try{var tc=localStorage.getItem("stellive-portal-theme")||((window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches)?"light":"dark");var fc=JSON.parse(localStorage.getItem("stellive-portal-fav")||"null");var bgc=tc==="light"?[246,247,252]:[5,6,15],tw=tc==="light"?0.26:0.34,mt=document.querySelector('meta[name="theme-color"]');if(mt){var rc=bgc;if(fc&&/^#[0-9a-f]{6}$/i.test(fc.color||"")){var n=parseInt(fc.color.slice(1),16);rc=[0,1,2].map(function(i){return Math.round(bgc[i]+(((n>>(16-i*8))&255)-bgc[i])*tw)})}mt.setAttribute("content","#"+rc.map(function(v){return("0"+v.toString(16)).slice(-2)}).join(""))}}catch(e){}</script>
+<script>try{var tc=localStorage.getItem("stellive-portal-theme")||((window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches)?"light":"dark");var fc=JSON.parse(localStorage.getItem("stellive-portal-fav")||"null");var w=document.documentElement.getAttribute("data-season")==="winter",bgc=tc==="light"?(w?[238,245,253]:[246,247,252]):(w?[4,7,14]:[5,6,15]),tw=tc==="light"?0.26:0.34,mt=document.querySelector('meta[name="theme-color"]');if(mt){var rc=bgc;if(fc&&/^#[0-9a-f]{6}$/i.test(fc.color||"")){var n=parseInt(fc.color.slice(1),16);rc=[0,1,2].map(function(i){return Math.round(bgc[i]+(((n>>(16-i*8))&255)-bgc[i])*tw)})}mt.setAttribute("content","#"+rc.map(function(v){return("0"+v.toString(16)).slice(-2)}).join(""))}}catch(e){}</script>
 <link rel="canonical" href="https://panda-lror7l.github.io/stelnote/records.html">
 
 <!-- Open Graph -->
@@ -40,7 +41,7 @@
 
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="assets/css/style.css?v=20261212a">
+<link rel="stylesheet" href="assets/css/style.css?v=20261212b">
 </head>
 <body>
 <nav class="qs" aria-label="스텔라이브 도구 전환">
@@ -255,13 +256,13 @@
   </div>
 </footer>
 
-<script src="assets/js/data.js?v=20261212a"></script>
-<script src="assets/js/i18n.js?v=20261212a"></script>
-<script src="assets/js/chrome.js?v=20261212a"></script>
-<script src="assets/js/admin.js?v=20261212a"></script>
-<script src="assets/js/player.js?v=20261212a"></script>
-<script src="assets/js/stars.js?v=20261212a"></script>
-<script src="assets/js/records.js?v=20261212a"></script>
-<script src="assets/js/search.js?v=20261212a"></script>
+<script src="assets/js/data.js?v=20261212b"></script>
+<script src="assets/js/i18n.js?v=20261212b"></script>
+<script src="assets/js/chrome.js?v=20261212b"></script>
+<script src="assets/js/admin.js?v=20261212b"></script>
+<script src="assets/js/player.js?v=20261212b"></script>
+<script src="assets/js/stars.js?v=20261212b"></script>
+<script src="assets/js/records.js?v=20261212b"></script>
+<script src="assets/js/search.js?v=20261212b"></script>
 </body>
 </html>

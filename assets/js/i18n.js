@@ -37,6 +37,13 @@
     "눈": ["Snow", "雪"],
     "별빛": ["Starlight", "星あかり"],
     "최애 컬러": ["Favorite color", "推しカラー"],
+    "겨울 테마": ["Winter theme", "冬テーマ"],
+    "겨울 테마 켜기": ["Turn on the winter theme", "冬テーマをオン"],
+    "겨울 테마 끄기": ["Turn off the winter theme", "冬テーマをオフ"],
+    "눈 내리는 겨울 밤으로 바꿔요. 끄면 원래 밤하늘로 돌아가요.": [
+      "Switches to a snowing winter night. Turn it off to get the usual night sky back.",
+      "雪の降る冬の夜に切り替えます。オフにすると元の夜空に戻ります。"
+    ],
     "언어": ["Language", "言語"],
     "홈": ["Home", "ホーム"],
     "기록": ["Record", "記録"],

@@ -236,9 +236,11 @@
      브라우저 상단 바(theme-color)를 지금 테마의 배경에 최애 상징색을 살짝 섞은 색으로 맞춘다.
      최애를 고르지 않았거나 기본으로 되돌리면 테마 기본 배경색으로 돌아간다. */
   const THEME_BG = { dark: "#05060f", light: "#f7f7ff" };
+  const THEME_BG_WINTER = { dark: "#04070e", light: "#eef5fd" };
   function themeColorOf(mode) {
     const v = readFav();
-    const fallback = THEME_BG[mode] || THEME_BG.dark;
+    const table = winterOn() ? THEME_BG_WINTER : THEME_BG;
+    const fallback = table[mode] || table.dark;
     if (!v || !/^#[0-9a-f]{6}$/i.test(String(v.color || ""))) return fallback;
     const base = mode === "light" ? BG_LIGHT : BG_DARK;
     const c = hexToRgb(v.color);
@@ -272,6 +274,79 @@
       try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
     });
   }
+
+  /* ---------------- 겨울 테마 ----------------
+     기본은 켜짐이고, 페이지가 그리는 순간부터 겨울 밤하늘과 눈이 함께 나온다.
+     상단 눈송이 버튼과 꾸미기 창의 스위치가 같은 값을 보고, 고른 값은 이 브라우저에 남는다. */
+  const WINTER_KEY = "stellive-portal-winter";
+  function winterOn() {
+    return root.getAttribute("data-season") === "winter";
+  }
+  function winterLabel(suffix) {
+    const i18n = window.STELNOTE && window.STELNOTE.i18n;
+    const t = (s) => (i18n && typeof i18n.t === "function" ? i18n.t(s) : s);
+    return t(suffix ? "겨울 테마 " + suffix : "겨울 테마");
+  }
+  function paintWinter() {
+    const on = winterOn();
+    const btn = $("#winterToggle");
+    if (btn) {
+      const label = winterLabel(on ? "끄기" : "켜기");
+      btn.classList.toggle("is-on", on);
+      btn.setAttribute("aria-pressed", String(on));
+      btn.setAttribute("aria-label", label);
+      btn.title = label;
+    }
+    const sw = $("#winterSwitch");
+    if (sw) {
+      sw.checked = on;
+      sw.setAttribute("aria-label", winterLabel(""));
+    }
+  }
+  function applyWinter(on, remember) {
+    if (on) root.setAttribute("data-season", "winter");
+    else root.removeAttribute("data-season");
+    if (remember) {
+      try { localStorage.setItem(WINTER_KEY, on ? "on" : "off"); } catch (e) {}
+    }
+    paintWinter();
+    paintThemeColor();
+  }
+  function toggleWinter() {
+    applyWinter(!winterOn(), true);
+  }
+
+  // 눈송이는 배경(.sky) 위에 겹쳐 그려 글자와 버튼은 건드리지 않는다.
+  (function buildSnow() {
+    const sky = $(".sky");
+    if (!sky) return;
+    const snow = document.createElement("div");
+    snow.className = "snow";
+    snow.id = "snowfall";
+    snow.setAttribute("aria-hidden", "true");
+    snow.innerHTML = "<i></i><i></i><i></i>";
+    sky.appendChild(snow);
+  })();
+
+  (function buildWinterButton() {
+    const actions = $(".nav__actions");
+    if (!actions) return;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = "winterToggle";
+    btn.className = "icon-btn winter-btn";
+    btn.innerHTML =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" ' +
+        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<path d="M12 2.9v18.2M9.7 5.2l2.3 2.3 2.3-2.3M9.7 18.8l2.3-2.3 2.3 2.3"/>' +
+        '<path d="M12 2.9v18.2M9.7 5.2l2.3 2.3 2.3-2.3M9.7 18.8l2.3-2.3 2.3 2.3" transform="rotate(60 12 12)"/>' +
+        '<path d="M12 2.9v18.2M9.7 5.2l2.3 2.3 2.3-2.3M9.7 18.8l2.3-2.3 2.3 2.3" transform="rotate(120 12 12)"/>' +
+      "</svg>";
+    actions.insertBefore(btn, themeBtn || $("#menuBtn"));
+    btn.addEventListener("click", toggleWinter);
+    paintWinter();
+  })();
+  document.addEventListener("stelnote:lang", paintWinter);
 
   /* ---------------- 최애 상징색 선택기 ---------------- */
   (function buildFavPicker() {
@@ -307,6 +382,16 @@
       "</div>" +
       '<p class="fav-pop__label fav-pop__label--fx">배경 효과</p>' +
       '<div class="fx-pick" role="radiogroup" aria-label="배경 효과"></div>' +
+      '<div class="fav-pop__row">' +
+        '<span class="fav-pop__row-txt">' +
+          '<span class="fav-pop__row-title">겨울 테마</span>' +
+          '<span class="fav-pop__row-sub">눈 내리는 겨울 밤으로 바꿔요. 끄면 원래 밤하늘로 돌아가요.</span>' +
+        '</span>' +
+        '<label class="switch switch--mini">' +
+          '<input type="checkbox" id="winterSwitch">' +
+          '<span class="switch__track" aria-hidden="true"></span>' +
+        '</label>' +
+      '</div>' +
       '<div class="fav-pop__row">' +
         '<span class="fav-pop__row-txt">' +
           '<span class="fav-pop__row-title">기념일 배너</span>' +
@@ -345,6 +430,7 @@
       if (open) {
         paintFavMark((readFav() || {}).id || null);
         paintDdayBarSwitch();
+        paintWinter();
       }
     }
     openFavPop = open;
@@ -373,6 +459,10 @@
     if (barToggle) {
       barToggle.addEventListener("change", () => writeDdayBar(!!barToggle.checked));
     }
+    const winterSwitch = $("#winterSwitch", pop);
+    if (winterSwitch) {
+      winterSwitch.addEventListener("change", () => applyWinter(!!winterSwitch.checked, true));
+    }
     const fxBox = $(".fx-pick", pop);
     if (fxBox) {
       fxBox.addEventListener("click", (e) => {
@@ -392,6 +482,7 @@
       if (e.key === "Escape" && !pop.hidden) { open(false); btn.focus(); }
     });
     paintFavMark((readFav() || {}).id || null);
+    paintWinter();
   })();
 
   /* ---------------- 배경 효과 ----------------
@@ -627,6 +718,8 @@
     if (remember) {
       try { localStorage.setItem(FX_KEY, fx.mode); } catch (e) {}
     }
+    // 배경 효과 자체가 눈이라면 테마의 눈은 잠시 감추고 한 쪽만 그린다.
+    root.classList.toggle("has-fx-snow", fx.mode === "snow");
     fxPaintChips();
     fxStop();
     fxLayer.style.display = fx.mode === "off" || !fx.ctx ? "none" : "block";

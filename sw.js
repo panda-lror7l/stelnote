@@ -3,7 +3,7 @@
    같은 사이트의 정적 파일만 캐시하고, 로그인·기록 API(stelnote-auth · /api/*)는
    캐시하지 않고 항상 네트워크로 보낸다. */
 
-const VERSION = "1.7.10a";
+const VERSION = "1.7.11a";
 const CACHE = "stelnote-static-" + VERSION;
 const PRECACHE = [
   "./",
