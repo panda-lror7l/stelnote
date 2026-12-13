@@ -385,6 +385,34 @@
     "스텔 노트 메인으로": ["Back to StelNote", "StelNoteメインへ"],
     "만들기로 마음먹은 날": ["The day it was decided", "作りたいと思った日"],
     "스텔 노트를 처음 만든 날": ["The day StelNote was first made", "StelNoteを初めて作った日"],
+    "이제 별 하나로 알아볼 수 있게": [
+      "Now one star is enough to spot it",
+      "星ひとつで見分けられるように"
+    ],
+    "하늘빛에서 연보라로 넘어가는 네 갈래 별로 로고를 새로 그렸어요. 홈 화면 아이콘부터 탭 아이콘, 맨 위 로고와 라이브 카드의 별까지 같은 모양으로 맞췄어요.": [
+      "The logo is drawn again as a four-point star that fades from sky blue into lavender. The home-screen icons, the tab icon, the mark at the top and the star on live cards all follow the same shape.",
+      "空色からラベンダーへ移ろう四つ角の星で、ロゴを描き直しました。ホーム画面のアイコンからタブアイコン、上部のロゴ、ライブカードの星まで同じ形にそろえています。"
+    ],
+    "새 로고": ["New logo", "新しいロゴ"],
+    "— 가운데가 볼록하고 끝이 뾰족한 네 갈래 별이에요. 위에서 아래로 하늘빛에서 연보라로 흐르고, 뒤에는 옅은 빛을 깔았어요. 홈 화면 아이콘(192 · 512 · 마스커블)과 애플 터치 아이콘을 이 별로 새로 그렸어요": [
+      "— a four-point star, full in the middle and sharp at the tips, running from sky blue at the top to lavender at the bottom with a soft glow behind it. The home-screen icons (192 · 512 · maskable) and the Apple touch icon are drawn again with it",
+      "— 真ん中はふくらみ、先は鋭い四つ角の星。上から下へ空色からラベンダーへ変わり、後ろに淡い光を敷いています。ホーム画面アイコン（192・512・マスカブル）とAppleタッチアイコンもこの星で描き直しました"
+    ],
+    "탭 아이콘도 같은 별": ["Same star on the tab", "タブアイコンも同じ星"],
+    "— 최애를 고르면 탭 아이콘이 그 멤버의 상징색으로 바뀌는데, 여기에 있던 얇은 별도 새 로고와 같은 실루엣으로 바꿨어요. 최애를 풀면 기본 아이콘으로 돌아가는 건 그대로예요": [
+      "— choose a favorite member and the tab icon takes that member's color; the thin star that used to sit there is now the same silhouette as the new logo, and clearing your favorite still brings the default icon back",
+      "— 推しを選ぶとタブアイコンがそのメンバーのイメージカラーに変わります。そこにあった細い星も新ロゴと同じシルエットに。推しを外すと元のアイコンに戻るのも今までどおりです"
+    ],
+    "별이 있던 자리 전부": ["Every place the star appears", "星があった場所すべて"],
+    "— 맨 위 StelNote 마크와 아래 브랜드 마크, 라이브 카드 가운데의 ON AIR 별, 오프라인 안내 화면까지 예전 별이 남아 있던 자리를 새 별로 맞췄어요": [
+      "— the StelNote mark at the top, the brand mark at the bottom, the ON AIR star in the middle of live cards and the offline page all use the new star now",
+      "— 上部のStelNoteマーク、下部のブランドマーク、ライブカード中央のON AIRの星、オフライン案内画面まで、昔の星が残っていた場所を新しい星にそろえました"
+    ],
+    "바로 보이게": ["Visible right away", "すぐに表示"],
+    "— 새 아이콘이 예전 화면에 가려 늦게 뜨지 않도록 캐시 버전을 올렸어요. 이미 열어 둔 화면은 새로고침 한 번이면 새 별로 바뀌어요": [
+      "— the cache version went up so the new icons aren't held back by an old screen. If the site is already open, one refresh brings the new star in",
+      "— 新しいアイコンが古い画面に隠れて遅れないよう、キャッシュのバージョンを上げました。すでに開いている画面は再読み込み1回で新しい星に変わります"
+    ],
 
     /* 통합 검색 */
     "통합 검색": ["Search", "横断検索"],
