@@ -5,7 +5,8 @@
 결과:  assets/img/og.png (1200 x 630)
 
 - members 색상은 assets/js/data.js 에서 그대로 읽어 14명의 별빛에 사용합니다.
-- 모든 글자는 Playwright(Chromium) + Noto Sans CJK KR / Liberation Sans 로 렌더링합니다.
+- 글자는 Gmarket Sans(Bold/Medium) 로 렌더링합니다. 폰트 파일은 저장소에 넣지 않고
+  아래 FONT_DIRS 순서에서 찾습니다(환경변수 STELNOTE_FONT_DIR 로 덮어쓸 수 있음).
 - 별은 14명의 대표 색을 가진 4각 별 14개만 배치합니다(작은 배경 별 점 없음).
 """
 import json
@@ -17,11 +18,15 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "assets", "img", "og.png")
 
-# 실제 폰트 파일을 @font-face로 직접 불러 fontconfig 상태와 무관하게 선명하게 렌더링
-FONT_KR = "/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.ttf"
-FONT_SANS_B = "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"
-FONT_SANS_R = "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"
-FONT_MONO_B = "/usr/share/fonts/truetype/liberation/LiberationMono-Bold.ttf"
+# Gmarket Sans 폰트를 찾을 디렉터리(저장소 밖에 두고 재생성 시에만 사용)
+FONT_DIRS = [
+    os.environ.get("STELNOTE_FONT_DIR", ""),
+    os.path.join(os.path.expanduser("~"), ".local", "fonts"),
+    "/workspace/.local/fonts",
+    os.path.join(ROOT, "tools", "fonts"),
+]
+FONT_BOLD_NAME = "GmarketSans-Bold.ttf"
+FONT_MEDIUM_NAME = "GmarketSans-Medium.ttf"
 
 # 작업 환경에 Chromium 공유 라이브러리가 따로 풀려 있으면 함께 사용
 _LOCAL_DEPS = "/workspace/.local/lib/chromium-deps/usr/lib/x86_64-linux-gnu"
@@ -42,6 +47,19 @@ RING_R = [1.00, 0.94, 1.02, 0.97, 0.93, 1.01, 0.96, 0.92, 1.03, 0.96, 1.00, 0.93
 RING_ANGLE_JITTER = [0, -3, 2, -2, 3, -1, 2, -3, 1, -2, 3, -1, 2, -2]
 RING_CX, RING_CY = 958, 292
 RING_RX, RING_RY = 148, 194
+
+
+def find_font(name):
+    for d in FONT_DIRS:
+        if not d:
+            continue
+        p = os.path.join(d, name)
+        if os.path.isfile(p):
+            return p
+    raise FileNotFoundError(
+        "%s 를 찾을 수 없습니다. STELNOTE_FONT_DIR 환경변수로 폰트 폴더를 지정하거나 "
+        "%s 에 폰트 파일을 두세요." % (name, os.path.join(os.path.expanduser("~"), ".local", "fonts"))
+    )
 
 
 def load_members():
@@ -98,7 +116,7 @@ def star_html(idx, member, x, y, size):
       </div>"""
 
 
-def build_html(members):
+def build_html(members, font_bold, font_medium):
     stars = []
     n = len(RING_ORDER)
     for i, mid in enumerate(RING_ORDER):
@@ -111,10 +129,8 @@ def build_html(members):
     return f"""<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <style>
-  @font-face {{ font-family: 'StelKR'; src: url('file://{FONT_KR}') format('truetype'); font-weight: 400 900; font-style: normal; }}
-  @font-face {{ font-family: 'StelSans'; src: url('file://{FONT_SANS_B}') format('truetype'); font-weight: 700; font-style: normal; }}
-  @font-face {{ font-family: 'StelSans'; src: url('file://{FONT_SANS_R}') format('truetype'); font-weight: 400; font-style: normal; }}
-  @font-face {{ font-family: 'StelMono'; src: url('file://{FONT_MONO_B}') format('truetype'); font-weight: 700; font-style: normal; }}
+  @font-face {{ font-family: 'StelNote'; src: url('file://{font_bold}') format('truetype'); font-weight: 700; font-style: normal; }}
+  @font-face {{ font-family: 'StelNote'; src: url('file://{font_medium}') format('truetype'); font-weight: 500; font-style: normal; }}
   @page {{ size: {W}px {H}px; margin: 0; }}
   * {{ box-sizing: border-box; }}
   html, body {{ margin: 0; padding: 0; width: {W}px; height: {H}px; overflow: hidden; }}
@@ -127,34 +143,34 @@ def build_html(members):
       linear-gradient(135deg, #0a1024 0%, #070a18 50%, #04050d 100%);
   }}
   .text {{
-    position: absolute; left: 92px; top: 94px; width: 660px;
+    position: absolute; left: 92px; top: 118px; width: 620px;
   }}
   .eyebrow {{
-    font-family: 'StelSans', sans-serif; font-weight: 700;
-    font-size: 17px; letter-spacing: 0.34em; line-height: 1.3;
+    font-family: 'StelNote', sans-serif; font-weight: 700;
+    font-size: 15px; letter-spacing: 0.34em; line-height: 1.3;
     color: #a9e5ff; white-space: nowrap;
   }}
   .title {{
-    font-family: 'StelSans', sans-serif; font-weight: 700;
-    font-size: 142px; line-height: 0.94; letter-spacing: -0.024em;
-    margin: 14px 0 0 0; padding: 0 0 14px 0; width: max-content; white-space: nowrap;
+    font-family: 'StelNote', sans-serif; font-weight: 700;
+    font-size: 112px; line-height: 0.94; letter-spacing: -0.024em;
+    margin: 12px 0 0 0; padding: 0 0 10px 0; width: max-content; white-space: nowrap;
     background: linear-gradient(90deg, #a9e5ff 0%, #bcb5f9 44%, #ad97f3 64%, #f4a5c2 100%);
     -webkit-background-clip: text; background-clip: text;
     color: transparent;
   }}
   .ko {{
-    font-family: 'StelKR', sans-serif; font-weight: 700;
-    font-size: 48px; line-height: 1.16; letter-spacing: 0.055em;
-    color: #ffffff; margin: 16px 0 0 0; white-space: nowrap;
+    font-family: 'StelNote', sans-serif; font-weight: 700;
+    font-size: 37px; line-height: 1.16; letter-spacing: 0.055em;
+    color: #ffffff; margin: 14px 0 0 0; white-space: nowrap;
   }}
   .divider {{
-    width: 596px; height: 1px; margin-top: 26px;
+    width: 520px; height: 1px; margin-top: 22px;
     background: linear-gradient(90deg, rgba(169,229,255,0.50) 0%, rgba(173,151,243,0.30) 55%, rgba(255,255,255,0.04) 100%);
   }}
   .features {{
-    margin-top: 24px;
-    font-family: 'StelKR', sans-serif; font-weight: 400;
-    font-size: 25px; line-height: 1.62; letter-spacing: 0.004em;
+    margin-top: 20px;
+    font-family: 'StelNote', sans-serif; font-weight: 500;
+    font-size: 22px; line-height: 1.66; letter-spacing: 0.004em;
     color: #d6d9ec; white-space: nowrap;
   }}
   .bottom {{
@@ -162,23 +178,23 @@ def build_html(members):
     display: flex; align-items: center; justify-content: space-between;
   }}
   .badge {{
-    font-family: 'StelKR', sans-serif; font-weight: 500;
-    font-size: 21px; letter-spacing: 0.015em; line-height: 1;
+    font-family: 'StelNote', sans-serif; font-weight: 500;
+    font-size: 18px; letter-spacing: 0.015em; line-height: 1;
     color: #e8ecff; white-space: nowrap;
-    padding: 13px 26px 14px 26px; border-radius: 999px;
+    padding: 11px 23px 12px 23px; border-radius: 999px;
     background: rgba(14,18,40,0.72);
     border: 1px solid rgba(169,229,255,0.34);
     box-shadow: inset 0 0 22px rgba(173,151,243,0.10);
   }}
   .badge .sep {{ color: rgba(169,229,255,0.75); margin: 0 4px; }}
   .badge .eng {{
-    font-family: 'StelSans', sans-serif; font-weight: 700;
-    font-size: 17px; letter-spacing: 0.13em; color: #a9e5ff;
+    font-family: 'StelNote', sans-serif; font-weight: 700;
+    font-size: 15px; letter-spacing: 0.13em; color: #a9e5ff;
     position: relative; top: -1px;
   }}
   .url {{
-    font-family: 'StelMono', monospace; font-weight: 700;
-    font-size: 19px; letter-spacing: 0.005em; white-space: nowrap;
+    font-family: 'StelNote', sans-serif; font-weight: 500;
+    font-size: 17px; letter-spacing: 0.005em; white-space: nowrap;
     color: rgba(198,205,232,0.80);
   }}
   .star {{ position: absolute; transform: translate(-50%, -50%); }}
@@ -224,7 +240,7 @@ def render(html):
             page.goto("file://" + html_path, wait_until="load")
             page.evaluate("() => document.fonts.ready.then(() => true)")
             page.wait_for_timeout(200)
-            # 배치 검증: 별이 글자 영역과 겹치지 않는지 확인
+            # 배치 검증: 별이 글자 영역과 겹치지 않는지, 글자 크기가 의도대로인지 확인
             overlap = page.evaluate("""() => {
                 const texts = [...document.querySelectorAll('.text > *, .bottom > *')].map(e => ({c: e.className || e.id, r: e.getBoundingClientRect()}));
                 const stars = [...document.querySelectorAll('.star')].map(e => ({m: e.dataset.member, r: e.getBoundingClientRect()}));
@@ -233,10 +249,12 @@ def render(html):
                     const a = s.r, b = t.r;
                     if (a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top) hits.push([s.m, t.c]);
                 }
+                const m = s => { const e = document.querySelector(s); const b = e.getBoundingClientRect(); return {w:+b.width.toFixed(1), h:+b.height.toFixed(1), r:+b.right.toFixed(1), b:+b.bottom.toFixed(1)}; };
                 return {hits, starCount: stars.length,
                         starBox: [Math.min(...stars.map(s=>s.r.left)), Math.min(...stars.map(s=>s.r.top)), Math.max(...stars.map(s=>s.r.right)), Math.max(...stars.map(s=>s.r.bottom))],
                         textRight: Math.max(...texts.map(t=>t.r.right)),
-                        fonts: [...document.fonts].map(f => f.family + ':' + f.status)};
+                        title: m('.title'), ko: m('.ko'), features: m('.features'), badge: m('.badge'), url: m('.url'),
+                        fonts: [...document.fonts].map(f => f.family + ':' + f.weight + ':' + f.status)};
             }""")
             png = page.screenshot(type="png", clip={"x": 0, "y": 0, "width": W, "height": H})
             browser.close()
@@ -251,13 +269,17 @@ def render(html):
 def main():
     members = load_members()
     assert len(members) == 14, "멤버 14명 데이터가 필요합니다"
-    html = build_html(members)
+    font_bold = find_font(FONT_BOLD_NAME)
+    font_medium = find_font(FONT_MEDIUM_NAME)
+    html = build_html(members, font_bold, font_medium)
     png, info = render(html)
     print("layout:", json.dumps(info, ensure_ascii=False))
     if info["hits"]:
         print("WARNING: 별과 글자가 겹칩니다:", info["hits"])
     if info["starCount"] != 14:
         print("WARNING: 별 개수가 14개가 아닙니다:", info["starCount"])
+    if not all(f.endswith(":loaded") for f in info["fonts"]):
+        print("WARNING: 폰트가 로드되지 않았습니다:", info["fonts"])
 
     from io import BytesIO
     from PIL import Image
