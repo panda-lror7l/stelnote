@@ -413,6 +413,31 @@
       "— the cache version went up so the new icons aren't held back by an old screen. If the site is already open, one refresh brings the new star in",
       "— 新しいアイコンが古い画面に隠れて遅れないよう、キャッシュのバージョンを上げました。すでに開いている画面は再読み込み1回で新しい星に変わります"
     ],
+    "크리스마스 콘서트까지 한눈에": ["The Christmas concert at a glance", "クリスマスコンサートまでひと目で"],
+    "홈 맨 위에 《STELLIVE : OUR LITTLE CHRISTMAS》 온라인 콘서트 배너가 떴어요. 12월 20일 일요일 저녁 7시까지 남은 시간을 1초마다 세고, 치지직 공식 채널로 바로 갈 수 있어요.": [
+      "A banner for the STELLIVE : OUR LITTLE CHRISTMAS online concert now sits at the top of the home page. It counts down to 7 p.m. on Sunday, December 20 every second, with a shortcut to the official CHZZK channel.",
+      "ホームの一番上に《STELLIVE : OUR LITTLE CHRISTMAS》オンラインコンサートのバナーが登場しました。12月20日（日）19時までの残り時間を1秒ごとに数え、CHZZK公式チャンネルへすぐ移動できます。"
+    ],
+    "크리스마스 콘서트 배너": ["Christmas concert banner", "クリスマスコンサートバナー"],
+    "— 《STELLIVE : OUR LITTLE CHRISTMAS》 온라인 콘서트가 2026. 12. 20 (일) 19:00 KST에 열린다는 안내가 홈 맨 위에 한 줄로 떠요. 공연이 시작되면 LIVE 진행 중!으로 바뀌고, 끝나는 밤 10시가 지나면 스스로 사라져요": [
+      "— a one-line notice at the top of the home page tells you the STELLIVE : OUR LITTLE CHRISTMAS online concert starts at 19:00 KST on Sunday, December 20, 2026. When the show begins it turns into LIVE now!, and it hides itself after 10 p.m. KST when the concert ends",
+      "— 《STELLIVE : OUR LITTLE CHRISTMAS》オンラインコンサートが2026年12月20日（日）19:00 KSTに開かれることをホームの一番上に一行でお知らせします。開演するとLIVE 配信中!に変わり、終了する午後10時を過ぎると自動で消えます"
+    ],
+    "1초 카운트다운": ["One-second countdown", "1秒カウントダウン"],
+    "— 공연 전에는 D-2 · HH:MM:SS 남음처럼 남은 시간을 1초마다 다시 세고, 당일에는 오늘 19:00이라고 알려 줘요. 시간은 모두 한국 시간(KST) 기준이에요": [
+      "— before the show it recounts the time left every second as D-2 · HH:MM:SS left; on the day it says Today, 19:00. All times are in Korean Standard Time (KST)",
+      "— 開演前はD-2 · HH:MM:SS 後のように残り時間を1秒ごとに数え、当日は本日 19:00とお知らせします。時刻はすべて韓国時間（KST）基準です"
+    ],
+    "치지직 바로가기": ["CHZZK shortcut", "CHZZKへの近道"],
+    "— 배너의 버튼을 누르면 스텔라이브 공식 치지직 채널이 새 탭으로 열려요. 오른쪽 위 닫기 버튼으로 접으면 이 브라우저에서는 다시 뜨지 않아요": [
+      "— press the button on the banner and the official STELLIVE CHZZK channel opens in a new tab. Close it with the × button and it stays tucked away in this browser",
+      "— バナーのボタンを押すと、STELLIVE公式CHZZKチャンネルが新しいタブで開きます。右上の閉じるボタンで閉じると、このブラウザではもう表示されません"
+    ],
+    "세 언어": ["Three languages", "3つの言語"],
+    "— 배너 문구와 날짜 표기도 한국어 · English · 日本語로 함께 바뀌어요": [
+      "— the banner text and date follow Korean, English and Japanese together",
+      "— バナーの文章と日付の表記も韓国語・English・日本語に合わせて切り替わります"
+    ],
 
     /* 통합 검색 */
     "통합 검색": ["Search", "横断検索"],
@@ -543,6 +568,15 @@
       "Anniversary banner is off. Turn it back on in Decorate.",
       "記念日バナーをオフにしました。きせかえから再びオンにできます。"
     ],
+
+    /* 홈 맨 위 크리스마스 콘서트 배너 */
+    "2026. 12. 20 (일) 19:00 KST": ["Sun, Dec 20, 2026 · 19:00 KST", "2026. 12. 20 (日) 19:00 KST"],
+    "치지직 공식 채널 바로가기": ["Open the official CHZZK channel", "CHZZK公式チャンネルへ"],
+    "콘서트 배너 닫기": ["Close the concert banner", "コンサートバナーを閉じる"],
+    "콘서트 배너를 닫았어요.": ["Concert banner closed.", "コンサートバナーを閉じました。"],
+    "남음": ["left", "後"],
+    "오늘 19:00": ["Today, 19:00", "本日 19:00"],
+    "LIVE 진행 중!": ["LIVE now!", "LIVE 配信中!"],
 
     /* 오류 · 문의 제보 */
     "오류 · 문의 제보": ["Report a problem or ask", "不具合・問い合わせを送る"],

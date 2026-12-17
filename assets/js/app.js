@@ -1192,6 +1192,65 @@
   document.addEventListener("stelnote:ddaybar", renderDdayBar);
   renderDdayBar();
 
+  /* ---------------- 홈 맨 위 크리스마스 콘서트 배너 ----------------
+     2026-12-20 19:00 KST 공연 시작까지 남은 시간을 1초마다 다시 센다.
+     당일 19시 전에는 '오늘 19:00', 시작 뒤에는 'LIVE 진행 중!'으로 바뀌고,
+     공연이 끝나는 22시(KST)가 지나면 스스로 숨는다. 닫기 버튼은 이 브라우저가 기억한다. */
+  const xmasBanner = $("#xmasBanner");
+  const xmasCount = $("#xmasCount");
+  const xmasClose = $("#xmasClose");
+  const XMAS_KEY = "stellive-portal-xmas-2026";
+  const XMAS_START = Date.UTC(2026, 11, 20, 19, 0, 0) - KST_MS;
+  const XMAS_END = Date.UTC(2026, 11, 20, 22, 0, 0) - KST_MS;
+  let xmasTimer = 0;
+
+  const kstDayNum = (ms) => Math.floor((ms + KST_MS) / DAY);
+
+  function xmasClosed() {
+    try { return localStorage.getItem(XMAS_KEY) === "off"; } catch (e) { return false; }
+  }
+
+  function stopXmasTimer() {
+    if (xmasTimer) { clearInterval(xmasTimer); xmasTimer = 0; }
+  }
+
+  function renderXmasBanner() {
+    if (!xmasBanner || !xmasCount) return;
+    const now = Date.now();
+    if (now >= XMAS_END || xmasClosed()) {
+      xmasBanner.hidden = true;
+      stopXmasTimer();
+      return;
+    }
+    const live = now >= XMAS_START;
+    xmasBanner.classList.toggle("is-live", live);
+    if (live) {
+      xmasCount.textContent = T("LIVE 진행 중!");
+    } else if (kstDayNum(now) === kstDayNum(XMAS_START)) {
+      xmasCount.textContent = T("오늘 19:00");
+    } else {
+      const left = Math.max(0, Math.floor((XMAS_START - now) / 1000));
+      const clock = pad(Math.floor(left / 3600)) + ":" + pad(Math.floor((left % 3600) / 60)) + ":" + pad(left % 60);
+      xmasCount.textContent = "D-" + (kstDayNum(XMAS_START) - kstDayNum(now)) + " · " + clock + " " + T("남음");
+    }
+    xmasBanner.hidden = false;
+    if (xmasClose) xmasClose.setAttribute("aria-label", T("콘서트 배너 닫기"));
+  }
+
+  if (xmasBanner) {
+    renderXmasBanner();
+    if (!xmasBanner.hidden) xmasTimer = setInterval(renderXmasBanner, 1000);
+    document.addEventListener("stelnote:lang", renderXmasBanner);
+  }
+  if (xmasClose && xmasBanner) {
+    xmasClose.addEventListener("click", () => {
+      try { localStorage.setItem(XMAS_KEY, "off"); } catch (e) {}
+      xmasBanner.hidden = true;
+      stopXmasTimer();
+      toast(T("콘서트 배너를 닫았어요."));
+    });
+  }
+
   /* ---------------- 내 팔로우 · 구독 기록 (치지직 로그인) ---------------- */
   const FOLLOW_API = "https://stelnote-auth.stelnote.workers.dev/api/follow-status";
   const fanCache = new Map(); // memberId -> { loading } | { data } | { error }

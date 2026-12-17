@@ -2386,6 +2386,60 @@ body.is-maint{overflow:hidden}
 .ddaybar__close svg{width:11px;height:11px}
 .ddaybar__close:hover{background:var(--surface-2);color:var(--text)}
 
+/* ---------- 홈 맨 위 크리스마스 콘서트 배너 ---------- */
+.xmas{--xg:#ffd479;--xr:#ff93aa;--xe:#8fe3b4;--xink:#1a1224;
+  display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"main go close";
+  align-items:center;gap:8px 14px;width:min(100%,640px);margin:0 auto 16px;padding:12px 12px 12px 16px;
+  border-radius:20px;border:1px solid color-mix(in srgb,var(--xg) 38%,var(--line-strong));
+  background:
+    radial-gradient(110% 160% at 0% 0%,color-mix(in srgb,var(--xr) 15%,transparent),transparent 46%),
+    radial-gradient(110% 160% at 100% 100%,color-mix(in srgb,var(--xe) 13%,transparent),transparent 48%),
+    color-mix(in srgb,var(--xg) 5%,var(--surface));
+  box-shadow:0 18px 44px -30px color-mix(in srgb,var(--xg) 60%,transparent),inset 0 1px 0 rgba(255,255,255,.06);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  text-align:left;animation:fadeIn .4s ease}
+[data-theme="light"] .xmas{--xg:#b26a00;--xr:#c02e56;--xe:#1c7a50;--xink:#fff;
+  border-color:color-mix(in srgb,var(--xg) 32%,var(--line-strong));
+  background:
+    radial-gradient(110% 160% at 0% 0%,color-mix(in srgb,var(--xr) 9%,transparent),transparent 46%),
+    radial-gradient(110% 160% at 100% 100%,color-mix(in srgb,var(--xe) 8%,transparent),transparent 48%),
+    #fff;
+  box-shadow:0 16px 34px -28px color-mix(in srgb,var(--xg) 45%,transparent)}
+.xmas[hidden]{display:none}
+.xmas__main{grid-area:main;min-width:0}
+.xmas__title{display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:clamp(12.5px,1.4vw,14px);
+  font-weight:800;letter-spacing:.045em;line-height:1.35;color:var(--text)}
+.xmas__ico{flex:none;font-size:15px;line-height:1;filter:drop-shadow(0 0 8px color-mix(in srgb,var(--xe) 45%,transparent))}
+.xmas__name{background:linear-gradient(100deg,var(--xg),var(--xr) 52%,var(--xe));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.xmas__meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:5px;font-size:11.5px;color:var(--text-2)}
+.xmas__when{white-space:nowrap}
+.xmas__count{display:inline-flex;align-items:center;gap:5px;padding:1px 9px;border-radius:999px;white-space:nowrap;
+  font-family:var(--mono);font-size:11px;font-weight:800;letter-spacing:.01em;font-variant-numeric:tabular-nums;
+  color:var(--xg);background:color-mix(in srgb,var(--xg) 16%,transparent);
+  border:1px solid color-mix(in srgb,var(--xg) 30%,transparent)}
+.xmas__count:empty{display:none}
+.xmas.is-live .xmas__count{color:var(--xink);border-color:transparent;
+  background:linear-gradient(100deg,var(--xr),var(--xg));animation:xmasLive 1.8s ease-out infinite}
+@keyframes xmasLive{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--xr) 50%,transparent)}70%,100%{box-shadow:0 0 0 8px transparent}}
+.xmas__go{grid-area:go;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:9px 14px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;
+  background:linear-gradient(100deg,var(--xe),var(--xg) 52%,var(--xr));color:var(--xink);
+  transition:transform .2s,filter .2s}
+.xmas__go:hover{transform:translateY(-1px);filter:brightness(1.05)}
+.xmas__tv{font-size:13px;line-height:1}
+.xmas__close{grid-area:close;align-self:start;display:grid;place-items:center;width:24px;height:24px;padding:0;
+  border:0;border-radius:50%;background:transparent;color:var(--text-3);cursor:pointer}
+.xmas__close svg{width:11px;height:11px}
+.xmas__close:hover{background:var(--surface-2);color:var(--text)}
+@media (max-width:640px){
+  .xmas{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"main close" "go go";
+    padding:12px 12px 13px 14px;gap:10px 8px;border-radius:18px;margin-bottom:12px}
+  .xmas__close{align-self:center}
+  .xmas__go{width:100%;padding:11px 14px;font-size:12.5px}
+}
+@media (prefers-reduced-motion:reduce){.xmas,.xmas.is-live .xmas__count{animation:none}}
+
 /* ---------- 홈 맨 위 오리지널 곡 기념일 배너 ---------- */
 .songdays{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:min(100%,620px);margin:0 auto 10px}
 .songdays[hidden]{display:none}
