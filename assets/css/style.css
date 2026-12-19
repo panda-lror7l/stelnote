@@ -2825,3 +2825,99 @@ html:not([data-season="winter"]) .snow,html.has-fx-snow .snow{display:none}
   background:color-mix(in srgb,var(--p1) 20%,var(--surface-2))}
 @media (max-width:620px){.winter-btn{display:none}}
 @media (prefers-reduced-motion:reduce){.snow{display:none}}
+
+/* =========================================================
+   크리스마스 눈 · 트리 효과 — 12월 19일 ~ 25일 홈 상단
+   콘서트 시즌 동안만 app.js 가 html.is-xmas 를 붙인다.
+   ========================================================= */
+html.is-xmas{
+  --xl-gold:#ffd479;--xl-rose:#ff93aa;--xl-mint:#8fe3b4;--xl-ice:#bfe9ff;
+  --xm-hi:#43a688;--xm-top:#358f78;--xm-mid:#297a67;--xm-low:#1e6154;
+  --xm-trunk:#8d684d;--xm-snow:#eaf6ff;
+}
+html.is-xmas[data-theme="light"]{
+  --xl-gold:#c4820f;--xl-rose:#cf4a72;--xl-mint:#268f63;--xl-ice:#2f7fb0;
+  --xm-hi:#48a98b;--xm-top:#3a967b;--xm-mid:#2d816c;--xm-low:#22695a;
+  --xm-trunk:#9a7255;--xm-snow:#ffffff;
+}
+html.is-xmas .hero>.wrap{position:relative;z-index:1}
+html.is-xmas .hero{padding-top:calc(var(--nav-h) + 2px)}
+html.is-xmas.has-stars .hero{padding-top:calc(var(--nav-h) + 40px)}
+.xmasfx{position:absolute;inset:0;z-index:0;display:none;overflow:hidden;pointer-events:none}
+html.is-xmas .xmasfx{display:block}
+
+/* 전구 줄 — 고정 머리 바로 아래, 내용 맨 위에 들어가는 띠 */
+.xmasfx__lights{position:relative;display:none;width:100vw;margin-left:calc(50% - 50vw);height:38px;
+  pointer-events:none;color:rgba(196,220,255,.2)}
+html.is-xmas .xmasfx__lights{display:block}
+[data-theme="light"] .xmasfx__lights{color:rgba(42,72,112,.18)}
+.xmasfx__lights svg{display:block;width:100%;height:100%;overflow:visible}
+.xmasfx__bulb{position:absolute;width:7px;height:7px;border-radius:50%;transform:translate(-50%,-50%);
+  background:var(--c);box-shadow:0 0 7px 1.5px color-mix(in srgb,var(--c) 62%,transparent);
+  animation:xmasTwinkle 2.9s ease-in-out infinite;animation-delay:var(--d,0s);will-change:opacity}
+.xmasfx__bulb::before{content:"";position:absolute;left:50%;top:-4px;width:1.5px;height:4px;
+  transform:translateX(-50%);background:currentColor;opacity:.7}
+@keyframes xmasTwinkle{
+  0%,100%{opacity:.5;transform:translate(-50%,-50%) scale(.92)}
+  50%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}
+}
+
+/* 트리 — 홈 제목 양옆 */
+.hero__title{position:relative}
+.xmasfx__tree{position:absolute;top:50%;display:none;width:clamp(46px,9vw,148px);
+  transform:translateY(-50%);line-height:0;pointer-events:none}
+html.is-xmas .xmasfx__tree{display:block}
+.xmasfx__tree svg{display:block;width:100%;height:auto}
+.xmasfx__tree--l{left:0}
+.xmasfx__tree--r{right:0;width:clamp(40px,7.4vw,122px);transform:translateY(-46%)}
+.xt-bulb,.xt-star,.xt-star-halo{transform-box:fill-box;transform-origin:center}
+.xt-bulb{animation:xmasGlow 3.2s ease-in-out infinite;animation-delay:var(--d,0s)}
+.xt-star{animation:xmasStar 3.8s ease-in-out infinite}
+.xt-star-halo{animation:xmasHalo 3.8s ease-in-out infinite}
+@keyframes xmasGlow{0%,100%{opacity:.5}50%{opacity:1}}
+@keyframes xmasStar{0%,100%{opacity:.82;transform:scale(.96)}50%{opacity:1;transform:scale(1.06)}}
+@keyframes xmasHalo{0%,100%{opacity:.1}50%{opacity:.24}}
+
+/* 홈 위쪽 눈송이 — 겨울 테마일 때만, 배경 효과가 눈이면 쉬어요 */
+.xmasfx__snow{position:absolute;inset:-5%;overflow:hidden;transform:rotate(-2deg);
+  --flake:255,255,255;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 62%,transparent 100%);
+  mask-image:linear-gradient(180deg,#000 0%,#000 62%,transparent 100%)}
+[data-theme="light"] .xmasfx__snow{--flake:92,124,166}
+html:not([data-season="winter"]) .xmasfx__snow,html.has-fx-snow .xmasfx__snow{display:none}
+.xmasfx__snow i{position:absolute;left:-8%;right:-8%;top:-40%;height:180%;display:block;
+  background-repeat:repeat;will-change:transform}
+.xmasfx__snow i:nth-child(1){opacity:.58;background-size:340px 340px;
+  animation:xmasSnowFar 46s linear infinite;
+  background-image:
+    radial-gradient(circle 3px at 18% 22%,rgba(var(--flake),.9),rgba(var(--flake),0) 72%),
+    radial-gradient(circle 2.2px at 52% 58%,rgba(var(--flake),.72),rgba(var(--flake),0) 72%),
+    radial-gradient(circle 2.6px at 78% 30%,rgba(255,226,160,.68),rgba(255,226,160,0) 72%),
+    radial-gradient(circle 2px at 92% 82%,rgba(var(--flake),.7),rgba(var(--flake),0) 72%)}
+[data-theme="light"] .xmasfx__snow i:nth-child(1){
+  background-image:
+    radial-gradient(circle 3px at 18% 22%,rgba(var(--flake),.75),rgba(var(--flake),0) 72%),
+    radial-gradient(circle 2.2px at 52% 58%,rgba(var(--flake),.6),rgba(var(--flake),0) 72%),
+    radial-gradient(circle 2.6px at 78% 30%,rgba(196,138,32,.55),rgba(196,138,32,0) 72%),
+    radial-gradient(circle 2px at 92% 82%,rgba(var(--flake),.58),rgba(var(--flake),0) 72%)}
+.xmasfx__snow i:nth-child(2){opacity:.5;background-size:280px 280px;
+  animation:xmasSnowNear 30s linear infinite;
+  background-image:
+    radial-gradient(circle 4.2px at 26% 16%,rgba(var(--flake),.85),rgba(var(--flake),.14) 46%,rgba(var(--flake),0) 74%),
+    radial-gradient(circle 3.2px at 64% 52%,rgba(var(--flake),.72),rgba(var(--flake),0) 72%),
+    radial-gradient(circle 3.6px at 84% 86%,rgba(var(--flake),.78),rgba(var(--flake),.12) 48%,rgba(var(--flake),0) 74%)}
+[data-theme="light"] .xmasfx__snow i:nth-child(2){opacity:.42}
+@keyframes xmasSnowFar{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,340px,0)}}
+@keyframes xmasSnowNear{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,280px,0)}}
+
+@media (max-width:620px){
+  html.is-xmas .hero{padding-top:calc(var(--nav-h) + 18px)}
+  html.is-xmas.has-stars .hero{padding-top:calc(var(--nav-h) + 56px)}
+  .xmasfx__lights{height:34px}
+  .xmasfx__bulb{width:6.5px;height:6.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  .xmasfx__snow{display:none}
+  .xmasfx__bulb,.xt-bulb,.xt-star,.xt-star-halo{animation:none}
+  .xt-star,.xt-star-halo{opacity:1}
+}

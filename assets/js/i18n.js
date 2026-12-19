@@ -438,6 +438,39 @@
       "— the banner text and date follow Korean, English and Japanese together",
       "— バナーの文章と日付の表記も韓国語・English・日本語に合わせて切り替わります"
     ],
+    "홈 위쪽에 작은 크리스마스가 내려앉았어요": [
+      "A little Christmas has settled onto the top of the home page",
+      "ホームの上に小さなクリスマスがやってきました"
+    ],
+    "콘서트 시즌인 12월 19일부터 25일까지, 홈 첫 화면에 전구 줄과 작은 크리스마스 트리 두 그루가 함께 떠요. 은은한 눈송이도 같이 흩날려요.": [
+      "Through the concert season from December 19 to 25, a string of lights and two little Christmas trees share the first screen of the home page, with soft snow drifting down with them.",
+      "コンサートシーズンの12月19日から25日まで、ホームの最初の画面に電飾のラインと小さなクリスマスツリーが2本並び、淡い雪も一緒に舞い降ります。"
+    ],
+    "전구 줄": ["String of lights", "電飾のライン"],
+    "— 고정 메뉴 바로 아래로 알록달록한 전구가 줄줄이 걸려요. 골드 · 로즈 · 아이스 · 민트 네 가지 불빛이 조금씩 다른 박자로 천천히 깜빡여요": [
+      "— colourful bulbs hang in swags right under the sticky menu, and four shades of gold, rose, ice and mint blink slowly at their own pace",
+      "— 固定メニューのすぐ下に色とりどりの電球が連なって下がり、ゴールド・ローズ・アイス・ミントの4色の光がそれぞれのテンポでゆっくり瞬きます"
+    ],
+    "트리 두 그루": ["Two trees", "ツリーが2本"],
+    "— 홈 제목 양옆에 작은 크리스마스 트리가 나란히 서요. 꼭대기 별과 트리 안쪽 전구도 은은하게 빛나요": [
+      "— a little Christmas tree stands on each side of the home title, with softly glowing stars on top and lights tucked inside the branches",
+      "— ホームのタイトルの両脇に小さなクリスマスツリーが並んで立ちます。てっぺんの星と木の中の電球も淡く光ります"
+    ],
+    "홈 위쪽 눈송이": ["Snow over the home", "ホーム上部の雪"],
+    "— 첫 화면 위쪽으로 크리스마스 눈송이가 천천히 내려요. 겨울 테마를 켜 두었을 때만 나오고, 꾸미기에서 배경 효과 '눈'을 고르면 겹치지 않게 잠시 쉬어요": [
+      "— Christmas snowflakes drift slowly over the first screen. They appear only while the winter theme is on, and rest when the background effect Snow is chosen in Decorate so the two never overlap",
+      "— 最初の画面の上にクリスマスの雪がゆっくり降ります。冬テーマをオンにしているときだけ現れ、きせかえで背景エフェクトの「雪」を選ぶと重ならないよう休みます"
+    ],
+    "12월 25일이 지나면 알아서": ["Gone after December 25", "12月25日を過ぎたら自動で"],
+    "— 이 효과는 12월 19일 0시부터 25일이 끝나는 밤까지(한국 시간) 홈에서만 보여요. 기간이 지나면 아무것도 남지 않아요": [
+      "— the effect shows only on the home page from midnight on December 19 until the end of December 25 (KST). Once the period is over, nothing is left behind",
+      "— この演出は12月19日0時から25日が終わる夜まで（韓国時間）、ホームにだけ表示されます。期間を過ぎると何も残りません"
+    ],
+    "읽는 데 방해 없이": ["Nothing in your way", "読む邪魔をせず"],
+    "— 전구 줄과 눈, 트리는 모두 배경에만 겹쳐 있어서 글씨를 가리거나 누르는 걸 막지 않아요. 기기에서 움직임 줄이기를 켜 두면 눈은 멈추고 전구도 깜빡이지 않아요": [
+      "— the lights, snow and trees sit only in the background, so they never cover text or block a tap. With Reduce Motion turned on on your device, the snow stops and the bulbs hold still",
+      "— 電飾・雪・ツリーはすべて背景にだけ重ねてあり、文字を隠したりタップを邪魔したりしません。端末で「視差効果を減らす／動きを減らす」をオンにしていると、雪は止まり電球も瞬きません"
+    ],
 
     /* 통합 검색 */
     "통합 검색": ["Search", "横断検索"],

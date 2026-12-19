@@ -41,7 +41,7 @@
 
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="assets/css/style.css?v=20261218a">
+<link rel="stylesheet" href="assets/css/style.css?v=20261219a">
 </head>
 <body>
 <nav class="qs" aria-label="스텔라이브 도구 전환">
@@ -107,7 +107,11 @@
 
   <!-- ============ HERO + D-DAY ============ -->
   <section class="hero" id="home">
+    <div class="xmasfx" id="xmasFx" aria-hidden="true">
+      <div class="xmasfx__snow"><i></i><i></i></div>
+    </div>
     <div class="wrap">
+      <div class="xmasfx__lights" id="xmasLights" aria-hidden="true"></div>
       <div class="xmas" id="xmasBanner" hidden>
         <div class="xmas__main">
           <p class="xmas__title"><span class="xmas__ico" aria-hidden="true">🎄</span><span class="xmas__name">STELLIVE : OUR LITTLE CHRISTMAS</span></p>
@@ -141,8 +145,66 @@
         비공식 팬 제작 노트 · UNOFFICIAL FAN PROJECT
       </p>
       <h1 class="hero__title reveal">
+        <span class="xmasfx__tree xmasfx__tree--l" aria-hidden="true">
+          <svg viewBox="0 0 120 164" fill="none" focusable="false">
+            <ellipse cx="60" cy="155" rx="35" ry="5" fill="var(--xm-snow)" opacity=".16"/>
+            <rect x="54" y="136" width="12" height="18" rx="3" fill="var(--xm-trunk)"/>
+            <path d="M60 92 116 140 4 140z" fill="var(--xm-low)" stroke="var(--xm-low)" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M60 66 102 112 18 112z" fill="var(--xm-mid)" stroke="var(--xm-mid)" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M60 44 88 82 32 82z" fill="var(--xm-top)" stroke="var(--xm-top)" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M60 26 74 56 46 56z" fill="var(--xm-hi)" stroke="var(--xm-hi)" stroke-width="7" stroke-linejoin="round"/>
+            <g stroke="var(--xm-snow)" stroke-width="2.2" stroke-linecap="round" opacity=".34">
+              <path d="M60 92 38 118M60 92 79 115M60 66 42 90M60 66 78 86M60 44 45 63M60 44 73 60M60 26 50 43M60 26 68 39"/>
+            </g>
+            <g class="xt-bulb" style="--d:-1.1s"><circle cx="60" cy="39" r="5.2" fill="var(--xl-gold)" opacity=".22"/><circle cx="60" cy="39" r="2.2" fill="var(--xl-gold)"/></g>
+            <g class="xt-bulb" style="--d:-2.4s"><circle cx="52" cy="52" r="4.8" fill="var(--xl-rose)" opacity=".22"/><circle cx="52" cy="52" r="1.9" fill="var(--xl-rose)"/></g>
+            <g class="xt-bulb" style="--d:-.6s"><circle cx="67" cy="55" r="5" fill="var(--xl-ice)" opacity=".22"/><circle cx="67" cy="55" r="2.1" fill="var(--xl-ice)"/></g>
+            <g class="xt-bulb" style="--d:-1.9s"><circle cx="46" cy="72" r="5.2" fill="var(--xl-mint)" opacity=".22"/><circle cx="46" cy="72" r="2.2" fill="var(--xl-mint)"/></g>
+            <g class="xt-bulb" style="--d:-.3s"><circle cx="68" cy="74" r="5.2" fill="var(--xl-gold)" opacity=".22"/><circle cx="68" cy="74" r="2.2" fill="var(--xl-gold)"/></g>
+            <g class="xt-bulb" style="--d:-2.8s"><circle cx="58" cy="84" r="4.8" fill="var(--xl-rose)" opacity=".22"/><circle cx="58" cy="84" r="2" fill="var(--xl-rose)"/></g>
+            <g class="xt-bulb" style="--d:-1.4s"><circle cx="38" cy="102" r="5.6" fill="var(--xl-gold)" opacity=".22"/><circle cx="38" cy="102" r="2.4" fill="var(--xl-gold)"/></g>
+            <g class="xt-bulb" style="--d:-.8s"><circle cx="60" cy="98" r="5" fill="var(--xl-ice)" opacity=".22"/><circle cx="60" cy="98" r="2.1" fill="var(--xl-ice)"/></g>
+            <g class="xt-bulb" style="--d:-2.1s"><circle cx="82" cy="106" r="5.4" fill="var(--xl-mint)" opacity=".22"/><circle cx="82" cy="106" r="2.3" fill="var(--xl-mint)"/></g>
+            <g class="xt-bulb" style="--d:-3.1s"><circle cx="33" cy="124" r="5.8" fill="var(--xl-rose)" opacity=".22"/><circle cx="33" cy="124" r="2.5" fill="var(--xl-rose)"/></g>
+            <g class="xt-bulb" style="--d:-.2s"><circle cx="56" cy="122" r="5.2" fill="var(--xl-gold)" opacity=".22"/><circle cx="56" cy="122" r="2.2" fill="var(--xl-gold)"/></g>
+            <g class="xt-bulb" style="--d:-1.7s"><circle cx="80" cy="128" r="5.8" fill="var(--xl-ice)" opacity=".22"/><circle cx="80" cy="128" r="2.5" fill="var(--xl-ice)"/></g>
+            <g class="xt-bulb" style="--d:-2.6s"><circle cx="63" cy="136" r="5" fill="var(--xl-mint)" opacity=".22"/><circle cx="63" cy="136" r="2.1" fill="var(--xl-mint)"/></g>
+            <circle class="xt-star-halo" cx="60" cy="15" r="17" fill="var(--xl-gold)" opacity=".16"/>
+            <path class="xt-star" d="M60 2 63.6 11.4 73 15 63.6 18.6 60 28 56.4 18.6 47 15 56.4 11.4z" fill="var(--xl-gold)"/>
+            <path d="M60 9.5 61.5 13.5 65.5 15 61.5 16.5 60 20.5 58.5 16.5 54.5 15 58.5 13.5z" fill="#fff" opacity=".6"/>
+          </svg>
+        </span>
         <span class="hero__title-line">스텔 노트</span>
         <span class="hero__title-line hero__title-line--accent">StelNote</span>
+        <span class="xmasfx__tree xmasfx__tree--r" aria-hidden="true">
+          <svg viewBox="0 0 120 164" fill="none" focusable="false">
+            <ellipse cx="60" cy="155" rx="35" ry="5" fill="var(--xm-snow)" opacity=".16"/>
+            <rect x="54" y="136" width="12" height="18" rx="3" fill="var(--xm-trunk)"/>
+            <path d="M60 92 116 140 4 140z" fill="var(--xm-low)" stroke="var(--xm-low)" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M60 66 102 112 18 112z" fill="var(--xm-mid)" stroke="var(--xm-mid)" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M60 44 88 82 32 82z" fill="var(--xm-top)" stroke="var(--xm-top)" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M60 26 74 56 46 56z" fill="var(--xm-hi)" stroke="var(--xm-hi)" stroke-width="7" stroke-linejoin="round"/>
+            <g stroke="var(--xm-snow)" stroke-width="2.2" stroke-linecap="round" opacity=".34">
+              <path d="M60 92 38 118M60 92 79 115M60 66 42 90M60 66 78 86M60 44 45 63M60 44 73 60M60 26 50 43M60 26 68 39"/>
+            </g>
+            <g class="xt-bulb" style="--d:-2s"><circle cx="60" cy="39" r="5.2" fill="var(--xl-gold)" opacity=".22"/><circle cx="60" cy="39" r="2.2" fill="var(--xl-gold)"/></g>
+            <g class="xt-bulb" style="--d:-.5s"><circle cx="52" cy="52" r="4.8" fill="var(--xl-rose)" opacity=".22"/><circle cx="52" cy="52" r="1.9" fill="var(--xl-rose)"/></g>
+            <g class="xt-bulb" style="--d:-1.5s"><circle cx="67" cy="55" r="5" fill="var(--xl-ice)" opacity=".22"/><circle cx="67" cy="55" r="2.1" fill="var(--xl-ice)"/></g>
+            <g class="xt-bulb" style="--d:-2.9s"><circle cx="46" cy="72" r="5.2" fill="var(--xl-mint)" opacity=".22"/><circle cx="46" cy="72" r="2.2" fill="var(--xl-mint)"/></g>
+            <g class="xt-bulb" style="--d:-.9s"><circle cx="68" cy="74" r="5.2" fill="var(--xl-gold)" opacity=".22"/><circle cx="68" cy="74" r="2.2" fill="var(--xl-gold)"/></g>
+            <g class="xt-bulb" style="--d:-1.8s"><circle cx="58" cy="84" r="4.8" fill="var(--xl-rose)" opacity=".22"/><circle cx="58" cy="84" r="2" fill="var(--xl-rose)"/></g>
+            <g class="xt-bulb" style="--d:-.4s"><circle cx="38" cy="102" r="5.6" fill="var(--xl-gold)" opacity=".22"/><circle cx="38" cy="102" r="2.4" fill="var(--xl-gold)"/></g>
+            <g class="xt-bulb" style="--d:-2.2s"><circle cx="60" cy="98" r="5" fill="var(--xl-ice)" opacity=".22"/><circle cx="60" cy="98" r="2.1" fill="var(--xl-ice)"/></g>
+            <g class="xt-bulb" style="--d:-1.2s"><circle cx="82" cy="106" r="5.4" fill="var(--xl-mint)" opacity=".22"/><circle cx="82" cy="106" r="2.3" fill="var(--xl-mint)"/></g>
+            <g class="xt-bulb" style="--d:-2.7s"><circle cx="33" cy="124" r="5.8" fill="var(--xl-rose)" opacity=".22"/><circle cx="33" cy="124" r="2.5" fill="var(--xl-rose)"/></g>
+            <g class="xt-bulb" style="--d:-1s"><circle cx="56" cy="122" r="5.2" fill="var(--xl-gold)" opacity=".22"/><circle cx="56" cy="122" r="2.2" fill="var(--xl-gold)"/></g>
+            <g class="xt-bulb" style="--d:-2.3s"><circle cx="80" cy="128" r="5.8" fill="var(--xl-ice)" opacity=".22"/><circle cx="80" cy="128" r="2.5" fill="var(--xl-ice)"/></g>
+            <g class="xt-bulb" style="--d:-.7s"><circle cx="63" cy="136" r="5" fill="var(--xl-mint)" opacity=".22"/><circle cx="63" cy="136" r="2.1" fill="var(--xl-mint)"/></g>
+            <circle class="xt-star-halo" cx="60" cy="15" r="17" fill="var(--xl-gold)" opacity=".16"/>
+            <path class="xt-star" d="M60 2 63.6 11.4 73 15 63.6 18.6 60 28 56.4 18.6 47 15 56.4 11.4z" fill="var(--xl-gold)"/>
+            <path d="M60 9.5 61.5 13.5 65.5 15 61.5 16.5 60 20.5 58.5 16.5 54.5 15 58.5 13.5z" fill="#fff" opacity=".6"/>
+          </svg>
+        </span>
       </h1>
       <p class="hero__sub reveal">
         스텔라이브 14명의 생일과 기념일을 <strong>1초 단위</strong>로 세고, 2022년부터의 발자취는 한 페이지에.
@@ -541,13 +603,13 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/js/data.js?v=20261218a"></script>
-<script src="assets/js/i18n.js?v=20261218a"></script>
-<script src="assets/js/chrome.js?v=20261218a"></script>
-<script src="assets/js/admin.js?v=20261218a"></script>
-<script src="assets/js/player.js?v=20261218a"></script>
-<script src="assets/js/stars.js?v=20261218a"></script>
-<script src="assets/js/app.js?v=20261218a"></script>
-<script src="assets/js/search.js?v=20261218a"></script>
+<script src="assets/js/data.js?v=20261219a"></script>
+<script src="assets/js/i18n.js?v=20261219a"></script>
+<script src="assets/js/chrome.js?v=20261219a"></script>
+<script src="assets/js/admin.js?v=20261219a"></script>
+<script src="assets/js/player.js?v=20261219a"></script>
+<script src="assets/js/stars.js?v=20261219a"></script>
+<script src="assets/js/app.js?v=20261219a"></script>
+<script src="assets/js/search.js?v=20261219a"></script>
 </body>
 </html>

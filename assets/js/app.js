@@ -1251,6 +1251,63 @@
     });
   }
 
+  /* ---------------- 홈 상단 크리스마스 눈 · 트리 효과 ----------------
+     12월 19일 0시부터 25일이 끝나는 밤까지(KST) 홈 첫 화면에만 조명 줄과
+     작은 트리 두 그루, 은은한 눈송이를 띄운다. 전구 점들은 여기서 한 번만 만든다. */
+  const XMAS_FX_START = Date.UTC(2026, 11, 19, 0, 0, 0) - KST_MS;
+  const XMAS_FX_END = Date.UTC(2026, 11, 26, 0, 0, 0) - KST_MS;
+  const xmasLights = $("#xmasLights");
+  let xmasLightsBuilt = false;
+
+  function buildXmasLights() {
+    if (!xmasLights || xmasLightsBuilt) return;
+    xmasLightsBuilt = true;
+    const ns = "http://www.w3.org/2000/svg";
+    const wire = document.createElementNS(ns, "svg");
+    wire.setAttribute("viewBox", "0 0 1000 100");
+    wire.setAttribute("preserveAspectRatio", "none");
+    wire.setAttribute("aria-hidden", "true");
+    wire.setAttribute("focusable", "false");
+    wire.innerHTML = '<path d="M0 6 Q125 86 250 12 Q375 86 500 12 Q625 86 750 12 Q875 86 1000 6" fill="none" stroke="currentColor" stroke-width="1.4" vector-effect="non-scaling-stroke"/>';
+    xmasLights.appendChild(wire);
+    const swags = [
+      [0, 6, 125, 86, 250, 12],
+      [250, 12, 375, 86, 500, 12],
+      [500, 12, 625, 86, 750, 12],
+      [750, 12, 875, 86, 1000, 6]
+    ];
+    const colors = ["--xl-gold", "--xl-rose", "--xl-ice", "--xl-mint"];
+    let n = 0;
+    swags.forEach(([x0, y0, cx, cy, x1, y1]) => {
+      [0.2, 0.4, 0.6, 0.8].forEach((t) => {
+        const u = 1 - t;
+        const x = u * u * x0 + 2 * u * t * cx + t * t * x1;
+        const y = u * u * y0 + 2 * u * t * cy + t * t * y1;
+        const dot = document.createElement("i");
+        dot.className = "xmasfx__bulb";
+        dot.style.left = (x / 10).toFixed(2) + "%";
+        dot.style.top = (y + 5).toFixed(2) + "%";
+        dot.style.setProperty("--c", "var(" + colors[n % colors.length] + ")");
+        dot.style.setProperty("--d", "-" + ((n * 0.37) % 2.9).toFixed(2) + "s");
+        xmasLights.appendChild(dot);
+        n++;
+      });
+    });
+  }
+
+  function paintXmasFx() {
+    if (!xmasLights) return;
+    const now = Date.now();
+    const on = now >= XMAS_FX_START && now < XMAS_FX_END;
+    document.documentElement.classList.toggle("is-xmas", on);
+    if (on) buildXmasLights();
+  }
+  paintXmasFx();
+  if (xmasLights) {
+    document.addEventListener("visibilitychange", paintXmasFx);
+    setInterval(paintXmasFx, 60000);
+  }
+
   /* ---------------- 내 팔로우 · 구독 기록 (치지직 로그인) ---------------- */
   const FOLLOW_API = "https://stelnote-auth.stelnote.workers.dev/api/follow-status";
   const fanCache = new Map(); // memberId -> { loading } | { data } | { error }
