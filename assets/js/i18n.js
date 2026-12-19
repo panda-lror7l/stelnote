@@ -33,6 +33,13 @@
     ],
     "최애 상징색 테마": ["Favorite color theme", "推しカラーテーマ"],
     "기본 테마로 되돌리기": ["Back to the default theme", "デフォルトに戻す"],
+    "화면 테마": ["Theme", "画面テーマ"],
+    "시스템 (자동)": ["System (auto)", "システム（自動）"],
+    "라이트": ["Light", "ライト"],
+    "다크": ["Dark", "ダーク"],
+    "테마: 시스템 (자동)": ["Theme: System (auto)", "テーマ：システム（自動）"],
+    "테마: 라이트": ["Theme: Light", "テーマ：ライト"],
+    "테마: 다크": ["Theme: Dark", "テーマ：ダーク"],
     "끄기": ["Off", "オフ"],
     "눈": ["Snow", "雪"],
     "별빛": ["Starlight", "星あかり"],
@@ -470,6 +477,39 @@
     "— 전구 줄과 눈, 트리는 모두 배경에만 겹쳐 있어서 글씨를 가리거나 누르는 걸 막지 않아요. 기기에서 움직임 줄이기를 켜 두면 눈은 멈추고 전구도 깜빡이지 않아요": [
       "— the lights, snow and trees sit only in the background, so they never cover text or block a tap. With Reduce Motion turned on on your device, the snow stops and the bulbs hold still",
       "— 電飾・雪・ツリーはすべて背景にだけ重ねてあり、文字を隠したりタップを邪魔したりしません。端末で「視差効果を減らす／動きを減らす」をオンにしていると、雪は止まり電球も瞬きません"
+    ],
+    "기기 설정을 따라가고, 탭은 손가락으로 넘겨요": [
+      "It follows your device, and tabs flip with a swipe",
+      "端末の設定に合わせて、タブは指ですっと切り替え"
+    ],
+    "라이트·다크를 기기 설정에 맞춰 자동으로 바꿔 주는 시스템 모드가 생겼어요. 최애를 고르면 홈의 버튼과 배지, 배경 빛까지 그 멤버의 상징색으로 물들고, 모바일에서는 아래 탭을 좌우로 밀어 다음 페이지로 넘어가요.": [
+      "A new System mode follows your device's light or dark setting automatically. Pick a favorite member and the home buttons, badges and even the glow in the sky take on that member's signature color — and on mobile you can swipe the bottom tabs left or right to move between pages.",
+      "端末のライト・ダーク設定に合わせて自動で切り替わるシステムモードができました。推しを選ぶとホームのボタンやバッジ、背景の光までそのメンバーのイメージカラーに染まり、スマホでは下のタブを左右にスワイプして次のページへ進めます。"
+    ],
+    "시스템 (자동) 테마": ["System (auto) theme", "システム（自動）テーマ"],
+    "— 꾸미기 창의 화면 테마에서 시스템 (자동)을 고르면 기기의 라이트·다크 설정을 그대로 따라가요. 기기 설정이 바뀌면 사이트도 바로 따라 바뀌어요": [
+      "— choose System (auto) under Theme in Decorate and the site follows your device's light or dark setting. When the device setting changes, the site switches right along with it",
+      "— きせかえの画面テーマでシステム（自動）を選ぶと、端末のライト・ダーク設定をそのまま追いかけます。端末の設定が変わるとサイトもすぐに切り替わります"
+    ],
+    "최애 컬러로 홈 꾸미기": ["Dress the home in your favorite color", "推しカラーでホームを飾る"],
+    "— 최애 멤버를 고르면 홈 버튼·강조 글씨·그라데이션·배지·배경 위쪽 빛까지 그 멤버의 상징색으로 맞춰져요. 라이트·다크 모두에서 글자가 잘 읽히도록 밝기를 자동으로 다듬어요": [
+      "— pick a favorite member and the home buttons, highlighted text, gradients, badges and the glow above the sky all shift to that member's signature color. Brightness is tuned automatically so the text stays easy to read in both light and dark",
+      "— 推しメンバーを選ぶと、ホームのボタン・強調文字・グラデーション・バッジ・背景上部の光までそのメンバーのイメージカラーに揃います。ライト・ダークのどちらでも文字が読みやすいよう、明るさを自動で整えます"
+    ],
+    "하단 탭 좌우 스와이프": ["Swipe between bottom tabs", "下タブを左右スワイプ"],
+    "— 모바일에서 화면을 왼쪽으로 밀면 다음 탭, 오른쪽으로 밀면 이전 탭으로 넘어가요. 홈 → 라이브 → 기록 → 추천곡 → 업데이트 순서예요": [
+      "— on mobile, swipe left to move to the next tab or right to go back one. The order is Home → Live → Record → Today's track → Updates",
+      "— スマホで画面を左にスワイプすると次のタブ、右にスワイプすると前のタブへ移動します。ホーム → ライブ → 記録 → おすすめ曲 → 更新の順番です"
+    ],
+    "스크롤과 입력은 그대로": ["Scrolling and typing stay put", "スクロールと入力はそのまま"],
+    "— 표·시간표처럼 옆으로 스크롤하는 곳과 입력창 안에서 시작한 터치는 넘기기로 잡지 않아요. 위아래로 스크롤할 때도 탭이 바뀌지 않아요": [
+      "— touches that start on sideways-scrolling tables and timetables or inside input fields are never taken as a swipe. Scrolling up or down does not change tabs either",
+      "— 表や時間割のように横スクロールする場所や入力欄の中で始まったタッチは、スワイプとして扱いません。上下にスクロールするときもタブは変わりません"
+    ],
+    "열린 창은 건드리지 않아요": ["Open windows stay untouched", "開いている窓はそのまま"],
+    "— 꾸미기 창이나 멤버 프로필, 검색, 제보 창이 열려 있을 때는 스와이프로 페이지가 넘어가지 않아요": [
+      "— while Decorate, a member profile, search or the feedback window is open, swiping will not move you to another page",
+      "— きせかえやメンバーのプロフィール、検索、ご意見の窓が開いている間は、スワイプしてもページは切り替わりません"
     ],
 
     /* 통합 검색 */

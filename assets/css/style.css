@@ -139,9 +139,12 @@ ul,ol{padding:0;list-style:none}
   transition:transform .2s,color .2s,border-color .2s,background .2s}
 .icon-btn:hover{color:var(--text);border-color:var(--line-strong);background:var(--surface-2);transform:translateY(-1px)}
 .icon-btn svg{width:17px;height:17px}
-.theme-toggle .ico-sun{display:none}
+.theme-toggle .ico-sun,.theme-toggle .ico-auto{display:none}
 [data-theme="light"] .theme-toggle .ico-moon{display:none}
 [data-theme="light"] .theme-toggle .ico-sun{display:block}
+html[data-theme-mode="system"] .theme-toggle .ico-moon,
+html[data-theme-mode="system"] .theme-toggle .ico-sun{display:none}
+html[data-theme-mode="system"] .theme-toggle .ico-auto{display:block}
 .nav__menu{display:none}
 
 /* ---------- chzzk login chip ---------- */
@@ -1355,7 +1358,9 @@ body.admin-open{overflow:hidden}
    ========================================================= */
 #fxLayer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none}
 .fav-pop__label{font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--text-3)}
+.fav-pop__label--mode{margin-top:12px}
 .fav-pop__label--fx{margin-top:12px}
+.mode-pick .lang-pick__btn{font-size:11px;letter-spacing:-.01em}
 .fav-pop__label--theme{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
 .fx-pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
 .fx-pick__btn{display:flex;align-items:center;gap:7px;padding:9px 10px;border-radius:11px;cursor:pointer;
@@ -2726,6 +2731,33 @@ html.has-stars section[id],html.has-stars [id^="t-"]{
   scroll-margin-top:calc(var(--qs-h) + var(--qs-top) + var(--nav-h) + var(--star-h) + 18px)}
 html.has-stars.has-notice section[id],html.has-stars.has-notice [id^="t-"]{
   scroll-margin-top:calc(var(--qs-h) + var(--qs-top) + var(--nav-h) + var(--star-h) + 38px + 18px)}
+
+/* ---------- 최애 상징색 — 홈 배지 · 통계 · 배경 빛 ---------- */
+html[data-fav] .sky::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(56% 42% at 50% -4%,color-mix(in srgb,var(--fav) 32%,transparent),transparent 70%),
+    radial-gradient(34% 30% at 88% 14%,color-mix(in srgb,var(--fav) 20%,transparent),transparent 72%);
+  opacity:.7}
+html[data-theme="light"][data-fav] .sky::before{opacity:.36}
+html[data-fav] .hero__badge{border-color:color-mix(in srgb,var(--accent) 42%,var(--line-strong));
+  background:color-mix(in srgb,var(--accent) 9%,var(--surface))}
+html[data-fav] .hero__badge .dot{background:var(--accent);
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent),0 0 12px color-mix(in srgb,var(--accent) 65%,transparent)}
+html[data-fav] .stat{border-color:color-mix(in srgb,var(--accent) 24%,var(--line));
+  background:linear-gradient(170deg,color-mix(in srgb,var(--accent) 9%,var(--surface)),var(--surface))}
+html[data-fav] .stat strong{color:var(--accent)}
+html[data-fav] .btn--ghost{border-color:color-mix(in srgb,var(--accent) 32%,var(--line-strong))}
+html[data-fav] .hero__updatelink{color:color-mix(in srgb,var(--accent) 72%,var(--text));
+  border-color:color-mix(in srgb,var(--accent) 34%,var(--line))}
+
+/* ---------- 탭 좌우 스와이프 전환 ---------- */
+@keyframes tabInNext{from{opacity:.55;transform:translateX(24px)}to{opacity:1;transform:none}}
+@keyframes tabInPrev{from{opacity:.55;transform:translateX(-24px)}to{opacity:1;transform:none}}
+html.tab-enter-next #main{animation:tabInNext .28s cubic-bezier(.2,.8,.3,1)}
+html.tab-enter-prev #main{animation:tabInPrev .28s cubic-bezier(.2,.8,.3,1)}
+@media (prefers-reduced-motion:reduce){
+  html.tab-enter-next #main,html.tab-enter-prev #main{animation:none}
+}
 
 /* =========================================================
    겨울 테마 — 아이스 블루 · 눈 내리는 밤

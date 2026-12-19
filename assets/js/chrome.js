@@ -90,16 +90,16 @@
     const bg = dark ? BG_DARK : BG_LIGHT;
     const base = hexToRgb(hex);
     const hsl = rgbToHsl(base[0], base[1], base[2]);
-    const p2 = fitContrast(base, bg, dark ? 5 : 4.6);
+    const p2 = fitContrast(base, bg, dark ? 5.2 : 5.0);
     const l2 = rgbToHsl.apply(null, hexToRgb(p2))[2];
     const clamp01 = (v) => Math.max(0, Math.min(1, v));
     const p1 = fitContrast(
       hexToRgb(hslToHex(hsl[0], Math.max(hsl[1], 0.6), clamp01(l2 + (dark ? 0.12 : -0.1)))),
-      bg, dark ? 5.5 : 5
+      bg, dark ? 5.6 : 5.4
     );
     const p3 = fitContrast(
       hexToRgb(hslToHex((hsl[0] + (dark ? 20 : -20) / 360 + 1) % 1, Math.max(hsl[1], 0.5), clamp01(l2 + (dark ? 0.03 : -0.03)))),
-      bg, dark ? 4.8 : 4.5
+      bg, dark ? 5.0 : 4.8
     );
     return { p1: p1, p2: p2, p3: p3 };
   }
@@ -123,7 +123,7 @@
     const v = readFav();
     if (!v) {
       root.removeAttribute("data-fav");
-      ["--p1", "--p2", "--p3", "--accent"].forEach((k) => root.style.removeProperty(k));
+      ["--p1", "--p2", "--p3", "--accent", "--fav"].forEach((k) => root.style.removeProperty(k));
       paintFavMark(null);
       paintFavicon(null);
       paintThemeColor();
@@ -136,6 +136,7 @@
     root.style.setProperty("--p2", p.p2);
     root.style.setProperty("--p3", p.p3);
     root.style.setProperty("--accent", p.p2);
+    root.style.setProperty("--fav", /^#[0-9a-f]{6}$/i.test(String(v.color || "")) ? v.color : p.p2);
     root.setAttribute("data-fav", v.id);
     paintFavMark(v.id);
     paintFavicon(v.id);
@@ -258,24 +259,83 @@
     if (meta.getAttribute("content") !== next) meta.setAttribute("content", next);
   }
 
-  function applyTheme(mode) {
-    root.setAttribute("data-theme", mode);
-    if (themeBtn) themeBtn.setAttribute("aria-pressed", String(mode === "light"));
-    applyFavPalette();
-  }
-  (function initTheme() {
+  /* 화면 테마는 다크 · 라이트 · 시스템(자동) 세 가지다.
+     시스템은 저장값을 지워 두고 기기의 prefers-color-scheme 을 그대로 따라간다.
+     같은 키를 쓰는 다른 도구도 있어서 자동일 때는 값을 비워 둔다. */
+  const darkQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  let themeMode = "system";
+  function readThemeMode() {
     let saved = null;
     try { saved = localStorage.getItem(THEME_KEY); } catch (e) {}
-    const prefersLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
-    applyTheme(saved || (prefersLight ? "light" : "dark"));
+    return saved === "light" || saved === "dark" ? saved : "system";
+  }
+  function systemTheme() {
+    return darkQuery && darkQuery.matches ? "dark" : "light";
+  }
+  function effectiveTheme(mode) {
+    return mode === "system" ? systemTheme() : mode;
+  }
+  function themeLabel(mode) {
+    const i18n = window.STELNOTE && window.STELNOTE.i18n;
+    const t = (s) => (i18n && typeof i18n.t === "function" ? i18n.t(s) : s);
+    return t(mode === "light" ? "테마: 라이트" : mode === "dark" ? "테마: 다크" : "테마: 시스템 (자동)");
+  }
+  function paintThemeMode() {
+    root.setAttribute("data-theme-mode", themeMode);
+    if (themeBtn) {
+      const label = themeLabel(themeMode);
+      themeBtn.setAttribute("aria-label", label);
+      themeBtn.title = label;
+    }
+    const picker = $(".mode-pick");
+    if (picker) {
+      Array.from(picker.querySelectorAll("[data-theme-mode]")).forEach((b) => {
+        const on = b.getAttribute("data-theme-mode") === themeMode;
+        b.classList.toggle("is-on", on);
+        b.setAttribute("aria-pressed", String(on));
+      });
+    }
+  }
+  function applyTheme(mode) {
+    root.setAttribute("data-theme", mode);
+    applyFavPalette();
+  }
+  function setThemeMode(mode) {
+    themeMode = mode === "light" || mode === "dark" ? mode : "system";
+    try {
+      if (themeMode === "system") localStorage.removeItem(THEME_KEY);
+      else localStorage.setItem(THEME_KEY, themeMode);
+    } catch (e) {}
+    applyTheme(effectiveTheme(themeMode));
+    paintThemeMode();
+    document.dispatchEvent(new CustomEvent("stelnote:theme", { detail: { mode: themeMode, theme: effectiveTheme(themeMode) } }));
+  }
+  (function initTheme() {
+    try {
+      const saved = localStorage.getItem(THEME_KEY);
+      if (saved !== null && saved !== "light" && saved !== "dark") localStorage.removeItem(THEME_KEY);
+    } catch (e) {}
+    themeMode = readThemeMode();
+    applyTheme(effectiveTheme(themeMode));
+    paintThemeMode();
   })();
+  if (darkQuery) {
+    const onSystemTheme = () => {
+      if (themeMode !== "system") return;
+      applyTheme(systemTheme());
+      document.dispatchEvent(new CustomEvent("stelnote:theme", { detail: { mode: themeMode, theme: systemTheme() } }));
+    };
+    if (typeof darkQuery.addEventListener === "function") darkQuery.addEventListener("change", onSystemTheme);
+    else if (typeof darkQuery.addListener === "function") darkQuery.addListener(onSystemTheme);
+  }
   if (themeBtn) {
     themeBtn.addEventListener("click", () => {
-      const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
-      applyTheme(next);
-      try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+      const sys = systemTheme();
+      const next = themeMode === "system" ? (sys === "dark" ? "light" : "dark") : themeMode !== sys ? sys : "system";
+      setThemeMode(next);
     });
   }
+  document.addEventListener("stelnote:lang", paintThemeMode);
 
   /* ---------------- 겨울 테마 ----------------
      기본은 켜짐이고, 페이지가 그리는 순간부터 겨울 밤하늘과 눈이 함께 나온다.
@@ -382,6 +442,12 @@
         '<p class="fav-pop__title">꾸미기</p>' +
         '<p class="fav-pop__sub">배경 효과와 최애 상징색을 여기서 바꿔요. 고른 값은 이 브라우저에 남아요.</p>' +
       "</div>" +
+      '<p class="fav-pop__label fav-pop__label--mode">화면 테마</p>' +
+      '<div class="lang-pick mode-pick" role="group" aria-label="화면 테마">' +
+        '<button class="lang-pick__btn" type="button" data-theme-mode="system" aria-pressed="false">시스템 (자동)</button>' +
+        '<button class="lang-pick__btn" type="button" data-theme-mode="light" aria-pressed="false">라이트</button>' +
+        '<button class="lang-pick__btn" type="button" data-theme-mode="dark" aria-pressed="false">다크</button>' +
+      '</div>' +
       '<p class="fav-pop__label fav-pop__label--fx">배경 효과</p>' +
       '<div class="fx-pick" role="radiogroup" aria-label="배경 효과"></div>' +
       '<div class="fav-pop__row">' +
@@ -433,6 +499,7 @@
         paintFavMark((readFav() || {}).id || null);
         paintDdayBarSwitch();
         paintWinter();
+        paintThemeMode();
       }
     }
     openFavPop = open;
@@ -457,6 +524,14 @@
       open(false);
       btn.focus();
     });
+    const modeBox = $(".mode-pick", pop);
+    if (modeBox) {
+      modeBox.addEventListener("click", (e) => {
+        const pick = e.target.closest("[data-theme-mode]");
+        if (!pick) return;
+        setThemeMode(pick.getAttribute("data-theme-mode") || "system");
+      });
+    }
     const barToggle = $("#ddayBarToggle", pop);
     if (barToggle) {
       barToggle.addEventListener("change", () => writeDdayBar(!!barToggle.checked));
@@ -485,6 +560,7 @@
     });
     paintFavMark((readFav() || {}).id || null);
     paintWinter();
+    paintThemeMode();
   })();
 
   /* ---------------- 배경 효과 ----------------
@@ -1608,6 +1684,11 @@
     }
   };
   window.STELNOTE.ddayBar = { get: readDdayBar, set: writeDdayBar };
+  window.STELNOTE.theme = {
+    get: () => themeMode,
+    theme: () => root.getAttribute("data-theme") || "dark",
+    set: (mode) => setThemeMode(mode)
+  };
   window.STELNOTE.applySiteConfig = applySiteConfig;
   window.STELNOTE.activeNotice = activeNotice;
   window.STELNOTE.NAV_DEFAULT = NAV_DEFAULT;
@@ -2012,6 +2093,116 @@
       card.classList.add("is-flash");
       setTimeout(function () { card.classList.remove("is-flash"); }, 2400);
     }, 160);
+  })();
+
+  /* ---------------- 모바일 탭 좌우 스와이프 -------------
+     하단 빠른 메뉴의 탭 페이지를 손가락으로 좌우로 밀어 옮긴다.
+     표·시간표처럼 옆으로 스크롤하는 곳과 입력창, 열려 있는 창은 건드리지 않는다. */
+  (function tabSwipe() {
+    const qnav = $(".qnav");
+    if (!qnav) return;
+    const items = $$(".qnav__item", qnav);
+    if (items.length < 2) return;
+    const MIN_DX = 70;
+    const MAX_MS = 1200;
+    const SWIPE_KEY = "stelnote-tab-swipe";
+
+    (function playEnter() {
+      let dir = "";
+      try {
+        dir = sessionStorage.getItem(SWIPE_KEY) || "";
+        if (dir) sessionStorage.removeItem(SWIPE_KEY);
+      } catch (e) {}
+      if (dir !== "next" && dir !== "prev") return;
+      const cls = dir === "next" ? "tab-enter-next" : "tab-enter-prev";
+      root.classList.add(cls);
+      setTimeout(() => root.classList.remove(cls), 420);
+    })();
+
+    function tabIndex() {
+      const page = root.getAttribute("data-page") || "";
+      let key = page;
+      if (page === "home" && location.hash === "#song") key = "song";
+      let idx = items.findIndex((a) => a.getAttribute("data-qnav") === key);
+      if (idx < 0) {
+        const here = qnav.querySelector(".qnav__item.is-here");
+        if (here) idx = items.indexOf(here);
+      }
+      return idx;
+    }
+    function sideScrollable(el) {
+      let n = el && el.nodeType === 1 ? el : null;
+      while (n && n !== document.body && n !== document.documentElement) {
+        if (n.scrollWidth > n.clientWidth + 4) {
+          const ox = window.getComputedStyle(n).overflowX;
+          if (ox === "auto" || ox === "scroll" || ox === "overlay") return true;
+        }
+        n = n.parentElement;
+      }
+      return false;
+    }
+    function blocked(el) {
+      if (!el || el.nodeType !== 1) return false;
+      if (el.closest("input, textarea, select, [contenteditable], [contenteditable='true']")) return true;
+      if (el.closest("[data-swipe-ignore], .mini, .player__video, .qnav__item")) return true;
+      if (document.querySelector(".modal:not([hidden]), .search:not([hidden]), .fav-pop:not([hidden]), .fb:not([hidden]), .admin-modal:not([hidden])")) return true;
+      return sideScrollable(el);
+    }
+
+    let tracking = false, decided = 0, sx = 0, sy = 0, started = 0, guardUntil = 0;
+
+    document.addEventListener("touchstart", (e) => {
+      tracking = false;
+      decided = 0;
+      if (e.touches.length !== 1) return;
+      if (!window.matchMedia || !window.matchMedia("(max-width: 860px)").matches) return;
+      const t = e.touches[0];
+      if (blocked(e.target)) return;
+      tracking = true;
+      sx = t.clientX;
+      sy = t.clientY;
+      started = Date.now();
+    }, { passive: true });
+
+    document.addEventListener("touchmove", (e) => {
+      if (!tracking) return;
+      if (e.touches.length !== 1) { tracking = false; return; }
+      const t = e.touches[0];
+      const dx = t.clientX - sx, dy = t.clientY - sy;
+      if (decided) return;
+      if (Math.abs(dy) > 12 && Math.abs(dy) >= Math.abs(dx)) { tracking = false; return; }
+      if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.25) decided = dx < 0 ? 1 : -1;
+    }, { passive: true });
+
+    document.addEventListener("touchend", (e) => {
+      if (!tracking) return;
+      tracking = false;
+      const t = e.changedTouches && e.changedTouches[0];
+      if (!t || !decided) return;
+      const dx = t.clientX - sx, dy = t.clientY - sy;
+      const elapsed = Date.now() - started;
+      if (Math.abs(dx) < MIN_DX) return;
+      if (Math.abs(dx) <= Math.abs(dy) * 1.4) return;
+      if (elapsed > MAX_MS) return;
+      const cur = tabIndex();
+      if (cur < 0) return;
+      const nextIdx = cur + (decided > 0 ? 1 : -1);
+      if (nextIdx < 0 || nextIdx >= items.length) return;
+      const href = items[nextIdx].getAttribute("href") || "";
+      if (!href) return;
+      guardUntil = Date.now() + 450;
+      try { sessionStorage.setItem(SWIPE_KEY, decided > 0 ? "next" : "prev"); } catch (err) {}
+      location.href = href;
+    }, { passive: true });
+
+    document.addEventListener("touchcancel", () => { tracking = false; decided = 0; }, { passive: true });
+
+    document.addEventListener("click", (e) => {
+      if (!guardUntil || Date.now() > guardUntil) return;
+      guardUntil = 0;
+      e.preventDefault();
+      e.stopPropagation();
+    }, true);
   })();
 
   /* ---------------- utils ---------------- */

@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="ko" data-theme="dark" data-season="winter" data-page="updates">
+<html lang="ko" data-theme="dark" data-theme-mode="system" data-season="winter" data-page="updates">
 <head>
 <meta charset="utf-8">
-<script>try{var t=localStorage.getItem("stellive-portal-theme")||((window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches)?"light":"");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<script>try{var s=localStorage.getItem("stellive-portal-theme"),m=s==="light"||s==="dark"?s:"system",t=m==="system"?((window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"):m;document.documentElement.setAttribute("data-theme",t);document.documentElement.setAttribute("data-theme-mode",m);}catch(e){}</script>
 <script>try{if(localStorage.getItem("stellive-portal-winter")==="off")document.documentElement.removeAttribute("data-season");}catch(e){}</script>
-<script>try{var f=JSON.parse(localStorage.getItem("stellive-portal-fav")||"null");var d=document.documentElement.getAttribute("data-theme")==="light"?"light":"dark";if(f&&f[d]){var s=document.documentElement.style;s.setProperty("--p1",f[d].p1);s.setProperty("--p2",f[d].p2);s.setProperty("--p3",f[d].p3);s.setProperty("--accent",f[d].p2);}}catch(e){}</script>
+<script>try{var f=JSON.parse(localStorage.getItem("stellive-portal-fav")||"null");var d=document.documentElement.getAttribute("data-theme")==="light"?"light":"dark";if(f&&f[d]){var s=document.documentElement.style;s.setProperty("--p1",f[d].p1);s.setProperty("--p2",f[d].p2);s.setProperty("--p3",f[d].p3);s.setProperty("--accent",f[d].p2);s.setProperty("--fav",/^#[0-9a-f]{6}$/i.test(f.color||"")?f.color:f[d].p2);}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>업데이트 기록 · StelNote — 스텔 노트가 자라온 기록</title>
 <meta name="description" content="스텔 노트(StelNote)의 업데이트 기록. 2026년 11월 30일 처음 만든 날부터 12월 12일의 새 기능까지 버전과 시간 순서로 정리했어요.">
 <meta name="author" content="panda-lror7l">
 <meta name="theme-color" content="#05060f">
-<script>try{var tc=localStorage.getItem("stellive-portal-theme")||((window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches)?"light":"dark");var fc=JSON.parse(localStorage.getItem("stellive-portal-fav")||"null");var w=document.documentElement.getAttribute("data-season")==="winter",bgc=tc==="light"?(w?[238,245,253]:[246,247,252]):(w?[4,7,14]:[5,6,15]),tw=tc==="light"?0.26:0.34,mt=document.querySelector('meta[name="theme-color"]');if(mt){var rc=bgc;if(fc&&/^#[0-9a-f]{6}$/i.test(fc.color||"")){var n=parseInt(fc.color.slice(1),16);rc=[0,1,2].map(function(i){return Math.round(bgc[i]+(((n>>(16-i*8))&255)-bgc[i])*tw)})}mt.setAttribute("content","#"+rc.map(function(v){return("0"+v.toString(16)).slice(-2)}).join(""))}}catch(e){}</script>
+<script>try{var ts=localStorage.getItem("stellive-portal-theme"),tc=ts==="light"||ts==="dark"?ts:((window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light");var fc=JSON.parse(localStorage.getItem("stellive-portal-fav")||"null");var w=document.documentElement.getAttribute("data-season")==="winter",bgc=tc==="light"?(w?[238,245,253]:[246,247,252]):(w?[4,7,14]:[5,6,15]),tw=tc==="light"?0.26:0.34,mt=document.querySelector('meta[name="theme-color"]');if(mt){var rc=bgc;if(fc&&/^#[0-9a-f]{6}$/i.test(fc.color||"")){var n=parseInt(fc.color.slice(1),16);rc=[0,1,2].map(function(i){return Math.round(bgc[i]+(((n>>(16-i*8))&255)-bgc[i])*tw)})}mt.setAttribute("content","#"+rc.map(function(v){return("0"+v.toString(16)).slice(-2)}).join(""))}}catch(e){}</script>
 <link rel="canonical" href="https://panda-lror7l.github.io/stelnote/updates.html">
 
 <!-- Open Graph -->
@@ -41,7 +41,7 @@
 
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="assets/css/style.css?v=20261219a">
+<link rel="stylesheet" href="assets/css/style.css?v=20261219b">
 </head>
 <body>
 <nav class="qs" aria-label="스텔라이브 도구 전환">
@@ -92,7 +92,8 @@
         <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
       </a>
       <a class="auth-chip" id="chzzkAuth" href="https://stelnote-auth.stelnote.workers.dev/auth/login?returnTo=https%3A%2F%2Fpanda-lror7l.github.io%2Fstelnote%2Fupdates.html" rel="nofollow" title="치지직 계정으로 로그인"><span class="auth-chip__dot" aria-hidden="true"></span><span class="auth-chip__label">치지직 로그인</span></a>
-      <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="테마 바꾸기" aria-pressed="false" title="다크 / 라이트 테마">
+      <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="테마 바꾸기" title="테마 바꾸기">
+        <svg class="ico-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 3.6a8.4 8.4 0 0 0 0 16.8z" fill="currentColor" stroke="none"/></svg>
         <svg class="ico-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
         <svg class="ico-sun" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0-13.5a1 1 0 0 1 1 1V6a1 1 0 0 1-2 0V4.5a1 1 0 0 1 1-1zm0 15a1 1 0 0 1 1 1V21a1 1 0 0 1-2 0v-1.5a1 1 0 0 1 1-1zM3.5 12a1 1 0 0 1 1-1H6a1 1 0 0 1 0 2H4.5a1 1 0 0 1-1-1zm15 0a1 1 0 0 1 1-1H21a1 1 0 0 1 0 2h-1.5a1 1 0 0 1-1-1zM5.6 5.6a1 1 0 0 1 1.4 0l1 1A1 1 0 1 1 6.7 8l-1-1a1 1 0 0 1 0-1.4zm11.4 11.4a1 1 0 0 1 1.4 0l1 1a1 1 0 0 1-1.4 1.4l-1-1a1 1 0 0 1 0-1.4zm2.4-11.4a1 1 0 0 1 0 1.4l-1 1A1 1 0 0 1 17 6.7l1-1a1 1 0 0 1 1.4-.1zM7 18l-1 1a1 1 0 0 1-1.4-1.4l1-1A1 1 0 0 1 7 18z"/></svg>
       </button>
@@ -152,7 +153,7 @@
         <p class="head__eyebrow">RELEASE NOTES</p>
         <h2 class="head__title">버전별 업데이트</h2>
         <p class="head__desc">
-          릴리스 <strong>31</strong>회 · 최신 <strong class="mono">v1.7.14</strong> (2026.12.19).
+          릴리스 <strong>32</strong>회 · 최신 <strong class="mono">v1.7.15</strong> (2026.12.19).
           날짜는 사이트 기준 날짜이고, 각 항목의 커밋 링크에서 실제 커밋과 시각을 확인할 수 있어요.
         </p>
       </header>
@@ -193,17 +194,42 @@
       </div>
 
       <ol class="releases">
+        <!-- v1.7.15 -->
+        <li class="rel reveal">
+          <div class="rel__rail">
+            <span class="rel__dot" aria-hidden="true"></span>
+            <span class="rel__version rel__version--latest">v1.7.15</span>
+            <span class="rel__when mono">2026.12.19</span>
+          </div>
+          <article class="rel__card">
+            <header class="rel__head">
+              <h3 class="rel__title">기기 설정을 따라가고, 탭은 손가락으로 넘겨요</h3>
+              <span class="rel__tag">최신</span>
+            </header>
+            <p class="rel__sum">라이트·다크를 기기 설정에 맞춰 자동으로 바꿔 주는 시스템 모드가 생겼어요. 최애를 고르면 홈의 버튼과 배지, 배경 빛까지 그 멤버의 상징색으로 물들고, 모바일에서는 아래 탭을 좌우로 밀어 다음 페이지로 넘어가요.</p>
+            <ul class="rel__items">
+              <li class="upd"><span class="upd__kind" data-kind="new">신규</span><p><strong>시스템 (자동) 테마</strong> — 꾸미기 창의 화면 테마에서 시스템 (자동)을 고르면 기기의 라이트·다크 설정을 그대로 따라가요. 기기 설정이 바뀌면 사이트도 바로 따라 바뀌어요</p></li>
+              <li class="upd"><span class="upd__kind" data-kind="new">신규</span><p><strong>최애 컬러로 홈 꾸미기</strong> — 최애 멤버를 고르면 홈 버튼·강조 글씨·그라데이션·배지·배경 위쪽 빛까지 그 멤버의 상징색으로 맞춰져요. 라이트·다크 모두에서 글자가 잘 읽히도록 밝기를 자동으로 다듬어요</p></li>
+              <li class="upd"><span class="upd__kind" data-kind="new">신규</span><p><strong>하단 탭 좌우 스와이프</strong> — 모바일에서 화면을 왼쪽으로 밀면 다음 탭, 오른쪽으로 밀면 이전 탭으로 넘어가요. 홈 → 라이브 → 기록 → 추천곡 → 업데이트 순서예요</p></li>
+              <li class="upd"><span class="upd__kind" data-kind="improve">개선</span><p><strong>스크롤과 입력은 그대로</strong> — 표·시간표처럼 옆으로 스크롤하는 곳과 입력창 안에서 시작한 터치는 넘기기로 잡지 않아요. 위아래로 스크롤할 때도 탭이 바뀌지 않아요</p></li>
+              <li class="upd"><span class="upd__kind" data-kind="improve">개선</span><p><strong>열린 창은 건드리지 않아요</strong> — 꾸미기 창이나 멤버 프로필, 검색, 제보 창이 열려 있을 때는 스와이프로 페이지가 넘어가지 않아요</p></li>
+            </ul>
+            <p class="rel__commits">
+              <a href="https://github.com/panda-lror7l/stelnote/commits/main" target="_blank" rel="noopener">커밋 기록</a>
+            </p>
+          </article>
+        </li>
+
         <!-- v1.7.14 -->
         <li class="rel reveal">
           <div class="rel__rail">
             <span class="rel__dot" aria-hidden="true"></span>
-            <span class="rel__version rel__version--latest">v1.7.14</span>
+            <span class="rel__version">v1.7.14</span>
             <span class="rel__when mono">2026.12.19</span>
           </div>
           <article class="rel__card">
             <header class="rel__head">
               <h3 class="rel__title">홈 위쪽에 작은 크리스마스가 내려앉았어요</h3>
-              <span class="rel__tag">최신</span>
             </header>
             <p class="rel__sum">콘서트 시즌인 12월 19일부터 25일까지, 홈 첫 화면에 전구 줄과 작은 크리스마스 트리 두 그루가 함께 떠요. 은은한 눈송이도 같이 흩날려요.</p>
             <ul class="rel__items">
@@ -985,7 +1011,7 @@
       <dl class="facts reveal">
         <div class="fact"><dt>계획일</dt><dd class="mono">2026.11.17</dd></div>
         <div class="fact"><dt>만든 날짜</dt><dd class="mono">2026.11.30</dd></div>
-        <div class="fact"><dt>최근 업데이트</dt><dd>v1.7.14 · <span class="mono">2026.12.19</span></dd></div>
+        <div class="fact"><dt>최근 업데이트</dt><dd>v1.7.15 · <span class="mono">2026.12.19</span></dd></div>
         <div class="fact"><dt>만든 사람</dt><dd>panda-lror7l</dd></div>
         <div class="fact"><dt>공개 방식</dt><dd>GitHub Pages · 커스텀 라이선스</dd></div>
       </dl>
@@ -1043,13 +1069,13 @@
   </div>
 </footer>
 
-<script src="assets/js/data.js?v=20261219a"></script>
-<script src="assets/js/i18n.js?v=20261219a"></script>
-<script src="assets/js/chrome.js?v=20261219a"></script>
-<script src="assets/js/player.js?v=20261219a"></script>
-<script src="assets/js/admin.js?v=20261219a"></script>
-<script src="assets/js/stars.js?v=20261219a"></script>
-<script src="assets/js/search.js?v=20261219a"></script>
-<script src="assets/js/updates.js?v=20261219a"></script>
+<script src="assets/js/data.js?v=20261219b"></script>
+<script src="assets/js/i18n.js?v=20261219b"></script>
+<script src="assets/js/chrome.js?v=20261219b"></script>
+<script src="assets/js/player.js?v=20261219b"></script>
+<script src="assets/js/admin.js?v=20261219b"></script>
+<script src="assets/js/stars.js?v=20261219b"></script>
+<script src="assets/js/search.js?v=20261219b"></script>
+<script src="assets/js/updates.js?v=20261219b"></script>
 </body>
 </html>

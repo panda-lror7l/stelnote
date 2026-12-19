@@ -1151,7 +1151,7 @@
     const num = today
       ? (lang === "en" ? "Today!" : lang === "ja" ? "今日！" : "오늘!")
       : "D-" + d.dd;
-    ddayBar.style.setProperty("--c", m.color);
+    ddayBar.style.removeProperty("--c");
     ddayBar.classList.toggle("is-today", today);
     const ico = $("#ddayBarIco");
     if (ico) ico.textContent = today ? "🎉" : isBirthday ? "🎂" : "✨";
