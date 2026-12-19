@@ -232,7 +232,12 @@
     if (!v) return;
     const m = favMembers().find((x) => x.id === v.id);
     if (!m) { writeFav(null); return; }
-    if (v.color !== m.color) writeFav({ id: m.id, color: m.color, dark: paletteOf(m.color, "dark"), light: paletteOf(m.color, "light") });
+    const dark = paletteOf(m.color, "dark");
+    const light = paletteOf(m.color, "light");
+    const same = (a, b) => a && b && a.p1 === b.p1 && a.p2 === b.p2 && a.p3 === b.p3;
+    if (v.color !== m.color || !same(v.dark, dark) || !same(v.light, light)) {
+      writeFav({ id: m.id, color: m.color, dark: dark, light: light });
+    }
   })();
 
   /* ---------------- 주소창 색 — 최애 상징색 ----------------
