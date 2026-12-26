@@ -735,6 +735,9 @@ a.spot__pill:hover{border-color:var(--line-strong);background:var(--surface-2)}
 .uphero__sub{margin-top:18px;max-width:600px;color:var(--text-2);font-size:15px;line-height:1.8}
 .uphero__sub strong{color:var(--text);font-weight:700}
 .uphero__actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.upmail{flex-wrap:wrap;justify-content:center;row-gap:1px;line-height:1.25;white-space:normal}
+.upmail__addr{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:0;color:var(--text-2);white-space:nowrap}
+.upmail:hover .upmail__addr{color:var(--text)}
 
 .madebox{position:relative;overflow:hidden;min-width:214px;padding:24px 26px 22px;border-radius:22px;
   border:1px solid var(--line-strong);text-align:center;box-shadow:var(--shadow-md);

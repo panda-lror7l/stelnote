@@ -390,6 +390,7 @@
     ],
     "커밋 기록 보기": ["View commit history", "コミット履歴を見る"],
     "스텔 노트 메인으로": ["Back to StelNote", "StelNoteメインへ"],
+    "이메일 문의": ["Email us", "メールでのお問い合わせ"],
     "만들기로 마음먹은 날": ["The day it was decided", "作りたいと思った日"],
     "스텔 노트를 처음 만든 날": ["The day StelNote was first made", "StelNoteを初めて作った日"],
     "이제 별 하나로 알아볼 수 있게": [
