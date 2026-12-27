@@ -519,6 +519,7 @@
     bindAvatarFallback($("#memberGrid"));
     $$(".mcard").forEach((btn) => btn.addEventListener("click", () => openMember(btn.dataset.member)));
     applyLiveCards();
+    if (window.STELNOTE?.stars) window.STELNOTE.stars.paint();
   }
   let currentGen = "all";
   renderMembers("all");
@@ -573,7 +574,7 @@
     const next = nextBirthday(m.birthday);
     const dd = daysUntil(next);
     const debut = new Date(m.debut + "T00:00:00");
-    const days = Math.max(0, Math.floor((startOfDay(kstToday()) - startOfDay(debut)) / DAY));
+    const days = Math.max(0, (kstMidnightMs(kstToday()) - kstMidnightMs(debut)) / DAY);
     const yearsSinceDebut = (kstToday().getFullYear() - debut.getFullYear());
 
     const cells = [
@@ -808,7 +809,10 @@
         "치지직 바로보기</a>";
   }
 
+  let appliedLive = null;
   function applyLiveData(data) {
+    if (appliedLive === data) return;
+    appliedLive = data;
     const next = {};
     ((data && data.live) || []).forEach((x) => {
       if (x && x.id) next[x.id] = x;
@@ -961,7 +965,7 @@
         status =
           '<span class="spot__pill spot__pill--none">' +
             '<span class="spot__pill-k">' + T("방송") + "</span>" +
-            '<span class="spot__pill-v">' + T("아직 잡힌 일정이 없어요") + "</span>" +
+            '<span class="spot__pill-v">' + T(appliedLive?.ok === false ? "일정 정보를 확인하지 못했어요." : "아직 잡힌 일정이 없어요") + "</span>" +
           "</span>";
       }
     }
@@ -1502,11 +1506,11 @@
         '<li class="tl" data-year="' + y + '" data-cat="' + t.cat + '" style="--cat:' + CAT_HEX[t.cat] + '">' +
           '<span class="tl__dot" aria-hidden="true"></span>' +
           '<article class="tl__card">' +
-            '<span class="tl__star" role="presentation" data-star="t-' + t.date + '"' +
+            '<button type="button" class="tl__star" data-star="t-' + t.date + '"' +
               ' data-star-name="' + escapeHtml(t.title) + '"' +
               ' data-star-sub="' + escapeHtml(y + "." + m + "." + d + " · " + cat.label) + '"' +
               ' data-star-href="index.html?tl=' + encodeURIComponent(t.date) + '#timeline"' +
-              ' data-star-color="' + CAT_HEX[t.cat] + '" data-star-type="timeline" aria-hidden="true">★</span>' +
+              ' data-star-color="' + CAT_HEX[t.cat] + '" data-star-type="timeline">★</button>' +
             '<div class="tl__meta">' +
               '<span class="tl__date">' + y + "." + m + "." + d + "</span>" +
               '<span class="tl__tag">' + cat.label + "</span>" +

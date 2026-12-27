@@ -9,6 +9,7 @@
 필요:  Pillow, numpy
 """
 import math
+from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
@@ -105,13 +106,14 @@ def save(img, path):
 
 
 def main():
-    out = "assets/img/"
-    save(draw_icon(192), out + "icon-192.png")
-    save(draw_icon(512), out + "icon-512.png")
-    save(draw_icon(512, rounded=False, content=0.82), out + "icon-512-maskable.png")
-    save(draw_icon(180, rounded=False, content=0.88), out + "apple-touch-icon.png")
-    print("saved:", out + "icon-192.png", out + "icon-512.png",
-          out + "icon-512-maskable.png", out + "apple-touch-icon.png")
+    out = Path(__file__).resolve().parents[1] / "assets" / "img"
+    out.mkdir(parents=True, exist_ok=True)
+    save(draw_icon(192), out / "icon-192.png")
+    save(draw_icon(512), out / "icon-512.png")
+    save(draw_icon(512, rounded=False, content=0.82), out / "icon-512-maskable.png")
+    save(draw_icon(180, rounded=False, content=0.88), out / "apple-touch-icon.png")
+    print("saved:", out / "icon-192.png", out / "icon-512.png",
+          out / "icon-512-maskable.png", out / "apple-touch-icon.png")
 
 
 if __name__ == "__main__":

@@ -14,7 +14,7 @@ import json
 import re
 import sys
 import time
-import urllib.error
+from http.client import HTTPException
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -76,13 +76,14 @@ def fetch(url: str) -> dict:
 
 def parse_kst(stamp: str) -> datetime | None:
     """'2026-12-09 01:05:27' (KST) 를 시간대 있는 datetime 으로."""
-    text = str(stamp or "").strip().replace("T", " ")
-    for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M"):
-        try:
-            return datetime.strptime(text[:19], fmt).replace(tzinfo=KST)
-        except ValueError:
-            continue
-    return None
+    text = str(stamp or "").strip()
+    if len(text) < 16:
+        return None
+    try:
+        dt = datetime.fromisoformat(text)
+        return dt.astimezone(KST) if dt.tzinfo else dt.replace(tzinfo=KST)
+    except (ValueError, OverflowError):
+        return None
 
 
 def iso(dt: datetime) -> str:
@@ -90,46 +91,60 @@ def iso(dt: datetime) -> str:
 
 
 def read_old() -> list[dict]:
-    if not OUT.exists():
-        return []
     try:
         data = json.loads(OUT.read_text(encoding="utf-8"))
-    except (ValueError, OSError):
+    except FileNotFoundError:
         return []
     items = data.get("items") if isinstance(data, dict) else None
-    return [row for row in (items or []) if isinstance(row, dict) and row.get("m") and row.get("no")]
+    if not isinstance(items, list):
+        raise ValueError("기존 파일의 items 목록을 읽을 수 없습니다.")
+    for row in items:
+        if (not isinstance(row, dict) or not isinstance(row.get("m"), str) or not row["m"]
+                or int(row.get("no") or 0) <= 0 or not isinstance(row.get("s"), str)
+                or not parse_kst(row["s"]) or not parse_kst(row.get("e"))):
+            raise ValueError("기존 방송 기록에 잘못된 행이 있습니다.")
+    return items
 
 
 def collect(cutoff: datetime) -> list[dict]:
     found: list[dict] = []
     channels = load_channels()
     if len(channels) < 10:
-        print(f"멤버 데이터에서 채널을 {len(channels)}개만 찾았습니다. 그대로 둡니다.", file=sys.stderr)
-        return []
+        raise ValueError(f"멤버 데이터에서 채널을 {len(channels)}개만 찾았습니다.")
+    successes = 0
     for member_id, name, channel_id in channels:
         url = API.format(cid=channel_id, size=SIZE)
         try:
             payload = fetch(url)
-        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, ValueError) as exc:
+            content = payload.get("content") if isinstance(payload, dict) else None
+            rows = content.get("data") if isinstance(content, dict) else None
+            if not isinstance(rows, list):
+                raise ValueError("content.data 목록 없음")
+        except (OSError, HTTPException, ValueError) as exc:
             print(f"[skip] {name}: {exc}", file=sys.stderr)
             time.sleep(SLEEP)
             continue
 
-        rows = ((payload or {}).get("content") or {}).get("data") or []
+        successes += 1
         added = 0
         for row in rows:
             if not isinstance(row, dict) or row.get("videoType") != "REPLAY":
                 continue
             end = parse_kst(row.get("publishDate"))
-            length = int(row.get("duration") or 0)
-            if not end or length <= 0:
+            try:
+                length = int(row.get("duration") or 0)
+                video_no = int(row.get("videoNo") or 0)
+                if not end or length <= 0 or video_no <= 0:
+                    raise ValueError("잘못된 다시보기 정보")
+                start = end - timedelta(seconds=length)
+            except (ValueError, TypeError, OverflowError) as exc:
+                print(f"[skip] {name}: {exc}", file=sys.stderr)
                 continue
-            start = end - timedelta(seconds=length)
             if end < cutoff:
                 continue
             found.append({
                 "m": member_id,
-                "no": int(row.get("videoNo") or 0),
+                "no": video_no,
                 "t": str(row.get("videoTitle") or "").strip(),
                 "s": iso(start),
                 "e": iso(end),
@@ -139,6 +154,8 @@ def collect(cutoff: datetime) -> list[dict]:
             added += 1
         print(f"[ok] {name}: {added}편")
         time.sleep(SLEEP)
+    if not successes:
+        raise ValueError("모든 채널 조회 실패")
     return found
 
 
@@ -146,16 +163,17 @@ def main() -> int:
     now = datetime.now(KST)
     cutoff = now - timedelta(days=KEEP_DAYS)
 
-    old = read_old()
-    fresh = collect(cutoff)
+    try:
+        old = read_old()
+        fresh = collect(cutoff)
+    except (ValueError, OSError, TypeError, OverflowError) as exc:
+        print(f"기록 갱신 중단, 기존 파일 유지: {exc}", file=sys.stderr)
+        return 1
 
     merged: dict[tuple[str, int], dict] = {}
     for row in old + fresh:
-        try:
-            end = parse_kst(row.get("e", ""))
-        except Exception:  # noqa: BLE001 - 형식이 깨진 기록은 버린다
-            end = None
-        if end and end < cutoff:
+        end = parse_kst(row["e"])
+        if end is None or end < cutoff:
             continue
         merged[(str(row["m"]), int(row["no"]))] = row
 

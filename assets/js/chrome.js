@@ -1597,10 +1597,15 @@
     return Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]), Number(m[4]) - 9, Number(m[5]), Number(m[6] || 0));
   }
 
+  function checkedMs(value) {
+    const raw = String(value || "");
+    return /(?:Z|[+-]\d{2}:?\d{2})$/i.test(raw) ? Date.parse(raw) : parseOpen(raw);
+  }
+
   function stampUptime(live, checkedAt) {
     LIVE_OPEN.clear();
     liveStampAt = Date.now();
-    const checked = Date.parse(String(checkedAt || ""));
+    const checked = checkedMs(checkedAt);
     (live || []).forEach((row) => {
       if (!row || !row.id) return;
       const open = parseOpen(row.openDate);
@@ -1640,17 +1645,25 @@
     return text + " 방송 중";
   }
 
+  let livePending = false;
   function loadLive(force) {
+    if (livePending) return livePromise;
     if (!livePromise || force) {
-      livePromise = fetch(LIVE_API, { cache: force ? "no-store" : "default" })
+      livePending = true;
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 15000);
+      livePromise = fetch(LIVE_API, { cache: force ? "no-store" : "default", signal: controller.signal })
         .then((res) => {
           if (!res.ok) throw new Error("HTTP " + res.status);
           return res.json();
         })
         .then((data) => {
-          const payload = data && typeof data === "object" ? data : {};
-          payload.live = Array.isArray(payload.live) ? payload.live : [];
-          payload.schedules = Array.isArray(payload.schedules) ? payload.schedules : [];
+          if (!data || !Array.isArray(data.live)) throw new Error("Invalid live response");
+          const payload = { ...data };
+          payload.live = data.live.filter((row) => row && row.id);
+          if (payload.live.length !== data.live.length) payload.ok = false;
+          payload.schedules = Array.isArray(data.schedules)
+            ? data.schedules.filter((row) => row && typeof row.start === "string") : [];
           stampUptime(payload.live, payload.checkedAt);
           document.dispatchEvent(new CustomEvent("stelnote:live", { detail: payload }));
           return payload;
@@ -1659,7 +1672,8 @@
           const payload = { ok: false, live: [], schedules: [] };
           document.dispatchEvent(new CustomEvent("stelnote:live", { detail: payload }));
           return payload;
-        });
+        })
+        .finally(() => { clearTimeout(timeout); livePending = false; });
     }
     return livePromise;
   }
@@ -1812,6 +1826,7 @@
   }
 
   function checkLiveAlerts(payload) {
+    if (!payload || payload.ok === false || !Array.isArray(payload.live)) return;
     const settings = readAlert();
     const live = (payload && payload.live) || [];
     const next = {};
@@ -1856,7 +1871,7 @@
     },
     checkNow: function (data) {
       if (data) { checkLiveAlerts(data); return; }
-      loadLive(true).then(checkLiveAlerts);
+      loadLive(true); // stelnote:live에서 한 번만 처리
     },
   };
 
@@ -1877,7 +1892,7 @@
   function recordLiveLog(payload) {
     const live = (payload && payload.live) || [];
     if (!live.length) return;
-    const checked = Date.parse(String((payload && payload.checkedAt) || ""));
+    const checked = checkedMs(payload && payload.checkedAt);
     const nowStamp = kstStampOf(checked);
     let log = {};
     try { log = JSON.parse(localStorage.getItem(LIVE_LOG_KEY) || "{}") || {}; } catch (e) { log = {}; }
@@ -1890,7 +1905,7 @@
       const bucket = log[day] || (log[day] = {});
       const prev = bucket[row.id];
       const same = prev && prev.start === start;
-      const entry = same ? prev : {
+      const entry = same ? { ...prev } : {
         id: row.id,
         member: String(row.member || ""),
         name: String(row.name || row.member || row.id),
@@ -2057,12 +2072,15 @@
           if (sh.life <= 0 || sh.x > w + 120 || sh.y > h + 120) shooting.splice(i, 1);
         });
       }
-      raf = requestAnimationFrame(draw);
+      if (!reduce) raf = requestAnimationFrame(draw);
     }
 
     resize();
-    window.addEventListener("resize", debounce(resize, 180));
-    if (reduce) { draw(0); cancelAnimationFrame(raf); }
+    window.addEventListener("resize", debounce(() => {
+      resize();
+      if (reduce) draw(0);
+    }, 180));
+    if (reduce) draw(0);
     else raf = requestAnimationFrame(draw);
 
     document.addEventListener("visibilitychange", () => {

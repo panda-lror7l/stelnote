@@ -41,7 +41,7 @@
 
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="assets/css/style.css?v=20261226a">
+<link rel="stylesheet" href="assets/css/style.css?v=20261228b">
 </head>
 <body>
 <nav class="qs" aria-label="스텔라이브 도구 전환">
@@ -210,9 +210,9 @@
 
       <div class="bc" id="bcWrap">
         <div class="bc__stat reveal">
-          <div class="bcstat"><span class="bcstat__k">이번 주 방송 시간</span><strong class="bcstat__v" id="bcTotal">–</strong></div>
+          <div class="bcstat"><span class="bcstat__k">최근 7일 방송 시간</span><strong class="bcstat__v" id="bcTotal">–</strong></div>
           <div class="bcstat"><span class="bcstat__k">방송 편수</span><strong class="bcstat__v" id="bcCount">–</strong></div>
-          <div class="bcstat"><span class="bcstat__k">가장 많이 켠 멤버</span><strong class="bcstat__v" id="bcTop">–</strong></div>
+          <div class="bcstat"><span class="bcstat__k">총 방송 시간 1위</span><strong class="bcstat__v" id="bcTop">–</strong></div>
           <span class="bc__stamp mono" id="bcStamp"></span>
         </div>
 
@@ -220,6 +220,10 @@
           <div class="bc__inner" id="bcGrid" role="table" aria-label="최근 7일 방송 타임라인"></div>
         </div>
 
+        <details class="bc__links" id="bcLinks" hidden>
+          <summary>다시보기 목록</summary>
+          <ul></ul>
+        </details>
         <div class="bc__empty" id="bcEmpty" hidden>
           <p class="bc__empty-title">방송 기록을 모으는 중이에요</p>
           <p class="bc__empty-desc">치지직 다시보기가 올라오면 이 자리에 멤버별 타임라인이 채워져요.<br>보통 방송이 끝난 뒤 몇 분 안에 들어와요.</p>
@@ -339,7 +343,7 @@
       </div>
     </div>
     <p class="foot__disc">
-      <strong>비공식 프로젝트입니다.</strong> 스텔라이브 및 각 원저작자와 제휴 관계가 없습니다.
+      <strong>비공식 프로젝트입니다.</strong> <span>스텔라이브 및 각 원저작자와 제휴 관계가 없습니다.</span>
       멤버 프로필 사진은 스텔라이브 공식 프로필 이미지를 비영리 팬 목적으로 인용한 것으로, 멤버 정보·사진·일정·곡의 모든 권리는 스텔라이브(STELLIVE)와 원저작자에게 있습니다.
       <span>멤버 전신 비주얼도 스텔라이브 공식 프로필 이미지를 그대로 인용했어요.</span>
       정보의 원문은 항상 <a href="https://stellive.me/" target="_blank" rel="noopener">stellive.me</a> 공지에서 확인해 주세요.
@@ -356,14 +360,14 @@
   </div>
 </footer>
 
-<script src="assets/js/data.js?v=20261226a"></script>
-<script src="assets/js/i18n.js?v=20261226a"></script>
-<script src="assets/js/chrome.js?v=20261226a"></script>
-<script src="assets/js/admin.js?v=20261226a"></script>
-<script src="assets/js/player.js?v=20261226a"></script>
-<script src="assets/js/stars.js?v=20261226a"></script>
-<script src="assets/js/live.js?v=20261226a"></script>
-<script src="assets/js/broadcasts.js?v=20261226a"></script>
-<script src="assets/js/search.js?v=20261226a"></script>
+<script src="assets/js/data.js?v=20261228b"></script>
+<script src="assets/js/i18n.js?v=20261228b"></script>
+<script src="assets/js/chrome.js?v=20261228b"></script>
+<script src="assets/js/admin.js?v=20261228b"></script>
+<script src="assets/js/player.js?v=20261228b"></script>
+<script src="assets/js/stars.js?v=20261228b"></script>
+<script src="assets/js/live.js?v=20261228b"></script>
+<script src="assets/js/broadcasts.js?v=20261228b"></script>
+<script src="assets/js/search.js?v=20261228b"></script>
 </body>
 </html>

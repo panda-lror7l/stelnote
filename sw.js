@@ -3,7 +3,7 @@
    같은 사이트의 정적 파일만 캐시하고, 로그인·기록 API(stelnote-auth · /api/*)는
    캐시하지 않고 항상 네트워크로 보낸다. */
 
-const VERSION = "1.7.15a";
+const VERSION = "20261228b"; // HTML의 CSS·JS ?v=와 함께 갱신
 const CACHE = "stelnote-static-" + VERSION;
 const PRECACHE = [
   "./",
@@ -28,19 +28,25 @@ const PRECACHE = [
   "assets/js/updates.js",
   "assets/img/icon-192.png",
   "assets/img/icon-512.png",
+  "assets/img/icon-512-maskable.png",
   "assets/img/apple-touch-icon.png"
 ];
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(
-    caches.open(CACHE)
-      .then((cache) => Promise.all(PRECACHE.map((url) =>
-        fetch(new Request(url, { cache: "reload" }))
-          .then((res) => (res && res.ok ? cache.put(url, res) : null))
-          .catch(() => null)
-      )))
-      .then(() => self.skipWaiting())
-  );
+  event.waitUntil(caches.open(CACHE).then(async (cache) => {
+    await Promise.all(PRECACHE.map(async (path) => {
+      const url = /\.(css|js)$/.test(path) ? path + "?v=" + VERSION : path;
+      try {
+        const res = await fetch(new Request(url, { cache: "reload" }));
+        if (!storable(res)) throw new Error("Precache failed: " + path);
+        await cache.put(url, res);
+      } catch (error) {
+        // 선택 아이콘 외에 핵심 파일이 빠지면 기존 워커를 유지한다.
+        if (!path.startsWith("assets/img/")) throw error;
+      }
+    }));
+    await self.skipWaiting();
+  }));
 });
 
 self.addEventListener("activate", (event) => {
@@ -59,63 +65,61 @@ function storable(res) {
   return !/(no-store|private)/i.test(cc);
 }
 
-async function networkFirst(req) {
-  const cache = await caches.open(CACHE);
+async function networkFirst(req, key) {
+  const cache = await caches.open(CACHE).catch(() => null);
+  let res;
   try {
-    // 배포 직후에도 예전 파일이 남지 않게, 캐시에 있는 사본 대신 서버에 새로 물어본다.
-    const res = await fetch(req, { cache: "no-cache" });
-    if (storable(res)) cache.put(req, res.clone());
+    res = await fetch(req, { cache: "no-cache" });
+  } catch (e) { /* 연결 실패 시 아래에서 캐시를 확인한다. */ }
+  if (res && res.status < 500) {
+    if (cache && storable(res)) await cache.put(key, res.clone()).catch(() => {});
     return res;
-  } catch (e) {
-    const hit = await cache.match(req, { ignoreSearch: true });
+  }
+  if (cache) {
+    const hit = await cache.match(key).catch(() => null);
     if (hit) return hit;
     if (req.mode === "navigate") {
-      // 캐시된 화면이 없으면 브라우저 기본 에러 페이지 대신 오프라인 안내를 보여 준다.
-      const offline = await cache.match("offline.html");
+      const offline = await cache.match("offline.html").catch(() => null);
       if (offline) return offline;
     }
-    const shell = await cache.match("index.html");
-    if (shell) return shell;
-    return new Response("오프라인 상태예요. 연결을 확인하고 다시 열어 주세요.", {
-      status: 503,
-      headers: { "content-type": "text/plain; charset=utf-8" }
-    });
   }
+  return res || new Response("Offline", { status: 503 });
 }
 
-async function staleWhileRevalidate(req) {
-  const cache = await caches.open(CACHE);
-  const cached = await cache.match(req, { ignoreSearch: true });
-  const update = fetch(req)
-    .then((res) => {
-      if (storable(res)) cache.put(req, res.clone());
-      return res;
-    })
-    .catch(() => null);
-  if (cached) return cached;
-  const fresh = await update;
-  return fresh || new Response("", { status: 504 });
+function staleWhileRevalidate(event, req) {
+  const cache = caches.open(CACHE).catch(() => null);
+  const update = fetch(req).then(async (res) => {
+    const store = await cache;
+    if (store && storable(res)) await store.put(req, res.clone()).catch(() => {});
+    return res;
+  }).catch(() => null);
+  event.waitUntil(update.then(() => {}));
+  return cache.then(async (store) => {
+    const hit = store && await store.match(req).catch(() => null);
+    return hit || await update || new Response("", { status: 504 });
+  });
 }
 
 self.addEventListener("fetch", (event) => {
   const req = event.request;
-  if (req.method !== "GET") return;
-
-  let url;
-  try { url = new URL(req.url); } catch (e) { return; }
-  if (url.origin !== self.location.origin) return;
-  if (url.pathname.indexOf("/api/") !== -1) return;
-
-  if (req.mode === "navigate") {
-    event.respondWith(networkFirst(req));
-    return;
+  if (req.method !== "GET" || req.cache === "no-store") return;
+  const url = new URL(req.url);
+  const scope = self.registration.scope;
+  if (!url.href.startsWith(scope) || url.pathname.includes("/api/")) return;
+  const path = url.href.slice(scope.length).split("?")[0];
+  const page = path === "" || (PRECACHE.includes(path) && path.endsWith(".html"));
+  if (page || path === "assets/data/broadcasts.json") {
+    // 정적 문서의 표시 옵션과 방송 기록의 10분 버킷은 캐시 키에서만 뺀다.
+    event.respondWith(networkFirst(req, scope + path));
+  } else if (PRECACHE.includes(path) && /\.(css|js)$/.test(path)) {
+    event.respondWith(networkFirst(req, req));
+  } else if (path === "manifest.webmanifest" || path.startsWith("assets/img/")) {
+    event.respondWith(staleWhileRevalidate(event, req));
+  } else if (req.mode === "navigate") {
+    event.respondWith(fetch(req).catch(async () =>
+      (await caches.open(CACHE).then((c) => c.match("offline.html")).catch(() => null))
+      || new Response("Offline", { status: 503 })));
   }
-  // 캐시 버전(?v=)이 붙은 주소는 배포 때마다 새 파일이라, 예전 화면이 한 번 더 보이지 않게 네트워크를 먼저 본다.
-  if (url.searchParams.get("v")) {
-    event.respondWith(networkFirst(req));
-    return;
-  }
-  event.respondWith(staleWhileRevalidate(req));
 });
 
 /* 방송 알림을 누르면 라이브 페이지의 ON AIR 칸으로 이동한다. */

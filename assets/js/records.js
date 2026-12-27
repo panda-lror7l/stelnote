@@ -163,6 +163,7 @@
     if (!el.badges) return;
     guestMode = guest;
     const stats = guest ? null : badgeStats();
+    const lang = window.STELNOTE?.i18n?.lang() || "ko";
     let got = 0;
     if (el.badgeGrid) {
       el.badgeGrid.innerHTML = BADGES.map((b) => {
@@ -184,10 +185,19 @@
             : b.kind === "days" ? "D-" + num(b.target - v.value) + " 남았어요"
             : b.target - v.value + "개월 더";
         }
+        if (lang !== "ko") {
+          const n = on ? v.value : guest ? b.target : b.target - v.value;
+          const unit = b.kind === "follows" ? (lang === "ja" ? "人フォロー" : n === 1 ? " follow" : " follows")
+            : b.kind === "days" ? (lang === "ja" ? "日" : n === 1 ? " day" : " days")
+            : (lang === "ja" ? "か月" : n === 1 ? " month" : " months");
+          const prefix = on && v.who ? v.who + " · " : "";
+          const left = !on && !guest;
+          meta = prefix + (left && lang === "ja" ? "あと" : "") + n + unit + (left && lang === "en" ? " left" : "");
+        }
         const tip = '<span class="badge__tip" role="tooltip">' + escapeHtml(T(b.hint)) + "</span>";
         const ask = on ? ""
           : '<button class="badge__q" type="button" aria-expanded="false" aria-label="' +
-            escapeHtml(b.name) + " " + escapeHtml(T("해금 조건 보기")) + '" title="' + escapeHtml(T("해금 조건 보기")) + '">' +
+            escapeHtml(T(b.name)) + " " + escapeHtml(T("해금 조건 보기")) + '" title="' + escapeHtml(T("해금 조건 보기")) + '">' +
             '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.1"/>' +
             '<path d="M12 10.9v6.1" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.15" fill="currentColor" stroke="none"/></svg>' +
             "</button>";
@@ -196,7 +206,7 @@
         return '<article class="badge' + (on ? " badge--on" : "") + '" style="--c:' + escapeHtml(v.color || "var(--p2)") + '">' +
             '<span class="badge__ico" aria-hidden="true">' + b.icon + "</span>" +
             '<div class="badge__main">' +
-              '<p class="badge__name">' + b.name + "</p>" +
+              '<p class="badge__name">' + escapeHtml(T(b.name)) + "</p>" +
               '<p class="badge__meta">' + escapeHtml(meta) + "</p>" +
               '<span class="badge__bar" aria-hidden="true"><span style="width:' + pct + '%"></span></span>' +
             "</div>" +
@@ -205,7 +215,8 @@
           "</article>";
       }).join("");
     }
-    if (el.badgeCount) el.badgeCount.textContent = guest ? "미리보기" : "획득 " + got + " / " + BADGES.length;
+    if (el.badgeCount) el.badgeCount.textContent = guest ? T("미리보기")
+      : (lang === "en" ? "Earned " : lang === "ja" ? "獲得 " : "획득 ") + got + " / " + BADGES.length;
     if (el.badgeNote) {
       el.badgeNote.textContent = guest
         ? "치지직으로 로그인하면 내 팔로우·구독 기록으로 뱃지가 하나씩 채워져요."

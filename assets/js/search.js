@@ -94,7 +94,7 @@
   function loadUpdates() {
     if (updatesLoaded || updatesLoading) return;
     updatesLoading = true;
-    fetch("updates.html", { cache: "no-store" })
+    fetch("updates.html", { cache: "no-cache" })
       .then((res) => (res.ok ? res.text() : ""))
       .then((html) => {
         if (!html) return;
@@ -114,7 +114,8 @@
             href: "updates.html?ver=" + encodeURIComponent(version.replace(/^v/i, "")) + "#log"
           });
         });
-        updatesLoaded = true;
+        updatesLoaded = rels.length > 0;
+        if (updatesLoaded && modal && !modal.hidden) paint(input.value);
       })
       .catch(() => {})
       .then(() => { updatesLoading = false; });
@@ -200,10 +201,12 @@
   }
 
   function paint(query) {
-    results = search(query);
+    // 화면의 그룹 순서와 클릭·키보드로 여는 항목의 인덱스를 일치시킨다.
+    results = search(query).sort((a, b) => KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind));
     listBox.innerHTML = "";
 
     if (!results.length) {
+      input.removeAttribute("aria-activedescendant");
       emptyBox.hidden = false;
       listBox.hidden = true;
       return;
@@ -265,6 +268,10 @@
     close();
 
     if (row.kind === "member") {
+      if (row.id === DATA.founder?.id) {
+        location.href = document.getElementById("founder") ? "#founder" : "index.html#founder";
+        return;
+      }
       if (typeof window.STELNOTE.openMember === "function" && $("#memberGrid")) {
         window.STELNOTE.openMember(row.id);
         return;
@@ -367,7 +374,17 @@
       btn.title = T("통합 검색") + " (Ctrl+K)";
       btn.setAttribute("aria-label", T("통합 검색"));
     }
-    if (modal && !modal.hidden) paint(input.value);
+    if (modal) {
+      input.placeholder = T("검색어를 입력하세요");
+      [input, listBox, $(".search__card", modal)].forEach((el) => el.setAttribute("aria-label", T("통합 검색")));
+      $(".search__close", modal).setAttribute("aria-label", T("닫기"));
+      $("#searchHint", modal).textContent = T("멤버·곡·연혁·업데이트를 한 번에 찾아요. Ctrl+K (⌘K)");
+      emptyBox.textContent = T("찾는 게 없어요. 다른 말로 한 번 더 찾아보세요.");
+      const foot = modal.querySelectorAll(".search__foot span");
+      foot[1].textContent = T("이동");
+      foot[3].textContent = "esc " + T("닫기");
+      if (!modal.hidden) paint(input.value);
+    }
   });
 
   mountButton();

@@ -194,11 +194,12 @@
     const ext = /^https?:/i.test(href);
     const color = item.c ? ' style="--c:' + esc(item.c) + '"' : "";
     return (
-      '<a class="starchip" role="listitem" href="' + esc(href) + '"' + (ext ? ' target="_blank" rel="noopener"' : "") + color + ">" +
+      '<span role="listitem" class="starchip"><a class="starchip__link" href="' + esc(href) + '"' + (ext ? ' target="_blank" rel="noopener"' : "") + color + ">" +
         '<span class="starchip__ic" aria-hidden="true">★</span>' +
         '<span class="starchip__name">' + esc(name) + "</span>" +
-        '<span class="starchip__x" role="presentation" data-star-remove="' + esc(item.k) + '" aria-hidden="true">×</span>' +
-      "</a>"
+      "</a>" +
+      '<button type="button" class="starchip__x" data-star-remove="' + esc(item.k) +
+        '" aria-label="' + esc(T("즐겨찾기에서 빼기") + " · " + name) + '">×</button></span>'
     );
   }
 
@@ -254,7 +255,11 @@
     if (rm) {
       e.preventDefault();
       e.stopPropagation();
+      const index = $$("[data-star-remove]").indexOf(rm);
       remove(rm.getAttribute("data-star-remove"));
+      const buttons = $$("[data-star-remove]");
+      const next = buttons[Math.min(index, buttons.length - 1)] || $("#favBtn");
+      if (next) next.focus();
       return;
     }
     const star = e.target.closest && e.target.closest("[data-star]");

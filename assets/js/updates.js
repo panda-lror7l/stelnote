@@ -160,8 +160,6 @@
     sumBox.hidden = false;
   }
 
-  renderSummary();
-
   let kind = "all";
 
   function queryWords() {
@@ -172,7 +170,7 @@
   function matches(card, words) {
     if (kind !== "all" && (card.dataset.kinds || "").indexOf(" " + kind + " ") === -1) return false;
     if (!words.length) return true;
-    const text = card.dataset.text || "";
+    const text = (card.dataset.text || "") + " " + squash(card.textContent);
     const version = card.dataset.version || "";
     return words.every((w) => text.indexOf(w) !== -1 || version.indexOf(w) !== -1);
   }
@@ -188,7 +186,10 @@
     if (emptyBox) emptyBox.hidden = shown > 0;
     if (countBox) {
       const active = words.length > 0 || kind !== "all";
-      countBox.textContent = (active ? "찾은 버전 " : "전체 ") + shown + "개" + (active ? "" : " 버전");
+      const lang = window.STELNOTE?.i18n?.lang();
+      countBox.textContent = lang === "en" ? (active ? "Matches: " : "Versions: ") + shown
+        : lang === "ja" ? (active ? "検索結果 " : "全 ") + shown + "件"
+        : (active ? "찾은 버전 " : "전체 ") + shown + "개" + (active ? "" : " 버전");
     }
     if (clearBtn) clearBtn.hidden = !(input && input.value);
   }
@@ -229,5 +230,17 @@
     });
   }
 
-  apply();
+  function refreshLanguage() {
+    const lang = window.STELNOTE?.i18n?.lang();
+    if (input) {
+      input.placeholder = lang === "ja" ? "バージョン番号やキーワードで検索"
+        : lang === "en" ? "Search by version or keyword" : "버전 번호나 키워드로 찾기 — 예) 1.7, 캘린더, 검색";
+      input.setAttribute("aria-label", lang === "ja" ? "更新履歴を検索"
+        : lang === "en" ? "Search updates" : "업데이트 기록 검색");
+    }
+    renderSummary();
+    apply();
+  }
+  document.addEventListener("stelnote:lang", refreshLanguage);
+  refreshLanguage();
 })();

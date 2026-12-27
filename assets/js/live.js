@@ -402,8 +402,8 @@
     });
     if (mainMin > mainMax) { mainMin = 18; mainMax = 23; }
     const startH = Math.max(DAWN_FROM, Math.min(mainMin, 22) - 1);
-    const endH = Math.min(24, Math.max(mainMax, startH + 4) + 1);
-    const dawnRows = hasDawn ? Math.min(6, Math.max(1, dawnMax)) : 0;
+    const endH = hasDawn ? 24 : Math.min(24, Math.max(mainMax, startH + 4) + 1);
+    const dawnRows = hasDawn ? Math.min(7, dawnMax + 1) : 0;
     return { startH: startH, endH: endH, dawnRows: dawnRows };
   }
 
@@ -857,11 +857,23 @@
     renderSchedules((data && data.schedules) || []);
     renderToday(data);
 
-    if (errBox) errBox.hidden = !(data && data.ok === false) || live.length > 0;
+    const failed = data && data.ok === false;
+    if (errBox) errBox.hidden = !failed;
+    if (failed && !live.length) {
+      empty.hidden = true;
+      if (count) { delete count.dataset.onair; count.textContent = "ON AIR —"; }
+    }
+    if (failed && !lastSchedules.length && schedWrap) {
+      schedWrap.textContent = T("일정 정보를 확인하지 못했어요.");
+    }
     if (stamp) {
-      stamp.textContent = data && data.checkedAt
-        ? "마지막 확인 " + String(data.checkedAt).slice(11, 16) + " (KST)"
-        : "";
+      const raw = String((data && data.checkedAt) || "");
+      const zoned = /(?:Z|[+-]\d{2}:?\d{2})$/i.test(raw);
+      const ms = zoned ? Date.parse(raw) : NaN;
+      const clock = Number.isFinite(ms)
+        ? new Date(ms + 9 * 3600000).toISOString().slice(11, 16)
+        : (/^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}/.test(raw) ? raw.slice(11, 16) : "");
+      stamp.textContent = clock ? T("마지막 확인") + " " + clock + " (KST)" : "";
     }
     paintTitle(live);
     paintUptimes();
@@ -876,9 +888,7 @@
   function refresh() {
     if (!window.STELNOTE || !window.STELNOTE.loadLive) return;
     setBusy(true);
-    Promise.resolve(window.STELNOTE.loadLive(true))
-      .then((data) => render(data))
-      .finally(() => setBusy(false));
+    window.STELNOTE.loadLive(true); // stelnote:live에서 그리기와 busy 해제를 담당
   }
 
   // 첫 데이터는 chrome.js 가 이미 요청해 두었다. 도착 전에 열어도 놓치지 않게 둘 다 받는다.
@@ -893,6 +903,10 @@
       if (!painted) render(data || {});
     });
   }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    if (painted && lastLive) paintTitle(lastLive.live);
+  });
 
   if (btn) {
     btn.innerHTML = REFRESH + T("지금 새로고침");
@@ -933,6 +947,7 @@
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) return;
     if (Date.now() - last > 60000) refresh();
+    if (weekView && !weekView.hidden) loadWeek(false);
   });
 
   // 지난번에 고른 보기 방식으로 시작한다.
@@ -946,6 +961,7 @@
   setInterval(() => {
     if (document.hidden) return;
     renderToday(lastLive || {});
+    if (weekView && !weekView.hidden) loadWeek(false);
   }, 60000);
   renderToday(null);
   paintTzNotes();
@@ -1062,12 +1078,9 @@
   document.addEventListener("stelnote:alert", (e) => paintAlert(e.detail));
   document.addEventListener("stelnote:lang", () => {
     paintAlert();
-    if (schedPainted) renderSchedules(lastSchedules);
+    if (schedPainted && lastLive) render(lastLive);
+    else { renderToday(lastLive || {}); paintTzNotes(); }
     if (weekCache) renderWeek(weekCache.data);
-    renderToday(lastLive || {});
-    paintTzNotes();
-    paintUptimes();
-    if (lastLive) paintTitle(lastLive.live || []);
     paintAuto();
     if (btn) btn.innerHTML = REFRESH + T("지금 새로고침");
   });

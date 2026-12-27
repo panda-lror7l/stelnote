@@ -91,17 +91,25 @@
     if (apiPromise) return apiPromise;
     apiPromise = new Promise((resolve, reject) => {
       const prev = window.onYouTubeIframeAPIReady;
-      window.onYouTubeIframeAPIReady = function () {
-        if (typeof prev === "function") { try { prev(); } catch (e) {} }
-        resolve(window.YT);
-      };
       const tag = document.createElement("script");
+      function finish() {
+        clearTimeout(timer);
+        tag.onerror = null;
+        if (window.onYouTubeIframeAPIReady === onReady) window.onYouTubeIframeAPIReady = prev;
+        if (window.YT && window.YT.Player) resolve(window.YT);
+        else { tag.remove(); reject(new Error("yt api")); }
+      }
+      function onReady() {
+        if (typeof prev === "function") { try { prev(); } catch (e) {} }
+        finish();
+      }
+      window.onYouTubeIframeAPIReady = onReady;
+      const timer = setTimeout(finish, 8000);
       tag.src = "https://www.youtube.com/iframe_api";
       tag.async = true;
-      tag.onerror = () => reject(new Error("yt api"));
+      tag.onerror = finish;
       document.head.appendChild(tag);
-      setTimeout(() => { if (window.YT && window.YT.Player) resolve(window.YT); }, 8000);
-    });
+    }).catch((error) => { apiPromise = null; throw error; });
     return apiPromise;
   }
 
@@ -122,6 +130,7 @@
     blocked = false;
     paint();
     return whenApi().then(() => {
+      if (!cur || !wantPlay) return;
       const host = mount();
       if (yt) return yt;
       const frame = document.createElement("div");
@@ -148,7 +157,7 @@
             onStateChange: (e) => {
               const S = window.YT.PlayerState;
               if (e.data === S.PLAYING) {
-                playing = true; blocked = false; loading = false; paint(); write();
+                playing = true; blocked = false; loading = false; paint(); write(); emit();
               } else if (e.data === S.PAUSED) {
                 playing = false; syncTime(); paint(); write();
               } else if (e.data === S.ENDED) {
@@ -166,9 +175,10 @@
         });
       });
     }).catch(() => {
-      loading = false;
+      if (!cur || !wantPlay) return;
+      loading = playing = wantPlay = false;
       blocked = true;
-      paint();
+      paint(); write(); emit();
     });
   }
 
@@ -212,7 +222,7 @@
         setTimeout(() => { if (!playing) { blocked = true; paint(); } }, 2400);
       } else {
         wantPlay = true;
-        playing = true; // 준비되는 동안에는 재생 중으로 표시
+        playing = false; // PLAYING 이벤트가 올 때까지 대기
         createPlayer();
       }
     } else {
@@ -264,6 +274,7 @@
   }
 
   function pause() {
+    wantPlay = loading = false;
     if (yt && ready) { try { yt.pauseVideo(); } catch (e) {} }
     playing = false;
     blocked = false;
@@ -272,6 +283,7 @@
   }
 
   function stop() {
+    wantPlay = blocked = loading = false;
     if (yt && ready) { try { yt.stopVideo(); } catch (e) {} }
     playing = false;
     cur = null;

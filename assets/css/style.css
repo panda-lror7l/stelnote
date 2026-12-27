@@ -638,7 +638,7 @@ a.spot__pill:hover{border-color:var(--line-strong);background:var(--surface-2)}
 
 /* ---------- responsive ---------- */
 @media (max-width:1024px){
-  .dday{grid-template-columns:1fr}
+  .dday{grid-template-columns:minmax(0,1fr)}
   .player{grid-template-columns:1fr}
   .player__frame{min-height:0}
   .foot__inner{grid-template-columns:1fr}
@@ -2592,7 +2592,8 @@ html.has-notice .starbar{top:calc(var(--qs-h) + var(--qs-top) + var(--nav-h) + 3
   transition:color .18s,border-color .18s,background .18s}
 .starchip:hover{color:var(--text);border-color:var(--line-strong);background:var(--surface-2)}
 .starchip__ic{color:var(--p4);font-size:10px;line-height:1}
-.starchip__x{display:none;place-items:center;width:15px;height:15px;border-radius:50%;
+.starchip__link{display:inline-flex;align-items:center;gap:5px;height:100%;color:inherit}
+.starchip__x{display:none;place-items:center;width:24px;height:24px;border:0;padding:0;cursor:pointer;border-radius:50%;
   background:color-mix(in srgb,var(--text) 10%,transparent);color:var(--text-2);font-size:11px;line-height:1}
 .starbar.is-editing .starchip__x{display:grid}
 .starbar.is-editing .starchip{padding-right:4px}
@@ -2624,7 +2625,7 @@ html.has-notice .starbar{top:calc(var(--qs-h) + var(--qs-top) + var(--nav-h) + 3
 .linkcard__star:hover{color:var(--p4);background:rgba(255,255,255,.07)}
 .linkcard__star.is-on{color:var(--p4)}
 .tl__card{position:relative}
-.tl__star{position:absolute;top:9px;right:11px;display:grid;place-items:center;width:22px;height:22px;
+.tl__star{position:absolute;top:9px;right:11px;display:grid;place-items:center;width:28px;height:28px;border:0;padding:0;background:transparent;
   border-radius:50%;color:var(--text-3);font-size:12px;line-height:1;z-index:2;
   transition:color .18s,background .18s}
 .tl:nth-child(odd) .tl__star{right:11px}
@@ -2701,6 +2702,9 @@ html.has-notice .starbar{top:calc(var(--qs-h) + var(--qs-top) + var(--nav-h) + 3
 .bcseg{position:absolute;top:3px;bottom:3px;border-radius:5px;background:var(--c);
   box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 40%,transparent),0 4px 12px -6px var(--c);
   opacity:.92;transition:opacity .16s,transform .16s}
+.bc__links summary,.bc__links a{padding:10px 4px;min-height:44px;cursor:pointer;overflow-wrap:anywhere}
+.bc__links a{display:block;border-top:1px solid var(--line)}
+.bcseg:focus-visible{outline:2px solid var(--text);outline-offset:1px;z-index:3}
 .bcseg:hover{opacity:1;transform:scaleY(1.12);z-index:2}
 .bc__empty{padding:38px 20px;text-align:center;border-radius:var(--radius);border:1px dashed var(--line-strong);
   background:var(--surface)}

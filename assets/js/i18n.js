@@ -284,10 +284,8 @@
       "活動メンバー14人と設立者ガンジのCHZZKチャンネルを30秒ごとに確認し、いま配信中の番組と確定スケジュールを1ページにまとめました。見たい配信は押すとすぐCHZZKで開きます。"
     ],
     "새로고침": ["Refresh", "更新"],
-    "스텔 노트 메인으로": ["Back to StelNote", "StelNoteメインへ"],
     "명": ["", "人"],
     "건": ["", "件"],
-    "알림받을 멤버": ["Members to alert", "通知するメンバー"],
     "지금 생방송": ["On air now", "いま配信中"],
     "치지직 채널 상태를 직접 확인한 결과예요. 새로고침을 누르면 바로 다시 확인해요.": [
       "Checked directly on CHZZK. Press refresh to check again right away.",
@@ -310,8 +308,6 @@
       "The small time next to KST is the local time on this device.",
       "KSTの横の小さな時刻は、いま見ている端末の現地時間です。"
     ],
-    "오늘": ["Today", "今日"],
-    "내일": ["Tomorrow", "明日"],
     "예정": ["Upcoming", "予定"],
     "생방송 상태를 불러오지 못했어요. 잠시 뒤": ["Couldn't load live status. Please press", "配信状況を読み込めませんでした。しばらくして"],
     "을 눌러 주세요.": ["in a moment.", "を押してください。"],
@@ -513,12 +509,36 @@
       "— きせかえやメンバーのプロフィール、検索、ご意見の窓が開いている間は、スワイプしてもページは切り替わりません"
     ],
 
+    "구글 캘린더에 추가": ["Add to Google Calendar", "Google カレンダーに追加"],
+    "회": [" streams", "回"],
+    "치지직에서 보기": ["Watch on CHZZK", "CHZZKで見る"],
+    "마지막 확인": ["Last checked", "最終確認"],
+    "일정 정보를 확인하지 못했어요.": ["Schedules unavailable.", "予定を取得できませんでした。"],
+    "뮤직": ["Music", "音楽"],
+    "새 기능": ["New features", "新機能"],
+    "CHANGELOG · 업데이트 기록": ["CHANGELOG · Updates", "CHANGELOG · 更新履歴"],
+    "도구 모음": ["Tools", "ツール"],
+    "MY STELLIVE · 내 기록": ["MY STELLIVE · My records", "MY STELLIVE · マイ記録"],
+    "🏅 내 뱃지 · 마일스톤": ["🏅 My badges and milestones", "🏅 バッジとマイルストーン"],
+    "미리보기": ["Preview", "プレビュー"],
+    "첫 발걸음": ["First step", "はじめの一歩"],
+    "스텔 컬렉터": ["Stel collector", "ステルコレクター"],
+    "100일": ["100 days", "100日"],
+    "200일": ["200 days", "200日"],
+    "1주년": ["One year", "1周年"],
+    "첫 구독": ["First subscription", "初サブスク"],
+    "3개월 구독": ["3 months subscribed", "サブスク3か月"],
+    "6개월 단골": ["6-month regular", "6か月の常連"],
+    "치지직으로 로그인하면 내 팔로우·구독 기록으로 뱃지가 하나씩 채워져요.": [
+      "Sign in with CHZZK to earn badges for follows and subscriptions.",
+      "CHZZKでログインすると、フォローとサブスクの記録でバッジを獲得できます。"
+    ],
+    "달성한 뱃지는 멤버 상징색으로 빛나요. 기록이 바뀌면 다음 목표도 다시 계산돼요.": [
+      "Earned badges glow in member colors. Your next goals update with your records.",
+      "獲得したバッジはメンバーカラーで光ります。記録に応じて次の目標も更新されます。"
+    ],
     /* 통합 검색 */
     "통합 검색": ["Search", "横断検索"],
-    "멤버·곡·연혁·업데이트를 한 번에 찾아요. Ctrl+K (⌘K)": [
-      "Find members, songs, history and updates at once. Ctrl+K (⌘K)",
-      "メンバー・曲・沿革・更新をまとめて検索。Ctrl+K（⌘K）"
-    ],
     "검색어를 입력하세요": ["Type to search", "検索語を入力"],
     "곡": ["Songs", "曲"],
     "페이지": ["Pages", "ページ"],
@@ -719,9 +739,10 @@
 
 
     /* 최근 7일 방송 기록 */
-    "이번 주 방송 시간": ["Hours this week", "今週の配信時間"],
+    "최근 7일 방송 시간": ["Hours in the last 7 days", "直近7日の配信時間"],
+    "다시보기 목록": ["Replay list", "アーカイブ一覧"],
     "방송 편수": ["Streams", "配信本数"],
-    "가장 많이 켠 멤버": ["Most streams", "一番多く配信したメンバー"],
+    "총 방송 시간 1위": ["Most time live", "合計配信時間1位"],
     "마지막 기록": ["Last saved", "最終記録"],
     "방송 기록을 모으는 중이에요": ["Collecting the broadcast log", "配信記録を集めています"],
     "치지직 다시보기가 올라오면 이 자리에 멤버별 타임라인이 채워져요.": [

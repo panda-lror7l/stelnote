@@ -138,6 +138,10 @@
     return out;
   }
 
+  function countLabel(n) {
+    return langOf() === "en" ? n + (n === 1 ? " stream" : " streams") : n + T("회");
+  }
+
   function render() {
     const days = buildDays();
     const today = days[days.length - 1];
@@ -150,12 +154,32 @@
       if (!byMember.has(item.m)) byMember.set(item.m, { id: item.m, segs: [], min: 0, count: 0 });
       const box = byMember.get(item.m);
       segs.forEach((s) => box.segs.push({ seg: s, item: item }));
-      box.min += Number(item.min) || 0;
+      box.min += segs.reduce((sum, seg) => sum + (seg.to - seg.from) / 60000, 0);
       box.count += 1;
     });
 
     const rows = Array.from(byMember.values()).sort((a, b) => b.min - a.min || b.count - a.count);
 
+    const links = document.querySelector("#bcLinks");
+    if (links) {
+      const list = links.querySelector("ul");
+      list.textContent = "";
+      rows.forEach((row) => {
+        const events = new Set(row.segs.map(({ item }) => item));
+        events.forEach((item) => {
+          if (!item.no) return;
+          const li = document.createElement("li");
+          const a = document.createElement("a");
+          a.href = "https://chzzk.naver.com/video/" + item.no;
+          a.target = "_blank";
+          a.rel = "noopener";
+          a.textContent = nameOf(row.id) + " · " + String(item.s).replace("T", " ") + " KST · " + (item.t || item.no);
+          li.appendChild(a);
+          list.appendChild(li);
+        });
+      });
+      links.hidden = !list.childElementCount;
+    }
     if (!rows.length) {
       host.innerHTML = "";
       const empty = document.querySelector("#bcEmpty");
@@ -174,9 +198,9 @@
     // 요일별 합계
     const dayTotals = {};
     days.forEach((k) => { dayTotals[k] = 0; });
-    items.forEach((item) => {
-      segmentsOf(item, days).forEach((s) => { dayTotals[s.key] += (s.to - s.from) / 60000; });
-    });
+    rows.forEach((row) => row.segs.forEach(({ seg }) => {
+      dayTotals[seg.key] += (seg.to - seg.from) / 60000;
+    }));
 
     const head =
       '<div class="bcrow bcrow--head" role="row">' +
@@ -194,19 +218,22 @@
       "";
 
     const body = rows.map((row) => {
+      const memberHref = row.id === DATA.founder?.id ? "index.html#founder"
+        : "index.html?member=" + encodeURIComponent(row.id) + "#members";
       return (
         '<div class="bcrow" role="row" style="--c:' + esc(colorOf(row.id)) + '">' +
           '<div class="bcrow__who">' +
-            '<a class="bcrow__name" href="index.html?member=' + encodeURIComponent(row.id) + '#members">' +
+            '<a class="bcrow__name" href="' + esc(memberHref) + '">' +
               '<span class="bcrow__dot" aria-hidden="true"></span>' + esc(shortOf(row.id)) +
             "</a>" +
-            '<span class="bcrow__sum">' + esc(minutesLabel(row.min)) + " · " + row.count + esc(T("회")) + "</span>" +
+            '<span class="bcrow__sum">' + esc(minutesLabel(row.min)) + " · " + esc(countLabel(row.count)) + "</span>" +
           "</div>" +
           '<div class="bcrow__days">' +
             days.map((k) => {
               const dayBlocks = row.segs.filter((x) => x.seg.key === k).map(({ seg, item }) => {
                 const label = timeLabel(item.s) + "~" + timeLabel(item.e) + " · " + nameOf(row.id) + (item.t ? " · " + item.t : "");
-                const href = item.no ? "https://chzzk.naver.com/video/" + item.no : "https://chzzk.naver.com/live/" + (item.m || "");
+                const href = item.no ? "https://chzzk.naver.com/video/" + item.no
+                  : memberOf(item.m)?.chzzk || "https://chzzk.naver.com/";
                 return '<a class="bcseg" href="' + esc(href) + '"' +
                   ' target="_blank" rel="noopener" style="left:' + seg.left.toFixed(2) + "%;width:" + seg.width.toFixed(2) + '%"' +
                   ' title="' + esc(label) + '" aria-label="' + esc(label) + '"></a>';
@@ -263,13 +290,20 @@
     if (note) note.hidden = false;
   }
 
+  let loadedBucket = -1;
   function load() {
-    fetch("assets/data/broadcasts.json?v=" + bucket(), { cache: "no-store" })
+    const current = loadedBucket = bucket();
+    fetch("assets/data/broadcasts.json?v=" + current, { cache: "no-cache" })
       .then((res) => (res.ok ? res.json() : Promise.reject(new Error("HTTP " + res.status))))
-      .then(takeData)
-      .catch(emptyState);
+      .then((data) => { if (current === loadedBucket) takeData(data); })
+      .catch(() => { if (!items.length) emptyState(); else render(); });
   }
 
   document.addEventListener("stelnote:lang", () => { if (items.length) render(); });
+  function refreshIfDue() {
+    if (!document.hidden && loadedBucket !== bucket()) load();
+  }
+  document.addEventListener("visibilitychange", refreshIfDue);
+  setInterval(refreshIfDue, 60000);
   load();
 })();
